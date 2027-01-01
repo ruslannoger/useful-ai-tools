@@ -395,8 +395,9 @@ test('generation history keeps the newest 20 entries', async ({ page }) => {
     localStorage.setItem('useful-ai-tools-generation-history-v1', JSON.stringify(entries));
   });
   await page.reload();
-  await expect(page.locator('.history-item')).toHaveCount(21);
-  await expect(page.locator('.history-item').first()).toContainText('Task 0');
+  await expect(page.locator('.history-item')).toHaveCount(20);
+  await expect(page.locator('.history-item').first()).toContainText('Task 21');
+  await expect(page.locator('.history-item').last()).toContainText('Task 2');
 });
 
 
@@ -564,6 +565,6 @@ test('decision workflow creates an evidence-aware comparison prompt in English a
   await expect(page.locator('#selectedTemplateName')).toHaveText('Сравнить варианты и принять решение');
   await page.locator('#templateBtn').click();
   await expect(page.locator('#result')).toHaveValue(/сравнительную матрицу/);
-  await expect(page.locator('#result')).toHaveValue(/проверку чувствительности/);
+  await expect(page.locator('#result')).toHaveValue(/проверь чувствительность результата/);
   await expect(page.locator('#result')).toHaveValue(/Не выдавай условные числовые баллы за объективную истину/);
 });
