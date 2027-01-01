@@ -323,3 +323,20 @@ test('template result feedback is localized and reset clears category and favori
   await expect(page.locator('.category-chip[data-category="all"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#favoritesOnly')).not.toBeChecked();
 });
+
+
+test('selected template preview follows card selection and language', async ({ page }) => {
+  await expect(page.locator('#selectedTemplateName')).toHaveText('Business plan');
+  await page.locator('.template-card[data-template-id="coding"]').click();
+  await expect(page.locator('#selectedTemplateName')).toHaveText('Debug and explain code');
+  await expect(page.locator('#selectedTemplateDescription')).toContainText('Review the code');
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#selectedTemplateLabel')).toHaveText('Выбранный шаблон');
+  await expect(page.locator('#selectedTemplateName')).toHaveText('Проверка кода');
+});
+
+test('selected template preview remains accurate when selection changes through the accessible select', async ({ page }) => {
+  await page.locator('#templateSelect').selectOption('resume');
+  await expect(page.locator('#selectedTemplateName')).toHaveText('CV and resume');
+  await expect(page.locator('#selectedTemplateDescription')).toContainText('achievement-focused CV');
+});

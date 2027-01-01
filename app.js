@@ -3,7 +3,7 @@ let activeTemplateCategory='all';
 
 const translations={
 en:{
-subtitle:'Create better prompts for ChatGPT and other AI assistants.',templateCount:count=>`${count} templates available`,templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
+subtitle:'Create better prompts for ChatGPT and other AI assistants.',templateCount:count=>`${count} templates available`,selectedTemplateLabel:'Selected template',templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
 task:'What do you want AI to do?',
 template:'Start with a ready-made template',
 searchHint:'Search templates...',categoryLabel:'Filter templates by category',categories:{all:'All categories',business:'Business & marketing',writing:'Writing & communication',learning:'Learning & research',technology:'Technology & data',career:'Career & productivity',lifestyle:'Travel & lifestyle',custom:'Custom templates'},
@@ -36,7 +36,7 @@ extraWord:'ADDITIONAL REQUIREMENTS:',
 instruction:'Provide a clear, accurate and useful response. If important information is missing, ask clarifying questions. Do not invent facts.'
 },
 ru:{
-subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',templateCount:count=>`Доступно шаблонов: ${count}`,templateEmpty:'По вашим фильтрам ничего не найдено.',resetFilters:'Сбросить фильтры',builderHeading:'Настройте свой запрос',builderDescription:'Добавьте детали, которые сделают результат полезнее.',
+subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',templateCount:count=>`Доступно шаблонов: ${count}`,selectedTemplateLabel:'Выбранный шаблон',templateEmpty:'По вашим фильтрам ничего не найдено.',resetFilters:'Сбросить фильтры',builderHeading:'Настройте свой запрос',builderDescription:'Добавьте детали, которые сделают результат полезнее.',
 task:'Что должен сделать искусственный интеллект?',
 template:'Выберите готовый шаблон',
 searchHint:'Поиск шаблонов...',categoryLabel:'Фильтр шаблонов по категории',categories:{all:'Все категории',business:'Бизнес и маркетинг',writing:'Тексты и коммуникация',learning:'Обучение и исследования',technology:'Технологии и данные',career:'Карьера и продуктивность',lifestyle:'Путешествия и досуг',custom:'Мои шаблоны'},
@@ -318,6 +318,16 @@ card.append(title,tag,description);
 if(isFavorite(id)){const star=document.createElement('span');star.className='template-card-favorite';star.textContent='★';star.setAttribute('aria-label',lang==='ru'?'В избранном':'Favorite');card.append(star);}
 container.append(card);
 });
+const selectedOption=[...select.options].find(option=>option.value===selected);
+const selectedCustom=customTemplates.find(item=>item.id===selected);
+const selectedData=selectedCustom?selectedCustom.data:promptTemplates[selected]?.[lang];
+const preview=document.getElementById('selectedTemplatePreview');
+if(preview&&selectedOption){
+document.getElementById('selectedTemplateLabel').textContent=translations[lang].selectedTemplateLabel;
+document.getElementById('selectedTemplateName').textContent=selectedOption.textContent;
+document.getElementById('selectedTemplateDescription').textContent=(selectedData?.task||'').replace(/\\s+/g,' ').trim();
+preview.hidden=false;
+}else if(preview){preview.hidden=true;}
 const empty=document.getElementById('templateEmpty');
 if(empty)empty.hidden=container.children.length>0;
 }
@@ -422,7 +432,7 @@ chip.setAttribute('aria-pressed',String(active));
 });
 filterTemplates();
 });
-document.getElementById('templateSelect').addEventListener('change',refreshTemplateControls);
+document.getElementById('templateSelect').addEventListener('change',()=>{refreshTemplateControls();renderTemplateCards();});
 document.getElementById('templateBtn').addEventListener('click',applyTemplate);
 document.getElementById('favoriteBtn').addEventListener('click',toggleFavorite);
 document.getElementById('favoritesOnly').addEventListener('change',filterTemplates);
