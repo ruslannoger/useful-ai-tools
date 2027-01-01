@@ -37,6 +37,9 @@ jobs:
 
               def handle_starttag(self, tag, attrs):
                   attrs = dict(attrs)
+                  for attribute in attrs:
+                      if attribute.lower().startswith("on"):
+                          self.errors.append(f"Inline event handler is not allowed: {attribute}")
                   if "id" in attrs:
                       if attrs["id"] in self.ids:
                           self.errors.append(f"Duplicate id: {attrs['id']}")
