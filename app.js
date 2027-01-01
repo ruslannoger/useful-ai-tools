@@ -1,0 +1,326 @@
+let lang='en';
+
+const translations={
+en:{
+subtitle:'Create better prompts for ChatGPT and other AI assistants.',
+task:'What do you want AI to do?',
+template:'Start with a ready-made template',
+searchHint:'Search templates...',
+favoriteAdd:'☆ Add to favorites',favoriteRemove:'★ Remove from favorites',favoritesOnly:'Show favorites only',customName:'Name your custom template',customNameLabel:'Name your custom template',saveCustom:'Save current fields as template',deleteCustom:'Delete selected custom template',savedCustom:'Custom template saved.',deletedCustom:'Custom template deleted.',nameRequired:'Enter a name for your template.',favoriteSaved:'Favorites updated.',storageError:'Browser storage is unavailable; changes may not persist.',notCustom:'Select one of your custom templates first.',
+templateButton:'Use template and generate',
+taskHint:'Describe your task...',
+audience:'Who is the result for?',
+audienceHint:'Beginners, students, customers',
+tone:'Choose the tone',
+format:'Desired output format',
+extra:'Additional requirements',
+extraHint:'Any extra details or restrictions...',
+generate:'Generate Prompt',
+result:'Your generated prompt',
+resultHint:'Your prompt will appear here...',
+copy:'Copy Prompt',
+clear:'Clear',
+ready:'Prompt generated. Review it, then copy it.',
+cleared:'Fields cleared.',
+empty:'Please describe your task first.',
+copied:'Prompt copied successfully!',
+copyError:'Please select and copy the prompt manually.',
+noPrompt:'Generate a prompt first.',
+role:'Act as an expert assistant.',
+taskWord:'TASK:',
+audienceWord:'TARGET AUDIENCE:',
+toneWord:'TONE:',
+formatWord:'OUTPUT FORMAT:',
+extraWord:'ADDITIONAL REQUIREMENTS:',
+instruction:'Provide a clear, accurate and useful response. If important information is missing, ask clarifying questions. Do not invent facts.'
+},
+ru:{
+subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',
+task:'Что должен сделать искусственный интеллект?',
+template:'Выберите готовый шаблон',
+searchHint:'Поиск шаблонов...',
+favoriteAdd:'☆ В избранное',favoriteRemove:'★ Убрать из избранного',favoritesOnly:'Показывать только избранное',customName:'Название вашего шаблона',customNameLabel:'Название пользовательского шаблона',saveCustom:'Сохранить текущие поля как шаблон',deleteCustom:'Удалить выбранный пользовательский шаблон',savedCustom:'Пользовательский шаблон сохранён.',deletedCustom:'Пользовательский шаблон удалён.',nameRequired:'Введите название шаблона.',favoriteSaved:'Избранное обновлено.',storageError:'Хранилище браузера недоступно; изменения могут не сохраниться.',notCustom:'Сначала выберите пользовательский шаблон.',
+templateButton:'Применить шаблон и создать запрос',
+taskHint:'Опишите вашу задачу...',
+audience:'Для кого предназначен результат?',
+audienceHint:'Новички, студенты, клиенты',
+tone:'Выберите стиль ответа',
+format:'Формат результата',
+extra:'Дополнительные требования',
+extraHint:'Дополнительные детали или ограничения...',
+generate:'Создать запрос',
+result:'Ваш готовый запрос',
+resultHint:'Здесь появится ваш запрос...',
+copy:'Скопировать запрос',
+clear:'Очистить',
+ready:'Запрос создан. Проверьте его и скопируйте.',
+cleared:'Поля очищены.',
+empty:'Сначала опишите задачу.',
+copied:'Запрос успешно скопирован!',
+copyError:'Выделите и скопируйте запрос вручную.',
+noPrompt:'Сначала создайте запрос.',
+role:'Действуй как опытный эксперт и помощник.',
+taskWord:'ЗАДАЧА:',
+audienceWord:'ЦЕЛЕВАЯ АУДИТОРИЯ:',
+toneWord:'СТИЛЬ ОТВЕТА:',
+formatWord:'ФОРМАТ РЕЗУЛЬТАТА:',
+extraWord:'ДОПОЛНИТЕЛЬНЫЕ ТРЕБОВАНИЯ:',
+instruction:'Дай понятный, точный и полезный ответ. Если важной информации не хватает, задай уточняющие вопросы. Не выдумывай факты.'
+}
+};
+
+const toneValues={
+'Professional':'Профессиональный',
+'Friendly':'Дружелюбный',
+'Creative':'Креативный',
+'Academic':'Академический',
+'Simple and clear':'Простой и понятный'
+};
+const formatValues={
+'Step-by-step guide':'Пошаговое руководство',
+'Detailed explanation':'Подробное объяснение',
+'Bullet points':'Список пунктов',
+'Table':'Таблица',
+'Short summary':'Краткое резюме'
+};
+
+function setLang(value){
+lang=value;
+const t=translations[lang];
+document.documentElement.lang=lang;
+document.getElementById('subtitle').textContent=t.subtitle;
+document.getElementById('templateLabel').textContent=t.template;
+document.getElementById('templateSearch').placeholder=t.searchHint;
+document.getElementById('templateSearch').setAttribute('aria-label',t.searchHint);
+document.getElementById('favoriteBtn').textContent=translations[lang].favoriteAdd;
+document.getElementById('favoritesLabel').textContent=t.favoritesOnly;
+document.getElementById('customName').placeholder=t.customName;
+document.getElementById('customNameLabel').textContent=t.customNameLabel;
+document.getElementById('saveTemplateBtn').textContent=t.saveCustom;
+document.getElementById('deleteTemplateBtn').textContent=t.deleteCustom;
+refreshTemplateControls();
+document.getElementById('templateBtn').textContent=t.templateButton;
+const templateNames=lang==='ru'?{business:'Бизнес-план',social:'Контент для соцсетей',learning:'План обучения',coding:'Проверка кода',resume:'Резюме',email:'Деловое письмо',interview:'Подготовка к собеседованию',research:'План исследования',presentation:'План презентации',meeting:'Повестка встречи',marketing:'Маркетинговая стратегия',product:'Описание продукта',customer:'Ответ клиенту',translation:'Перевод и адаптация',data:'Анализ данных',travel:'План путешествия'}:{business:'Business plan',social:'Social media content',learning:'Learning plan',coding:'Debug and explain code',resume:'CV and resume',email:'Professional email',interview:'Interview preparation',research:'Research outline',presentation:'Presentation plan',meeting:'Meeting agenda',marketing:'Marketing strategy',product:'Product description',customer:'Customer support reply',translation:'Translation and localization',data:'Data analysis',travel:'Travel itinerary'};
+[...document.getElementById('templateSelect').options].forEach(o=>{if(templateNames[o.value])o.textContent=templateNames[o.value];});
+document.getElementById('taskLabel').textContent=t.task;
+document.getElementById('task').placeholder=t.taskHint;
+document.getElementById('audienceLabel').textContent=t.audience;
+document.getElementById('audience').placeholder=t.audienceHint;
+document.getElementById('toneLabel').textContent=t.tone;
+document.getElementById('formatLabel').textContent=t.format;
+document.getElementById('extraLabel').textContent=t.extra;
+document.getElementById('extra').placeholder=t.extraHint;
+document.getElementById('generateBtn').textContent=t.generate;
+document.getElementById('resultLabel').textContent=t.result;
+document.getElementById('result').placeholder=t.resultHint;
+document.getElementById('copyBtn').textContent=t.copy;
+document.getElementById('clearBtn').textContent=t.clear;
+document.getElementById('enBtn').classList.toggle('active',lang==='en');
+document.getElementById('ruBtn').classList.toggle('active',lang==='ru');
+const tone=document.getElementById('tone');
+const format=document.getElementById('format');
+[...tone.options].forEach(o=>o.textContent=lang==='ru'?toneValues[o.value]:o.value);
+[...format.options].forEach(o=>o.textContent=lang==='ru'?formatValues[o.value]:o.value);
+filterTemplates();
+refreshTemplateControls();
+}
+
+const promptTemplates={
+business:{
+en:{task:'Create a practical business plan for a small online clothing store. Include market research, target customers, positioning, product range, pricing, marketing, operations, startup costs and a 90-day launch plan.',audience:'A first-time small business owner',tone:'Professional',format:'Step-by-step guide',extra:'Use realistic assumptions, separate estimates from verified facts, and highlight the biggest risks.'},
+ru:{task:'Создай практичный бизнес-план для небольшого интернет-магазина одежды. Включи анализ рынка, целевых клиентов, позиционирование, ассортимент, цены, маркетинг, операционные процессы, стартовые расходы и план запуска на 90 дней.',audience:'Начинающий владелец малого бизнеса',tone:'Professional',format:'Step-by-step guide',extra:'Используй реалистичные предположения, отделяй оценки от проверенных фактов и выдели главные риски.'}
+},
+social:{
+en:{task:'Create a one-week social media content plan for a small brand. Include post ideas, short captions, calls to action and suggested formats.',audience:'Potential customers of a small brand',tone:'Creative',format:'Table',extra:'Keep the ideas practical, varied and suitable for a limited marketing budget.'},
+ru:{task:'Создай контент-план на одну неделю для социальных сетей небольшого бренда. Добавь идеи публикаций, короткие тексты, призывы к действию и рекомендуемые форматы.',audience:'Потенциальные клиенты небольшого бренда',tone:'Creative',format:'Table',extra:'Предлагай практичные и разнообразные идеи с учётом ограниченного маркетингового бюджета.'}
+},
+learning:{
+en:{task:'Build a beginner-friendly four-week learning plan for the topic I provide. Break it into weekly goals, daily practice, resources and progress checks.',audience:'A beginner studying independently',tone:'Simple and clear',format:'Step-by-step guide',extra:'Start with fundamentals and include realistic study sessions and review days.'},
+ru:{task:'Составь понятный четырёхнедельный план изучения указанной мной темы для новичка. Разбей его на недельные цели, ежедневную практику, материалы и проверку прогресса.',audience:'Новичок, который учится самостоятельно',tone:'Simple and clear',format:'Step-by-step guide',extra:'Начни с основ, предусмотрев реалистичную продолжительность занятий и дни повторения.'}
+},
+coding:{
+en:{task:'Review the code I provide, identify bugs and explain their causes. Suggest a corrected version and practical tests.',audience:'A beginner or intermediate developer',tone:'Professional',format:'Detailed explanation',extra:'Do not invent missing code or requirements. Explain important changes and point out security or performance concerns.'},
+ru:{task:'Проверь предоставленный мной код, найди ошибки и объясни их причины. Предложи исправленную версию и практические тесты.',audience:'Начинающий или разработчик среднего уровня',tone:'Professional',format:'Detailed explanation',extra:'Не выдумывай отсутствующий код или требования. Объясни важные изменения и укажи на проблемы безопасности или производительности.'}
+},
+resume:{en:{task:"Help me create a clear, achievement-focused CV for the role I describe. Ask for missing facts rather than inventing experience, qualifications or results.",audience:"Recruiters and hiring managers",tone:"Professional",format:"Bullet points",extra:"Use concise bullet points and an ATS-friendly structure."},ru:{task:"Помоги составить понятное резюме с акцентом на достижения для указанной должности. Запрашивай недостающие факты, не выдумывай опыт, образование или результаты.",audience:"Рекрутеры и руководители по найму",tone:"Professional",format:"Bullet points",extra:"Используй краткие пункты и структуру, удобную для ATS."}},
+email:{en:{task:"Draft a concise professional email from the situation and key points I provide. Include a useful subject and a clear next step.",audience:"A colleague, client or partner",tone:"Professional",format:"Detailed explanation",extra:"Do not invent dates, promises, attachments or facts."},ru:{task:"Составь краткое деловое письмо на основе описанной ситуации и ключевых тезисов. Добавь тему и понятный следующий шаг.",audience:"Коллега, клиент или партнёр",tone:"Professional",format:"Detailed explanation",extra:"Не выдумывай даты, обещания, вложения или факты."}},
+interview:{en:{task:"Prepare me for a job interview for the role I specify. Create likely questions, answer frameworks and thoughtful questions for the interviewer.",audience:"A job candidate",tone:"Friendly",format:"Step-by-step guide",extra:"Tailor advice to the experience I provide. Do not fabricate achievements."},ru:{task:"Подготовь меня к собеседованию на указанную должность. Составь вероятные вопросы, структуру ответов и вопросы работодателю.",audience:"Кандидат на работу",tone:"Friendly",format:"Step-by-step guide",extra:"Учитывай мой опыт. Не придумывай достижения."}},
+research:{en:{task:"Create a research outline with a focused question, scope, key themes, methodology options and source-evaluation criteria.",audience:"A student or researcher",tone:"Academic",format:"Detailed explanation",extra:"Distinguish facts from hypotheses. Do not invent citations or sources."},ru:{task:"Составь план исследования с чётким вопросом, границами темы, основными направлениями, методологией и критериями оценки источников.",audience:"Студент или исследователь",tone:"Academic",format:"Detailed explanation",extra:"Разделяй факты и гипотезы. Не выдумывай источники и цитаты."}},
+presentation:{en:{task:"Create a persuasive presentation outline with a clear narrative, slide titles, key messages and suggested visuals.",audience:"A professional audience",tone:"Professional",format:"Bullet points",extra:"Keep one main message per slide and flag claims needing evidence."},ru:{task:"Создай убедительную структуру презентации с логичным повествованием, заголовками слайдов, тезисами и идеями визуализации.",audience:"Профессиональная аудитория",tone:"Professional",format:"Bullet points",extra:"Одна главная мысль на слайд; отмечай тезисы, требующие подтверждения."}},
+meeting:{en:{task:"Prepare a focused meeting agenda with topics, time boxes, desired decisions and action-item ownership.",audience:"A project team",tone:"Professional",format:"Table",extra:"Keep timing realistic and distinguish discussion from decisions."},ru:{task:"Подготовь повестку встречи с темами, временем на каждый пункт, ожидаемыми решениями и ответственными.",audience:"Проектная команда",tone:"Professional",format:"Table",extra:"Соблюдай реалистичный тайминг и отделяй обсуждения от решений."}},
+marketing:{en:{task:"Develop a practical marketing strategy covering target segments, positioning, channels, content themes, budget assumptions and success metrics.",audience:"A small business owner or marketing team",tone:"Creative",format:"Step-by-step guide",extra:"State assumptions and avoid unsupported performance guarantees."},ru:{task:"Разработай маркетинговую стратегию: целевые сегменты, позиционирование, каналы, темы контента, бюджетные предположения и метрики успеха.",audience:"Владелец малого бизнеса или маркетинговая команда",tone:"Creative",format:"Step-by-step guide",extra:"Обозначай предположения и не обещай неподтверждённых результатов."}},
+product:{en:{task:"Write an accurate product description from the details I provide. Highlight benefits, use cases and important specifications.",audience:"Potential customers",tone:"Creative",format:"Bullet points",extra:"Do not invent features, certifications, materials or performance claims."},ru:{task:"Напиши точное описание товара по предоставленным характеристикам. Выдели преимущества, сценарии использования и важные параметры.",audience:"Потенциальные покупатели",tone:"Creative",format:"Bullet points",extra:"Не выдумывай функции, сертификаты, материалы или характеристики."}},
+customer:{en:{task:"Draft a helpful customer support response. Acknowledge the concern, explain next steps and use a calm, respectful tone.",audience:"A customer seeking assistance",tone:"Friendly",format:"Detailed explanation",extra:"Do not promise refunds, deadlines or actions unless policy is provided."},ru:{task:"Составь полезный ответ службы поддержки. Признай неудобство, объясни дальнейшие шаги и сохрани уважительный тон.",audience:"Клиент, которому нужна помощь",tone:"Friendly",format:"Detailed explanation",extra:"Не обещай возврат, сроки или действия без соответствующих правил."}},
+translation:{en:{task:"Translate the text into the target language and adapt idioms, register and cultural references for the intended audience.",audience:"Readers in the target language",tone:"Professional",format:"Detailed explanation",extra:"Preserve meaning and formatting. Flag ambiguous phrases instead of guessing."},ru:{task:"Переведи текст на указанный язык и адаптируй идиомы, стиль и культурные отсылки для целевой аудитории.",audience:"Читатели на целевом языке",tone:"Professional",format:"Detailed explanation",extra:"Сохраняй смысл и форматирование. Отмечай неоднозначные фразы."}},
+data:{en:{task:"Analyze the dataset I provide. Identify trends, anomalies and limitations, then suggest useful next analyses.",audience:"A business or research decision-maker",tone:"Professional",format:"Table",extra:"Show calculations where possible and never fabricate missing data."},ru:{task:"Проанализируй предоставленные данные. Найди тенденции, аномалии и ограничения, затем предложи дальнейшие проверки.",audience:"Руководитель или исследователь",tone:"Professional",format:"Table",extra:"По возможности показывай расчёты и не выдумывай отсутствующие данные."}},
+travel:{en:{task:"Create a practical travel itinerary from my destination, dates, interests and constraints. Organize days by area and use realistic pacing.",audience:"A traveler planning a trip",tone:"Friendly",format:"Step-by-step guide",extra:"Label estimates and remind me to verify opening hours, transport and booking requirements."},ru:{task:"Составь маршрут путешествия с учётом направления, дат, интересов и ограничений. Распредели дни по районам и соблюдай реалистичный темп.",audience:"Путешественник, планирующий поездку",tone:"Friendly",format:"Step-by-step guide",extra:"Отмечай оценки и напоминай проверять часы работы, транспорт и бронирование."}}
+};
+
+
+const STORAGE_KEYS={favorites:'useful-ai-tools-favorites-v1',custom:'useful-ai-tools-custom-templates-v1'};
+let favorites=[];
+let customTemplates=[];
+
+function readStored(key,fallback){
+try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}catch(e){return fallback;}
+}
+function writeStored(key,value){
+try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}
+}
+function loadUserTemplates(){
+const savedFavorites=readStored(STORAGE_KEYS.favorites,[]);
+const savedCustom=readStored(STORAGE_KEYS.custom,[]);
+customTemplates=Array.isArray(savedCustom)?savedCustom.filter(item=>
+item&&typeof item.id==='string'&&item.id.startsWith('custom-')&&
+typeof item.name==='string'&&item.name.trim().length>0&&item.name.length<=50&&
+item.data&&typeof item.data.task==='string'&&item.data.task.trim().length>0&&
+typeof item.data.audience==='string'&&
+['Professional','Friendly','Creative','Academic','Simple and clear'].includes(item.data.tone)&&
+['Step-by-step guide','Detailed explanation','Bullet points','Table','Short summary'].includes(item.data.format)&&
+typeof item.data.extra==='string'
+):[];
+const validIds=new Set([...Object.keys(promptTemplates),...customTemplates.map(item=>item.id)]);
+favorites=Array.isArray(savedFavorites)?[...new Set(savedFavorites.filter(id=>typeof id==='string'&&validIds.has(id)))]:[];
+}
+function selectedTemplateId(){return document.getElementById('templateSelect').value;}
+function isFavorite(id){return favorites.includes(id);}
+function refreshTemplateControls(){
+const id=selectedTemplateId();
+const t=translations[lang];
+const favoriteButton=document.getElementById('favoriteBtn');
+if(favoriteButton)favoriteButton.textContent=isFavorite(id)?t.favoriteRemove:t.favoriteAdd;
+const custom=customTemplates.some(item=>item.id===id);
+const deleteButton=document.getElementById('deleteTemplateBtn');
+if(deleteButton)deleteButton.disabled=!custom;
+}
+function rebuildTemplateOptions(){
+const select=document.getElementById('templateSelect');
+const current=select.value;
+select.querySelectorAll('option[data-custom="true"]').forEach(option=>option.remove());
+customTemplates.forEach(item=>{
+const option=document.createElement('option');
+option.value=item.id;option.textContent=item.name;option.dataset.custom='true';
+select.appendChild(option);
+});
+if([...select.options].some(option=>option.value===current))select.value=current;
+filterTemplates();refreshTemplateControls();
+}
+function toggleFavorite(){
+const id=selectedTemplateId();
+if(isFavorite(id))favorites=favorites.filter(value=>value!==id);else favorites.push(id);
+const ok=writeStored(STORAGE_KEYS.favorites,favorites);
+refreshTemplateControls();
+document.getElementById('templateStatus').textContent=ok?translations[lang].favoriteSaved:translations[lang].storageError;
+}
+function saveCustomTemplate(){
+const name=document.getElementById('customName').value.trim();
+const t=translations[lang];
+if(!name){document.getElementById('templateStatus').textContent=t.nameRequired;document.getElementById('customName').focus();return;}
+const id='custom-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
+const data={task:document.getElementById('task').value.trim(),audience:document.getElementById('audience').value.trim(),tone:document.getElementById('tone').value,format:document.getElementById('format').value,extra:document.getElementById('extra').value.trim()};
+if(!data.task){document.getElementById('templateStatus').textContent=translations[lang].empty;document.getElementById('task').focus();return;}
+customTemplates.push({id,name,data});
+if(!writeStored(STORAGE_KEYS.custom,customTemplates)){customTemplates.pop();document.getElementById('templateStatus').textContent=t.storageError;return;}
+rebuildTemplateOptions();document.getElementById('templateSelect').value=id;document.getElementById('customName').value='';
+refreshTemplateControls();document.getElementById('templateStatus').textContent=t.savedCustom;
+}
+function deleteCustomTemplate(){
+const id=selectedTemplateId();
+if(!customTemplates.some(item=>item.id===id)){document.getElementById('templateStatus').textContent=translations[lang].notCustom;return;}
+const previous=customTemplates;
+customTemplates=customTemplates.filter(item=>item.id!==id);
+favorites=favorites.filter(value=>value!==id);
+if(!writeStored(STORAGE_KEYS.custom,customTemplates)||!writeStored(STORAGE_KEYS.favorites,favorites)){customTemplates=previous;document.getElementById('templateStatus').textContent=translations[lang].storageError;return;}
+document.getElementById('templateSelect').value='business';rebuildTemplateOptions();
+document.getElementById('templateStatus').textContent=translations[lang].deletedCustom;
+}
+
+function filterTemplates(){
+const query=document.getElementById('templateSearch').value.trim().toLocaleLowerCase();
+[...document.getElementById('templateSelect').options].forEach(option=>{
+const matches=option.textContent.toLocaleLowerCase().includes(query);
+const favoriteMatch=!document.getElementById('favoritesOnly').checked||isFavorite(option.value);
+option.hidden=!(matches&&favoriteMatch);
+});
+}
+
+function applyTemplate(){
+const id=selectedTemplateId();
+const custom=customTemplates.find(item=>item.id===id);
+const preset=custom?custom.data:promptTemplates[id][lang];
+document.getElementById('task').value=preset.task;
+document.getElementById('audience').value=preset.audience;
+document.getElementById('tone').value=preset.tone;
+document.getElementById('format').value=preset.format;
+document.getElementById('extra').value=preset.extra;
+refreshTemplateControls();
+generate();
+}
+
+function generate(){
+const t=translations[lang];
+const task=document.getElementById('task').value.trim();
+if(!task){document.getElementById('status').textContent=t.empty;document.getElementById('task').focus();return;}
+const audience=document.getElementById('audience').value.trim()||(lang==='ru'?'Общая аудитория':'General audience');
+const tone=document.getElementById('tone').value;
+const format=document.getElementById('format').value;
+const extra=document.getElementById('extra').value.trim()||(lang==='ru'?'Нет дополнительных требований':'No additional requirements');
+
+const prompt=`${t.role}
+
+${t.taskWord}
+${task}
+
+${t.audienceWord}
+${audience}
+
+${t.toneWord}
+${lang==='ru'?toneValues[tone]:tone}
+
+${t.formatWord}
+${lang==='ru'?formatValues[format]:format}
+
+${t.extraWord}
+${extra}
+
+${t.instruction}`;
+
+document.getElementById('result').value=prompt;
+document.getElementById('status').textContent=t.ready;
+}
+
+async function copyPrompt(){
+const result=document.getElementById('result');
+const t=translations[lang];
+if(!result.value){document.getElementById('status').textContent=t.noPrompt;return;}
+try{
+if(navigator.clipboard&&window.isSecureContext){
+await navigator.clipboard.writeText(result.value);
+}else{
+result.focus();
+result.select();
+const copied=document.execCommand('copy');
+if(!copied) throw new Error('Clipboard copy was not available');
+}
+document.getElementById('status').textContent=t.copied;
+}catch(e){
+result.focus();
+result.select();
+document.getElementById('status').textContent=t.copyError;
+}
+}
+
+function clearAll(){
+document.getElementById('task').value='';
+document.getElementById('audience').value='';
+document.getElementById('extra').value='';
+document.getElementById('result').value='';
+document.getElementById('status').textContent=translations[lang].cleared;
+document.getElementById('tone').selectedIndex=0;
+document.getElementById('format').selectedIndex=0;
+}
+
+loadUserTemplates();
+rebuildTemplateOptions();
+document.getElementById('templateSelect').addEventListener('change',refreshTemplateControls);
+setLang('en');
