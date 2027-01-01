@@ -1,5 +1,11 @@
 const { test, expect } = require('@playwright/test');
 
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+});
+
 test('exports all personal data in a versioned JSON backup', async ({ page }) => {
   await page.evaluate(() => {
     localStorage.setItem('useful-ai-tools-favorites-v1', JSON.stringify(['business']));
