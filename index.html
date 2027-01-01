@@ -209,7 +209,7 @@ document.getElementById('deleteTemplateBtn').textContent=t.deleteCustom;
 refreshTemplateControls();
 document.getElementById('templateBtn').textContent=t.templateButton;
 const templateNames=lang==='ru'?{business:'Бизнес-план',social:'Контент для соцсетей',learning:'План обучения',coding:'Проверка кода',resume:'Резюме',email:'Деловое письмо',interview:'Подготовка к собеседованию',research:'План исследования',presentation:'План презентации',meeting:'Повестка встречи',marketing:'Маркетинговая стратегия',product:'Описание продукта',customer:'Ответ клиенту',translation:'Перевод и адаптация',data:'Анализ данных',travel:'План путешествия'}:{business:'Business plan',social:'Social media content',learning:'Learning plan',coding:'Debug and explain code',resume:'CV and resume',email:'Professional email',interview:'Interview preparation',research:'Research outline',presentation:'Presentation plan',meeting:'Meeting agenda',marketing:'Marketing strategy',product:'Product description',customer:'Customer support reply',translation:'Translation and localization',data:'Data analysis',travel:'Travel itinerary'};
-[...document.getElementById('templateSelect').options].forEach(o=>o.textContent=templateNames[o.value]);
+[...document.getElementById('templateSelect').options].forEach(o=>{if(templateNames[o.value])o.textContent=templateNames[o.value];});
 document.getElementById('taskLabel').textContent=t.task;
 document.getElementById('task').placeholder=t.taskHint;
 document.getElementById('audienceLabel').textContent=t.audience;
