@@ -52,6 +52,10 @@ cd useful-ai-tools
 
 Bug reports, suggestions, translations, and code improvements are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
+### Security
+
+Please read [SECURITY.md](SECURITY.md) before reporting a potentially sensitive security issue. Do not post passwords, access tokens, or private user data in public issues.
+
 ### License
 
 This project is released under the MIT License. See [LICENSE](LICENSE).
