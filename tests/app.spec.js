@@ -78,3 +78,30 @@ test('switches interface language to Russian', async ({ page }) => {
   await expect(page.locator('#generateBtn')).toHaveText('Создать запрос');
   await expect(page.locator('#taskLabel')).toHaveText('Что должен сделать искусственный интеллект?');
 });
+
+test('main controls remain usable at a narrow mobile viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto('/');
+
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth
+  }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+
+  await page.locator('#task').fill('Plan a simple weekly schedule');
+  await page.locator('#generateBtn').click();
+  await expect(page.locator('#result')).toHaveValue(/Plan a simple weekly schedule/);
+});
+
+test('primary controls can be reached and activated with the keyboard', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#enBtn')).toBeFocused();
+
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#ruBtn')).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+});
