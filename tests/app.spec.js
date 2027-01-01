@@ -429,3 +429,30 @@ test('generated prompts include a consistent quality and uncertainty framework i
   await expect(page.locator('#result')).toHaveValue(/отделяй проверенные факты от оценок и мнений/);
   await expect(page.locator('#result')).toHaveValue(/Проверяй расчёты и внутреннюю согласованность/);
 });
+
+
+test('saved library can search, sort, and edit tags and notes in both languages', async ({ page }) => {
+  for (const task of ['Zebra project plan', 'Alpha customer strategy']) {
+    await page.locator('#task').fill(task);
+    await page.locator('#generateBtn').click();
+    const row = page.locator('.history-item').filter({ hasText: task });
+    await row.locator('[data-action="save"]').click();
+  }
+  await expect(page.locator('.saved-prompt-item')).toHaveCount(2);
+  await page.locator('#savedPromptSearch').fill('Zebra');
+  await expect(page.locator('.saved-prompt-item')).toHaveCount(1);
+  await expect(page.locator('.saved-prompt-item')).toContainText('Zebra project plan');
+  await page.locator('#savedPromptSearch').fill('');
+  await page.locator('#savedPromptSort').selectOption('az');
+  await expect(page.locator('.saved-prompt-item').first()).toContainText('Alpha customer strategy');
+  await page.locator('.saved-prompt-item').filter({ hasText: 'Alpha customer strategy' }).locator('[data-action="edit-saved"]').click();
+  await page.locator('.saved-prompt-editor input').fill('work, planning');
+  await page.locator('.saved-prompt-editor textarea').fill('Review this next week.');
+  await page.locator('.saved-prompt-editor button').first().click();
+  await expect(page.locator('.saved-prompt-item').filter({ hasText: 'Alpha customer strategy' })).toContainText('work, planning');
+  await page.reload();
+  await expect(page.locator('.saved-prompt-item').filter({ hasText: 'Review this next week.' })).toHaveCount(1);
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#savedPromptSearch')).toHaveAttribute('placeholder', 'Поиск по сохранённым промптам...');
+  await expect(page.locator('.saved-prompt-item').first().locator('[data-action="edit-saved"]')).toHaveText('Изменить детали');
+});
