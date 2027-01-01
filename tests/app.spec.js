@@ -116,3 +116,30 @@ test('custom template name input has an explicit accessible label', async ({ pag
   await page.locator('#ruBtn').click();
   await expect(page.getByLabel('Название пользовательского шаблона')).toBeVisible();
 });
+
+test('recovers safely when saved browser data contains invalid JSON', async ({ page }) => {
+  await page.evaluate(() => {
+    localStorage.setItem('useful-ai-tools-favorites-v1', '{invalid json');
+    localStorage.setItem('useful-ai-tools-custom-templates-v1', 'not-json');
+  });
+  await page.reload();
+
+  await expect(page.locator('#templateSelect option')).toHaveCount(16);
+  await expect(page.locator('#templateSelect')).toHaveValue('business');
+  await expect(page.locator('#status')).toBeEmpty();
+});
+
+test('custom template favorites persist after reload', async ({ page }) => {
+  await page.locator('#task').fill('Prepare a monthly report');
+  await page.locator('#customName').fill('Monthly report');
+  await page.locator('#saveTemplateBtn').click();
+
+  const customValue = await page.locator('#templateSelect').inputValue();
+  await page.locator('#favoriteBtn').click();
+  await expect(page.locator('#favoriteBtn')).toContainText('Remove from favorites');
+
+  await page.reload();
+  await page.locator('#favoritesOnly').check();
+  await expect(page.locator(`#templateSelect option[value="${customValue}"]`)).toHaveJSProperty('hidden', false);
+  await expect(page.locator('#templateSelect option[value="business"]')).toHaveJSProperty('hidden', true);
+});
