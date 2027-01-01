@@ -755,3 +755,96 @@ setLang('en');
     exportButton.textContent = 'Экспортировать мои данные';
   });
 })();
+
+// Task-first workflow: turn raw meeting notes into a structured follow-up prompt.
+// This intentionally prepares a prompt for an external AI assistant; it does not call an AI API.
+(() => {
+  const notes = document.getElementById('meetingNotes');
+  const audience = document.getElementById('meetingAudience');
+  const goal = document.getElementById('meetingGoal');
+  const button = document.getElementById('meetingGenerateBtn');
+  const status = document.getElementById('meetingWorkflowStatus');
+  if (!notes || !audience || !goal || !button || !status) return;
+
+  const copy = {
+    en: {
+      empty: 'Add your meeting notes first.',
+      task: 'Turn these meeting notes into a practical follow-up package:',
+      audience: 'Follow-up recipients',
+      goal: 'Desired next outcome',
+      missingGoal: 'No additional outcome specified.',
+      requirements: 'Create: (1) a concise meeting recap, (2) confirmed decisions, (3) an action-item table with owner and deadline only when explicitly stated, (4) open questions and risks, and (5) a ready-to-edit follow-up email. Do not invent decisions, owners, dates or commitments. Mark missing details as “Not specified”. Keep the tone professional and the output easy to scan.',
+      ready: 'Follow-up prompt created below. Review it, then copy it into your AI assistant.'
+    },
+    ru: {
+      empty: 'Сначала добавьте заметки встречи.',
+      task: 'Преобразуй эти заметки встречи в практический пакет дальнейших действий:',
+      audience: 'Получатели итогового сообщения',
+      goal: 'Желаемый следующий результат',
+      missingGoal: 'Дополнительный результат не указан.',
+      requirements: 'Подготовь: (1) краткое резюме встречи, (2) подтверждённые решения, (3) таблицу задач с ответственными и сроками только если они прямо указаны, (4) открытые вопросы и риски, (5) черновик письма по итогам встречи. Не выдумывай решения, ответственных, даты или обязательства. Отмечай отсутствующие сведения как «Не указано». Используй деловой тон и удобную структуру.',
+      ready: 'Промпт создан ниже. Проверь его и скопируй в свой ИИ-помощник.'
+    }
+  };
+
+  const setWorkflowLanguage = () => {
+    const ru = lang === 'ru';
+    const t = ru ? {
+      heading: 'Превратите заметки встречи в план действий',
+      description: 'Создайте резюме, решения, список задач и черновик письма по итогам встречи.',
+      notes: 'Добавьте заметки встречи',
+      notesHint: 'Черновые заметки, решения, вопросы и следующие шаги...',
+      audience: 'Кому отправить итоги?',
+      audienceHint: 'Например: команда проекта и заказчик',
+      goal: 'Какой следующий результат нужен? (необязательно)',
+      goalHint: 'Например: согласовать объём и начать пилот',
+      privacy: 'Промпт создаётся локально; запрос к ИИ не отправляется. Он сохраняется в истории генераций этого браузера.',
+      button: 'Создать промпт для итогов встречи'
+    } : {
+      heading: 'Turn meeting notes into a follow-up',
+      description: 'Create a clear recap, decisions, action items and a follow-up email draft from your notes.',
+      notes: 'Paste your meeting notes',
+      notesHint: 'Raw notes, decisions, questions and next steps...',
+      audience: 'Who should receive the follow-up?',
+      audienceHint: 'e.g. Project team and client',
+      goal: 'What should happen next? (optional)',
+      goalHint: 'e.g. Confirm scope and start the pilot',
+      privacy: "This creates a prompt locally; no AI request is sent. The prompt is saved in this browser's generation history.",
+      button: 'Build follow-up prompt'
+    };
+    document.getElementById('workflowHeading').textContent = t.heading;
+    document.getElementById('workflowDescription').textContent = t.description;
+    document.getElementById('workflowNotesLabel').textContent = t.notes;
+    notes.placeholder = t.notesHint;
+    document.getElementById('workflowAudienceLabel').textContent = t.audience;
+    audience.placeholder = t.audienceHint;
+    document.getElementById('workflowGoalLabel').textContent = t.goal;
+    goal.placeholder = t.goalHint;
+    document.getElementById('workflowPrivacy').textContent = t.privacy;
+    button.textContent = t.button;
+  };
+
+  button.addEventListener('click', () => {
+    const meetingNotes = notes.value.trim();
+    const t = copy[lang === 'ru' ? 'ru' : 'en'];
+    if (!meetingNotes) {
+      status.textContent = t.empty;
+      notes.focus();
+      return;
+    }
+    const ru = lang === 'ru';
+    document.getElementById('task').value = t.task + '\n\n' + meetingNotes;
+    document.getElementById('audience').value = audience.value.trim() || (ru ? 'Участники встречи' : 'Meeting participants');
+    document.getElementById('tone').value = 'Professional';
+    document.getElementById('format').value = 'Table';
+    const nextOutcome = goal.value.trim() || t.missingGoal;
+    document.getElementById('extra').value = (ru ? 'Желаемый следующий результат: ' : 'Desired next outcome: ') + nextOutcome + '\n\n' + t.requirements;
+    generate();
+    status.textContent = t.ready;
+    document.getElementById('result').scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+
+  document.getElementById('enBtn')?.addEventListener('click', setWorkflowLanguage);
+  document.getElementById('ruBtn')?.addEventListener('click', setWorkflowLanguage);
+  setWorkflowLanguage();
+})();
