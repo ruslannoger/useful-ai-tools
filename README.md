@@ -6,50 +6,51 @@ Free, open-source tools that make everyday work with AI assistants easier.
 
 **Live demo:** https://ruslannoger.github.io/useful-ai-tools/
 
-AI Prompt Builder helps you turn a task description into a structured prompt that you can use with ChatGPT or another AI assistant.
+AI Prompt Builder turns a task description into a structured prompt that you can use with ChatGPT or another AI assistant.
 
 ### Features
 
 - English and Russian interface.
 - Sixteen ready-made templates covering business, social media, learning, coding, CVs, email, interviews, research, presentations, meetings, marketing, product descriptions, customer support, translation, data analysis, and travel.
-- Search across ready-made and custom templates.
-- Save any current prompt setup as a reusable custom template.
-- Mark ready-made or custom templates as favorites and filter the list to favorites.
-- Favorites and custom templates are stored locally in the browser on the current device; they are not synchronized between devices.
-- Custom task, target audience, tone, output format, and extra requirements.
-- Generate a structured prompt in the browser.
-- Copy the prompt to use in your preferred AI assistant.
-- Responsive layout for mobile and desktop.
+- Search templates by name and prompt content, with category filters and favorites-only view.
+- Save custom templates based on your current task, audience, tone, format, and requirements.
+- Generate prompts with guidance to state assumptions, distinguish facts from estimates, explain uncertainty, cite sources for research, and check calculations.
+- Keep the 20 most recent generated prompts in browser history; restore or delete entries.
+- Save up to 100 prompts in a separate personal library; restore or remove saved prompts.
+- Favorites, custom templates, generation history, and saved prompts are stored locally in the current browser. They are not synchronized between devices.
+- Responsive layout, keyboard support, and accessible status feedback.
 
 ### How to use
 
 1. Open the [live demo](https://ruslannoger.github.io/useful-ai-tools/).
 2. Choose English or Russian.
-3. Search and select a ready-made template, or describe your own task. You can save your setup as a custom template and mark templates as favorites.
-4. Adjust the audience, tone, output format, and any extra requirements.
-5. Select **Generate Prompt** (or the translated equivalent).
-6. Copy the result and paste it into your preferred AI assistant.
+3. Search or filter the templates, or describe your own task.
+4. Set the target audience, tone, output format, and additional requirements.
+5. Select **Generate Prompt**.
+6. Copy the result into your preferred AI assistant. You can later restore it from history or save it to your personal library.
 
 ### What this project does
 
 The tool creates and formats prompt text in your browser. It does **not** call an AI model or generate the final answer itself. You use the copied prompt with an AI assistant of your choice.
 
-The current implementation does not send form contents to a project backend or third-party API. The copy button uses the browser clipboard where supported.
+The current implementation does not send prompt contents to a project backend or third-party API. Browser storage is local to the current browser profile; clearing site data or changing devices may remove or make the saved data unavailable. The copy button uses the browser clipboard where supported.
 
 ### Technology
 
-- HTML
-- CSS
-- Vanilla JavaScript
-- GitHub Pages for hosting
+- HTML, CSS, and vanilla JavaScript.
+- GitHub Pages hosting.
+- Playwright browser regression tests and GitHub Actions validation.
 
 ### Run locally
 
-Clone the repository and open `index.html` in a modern web browser. No build step or package installation is required.
+Clone the repository and open `index.html` in a modern browser. The site itself has no build step or runtime dependencies.
+
+To run the browser regression tests, install the development dependencies and Playwright Chromium:
 
 ```bash
-git clone https://github.com/ruslannoger/useful-ai-tools.git
-cd useful-ai-tools
+npm install
+npx playwright install chromium
+npm run test:e2e
 ```
 
 ### Contributing
