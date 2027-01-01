@@ -228,10 +228,10 @@ function toggleFavorite(){
 const id=selectedTemplateId();
 const previous=favorites;
 const next=isFavorite(id)?favorites.filter(value=>value!==id):[...favorites,id];
-if(writeStored(STORAGE_KEYS.favorites,next))favorites=next;
-else favorites=previous;
+const ok=writeStored(STORAGE_KEYS.favorites,next);
+favorites=ok?next:previous;
 refreshTemplateControls();
-document.getElementById('templateStatus').textContent=isFavorite(id)===next.includes(id)&&favorites===next?translations[lang].favoriteSaved:translations[lang].storageError;
+document.getElementById('templateStatus').textContent=ok?translations[lang].favoriteSaved:translations[lang].storageError;
 }
 function saveCustomTemplate(){
 const name=document.getElementById('customName').value.trim();
