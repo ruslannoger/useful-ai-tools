@@ -1,43 +1,57 @@
-
 # Useful AI Tools
 
-Free and open-source tools designed to make everyday AI use easier.
+Free, open-source tools that make everyday work with AI assistants easier.
 
 ## AI Prompt Builder
 
-A simple tool for creating structured prompts for AI assistants.
+**Live demo:** https://ruslannoger.github.io/useful-ai-tools/
 
-### Live Demo
-
-https://ruslannoger.github.io/useful-ai-tools/
+AI Prompt Builder helps you turn a task description into a structured prompt that you can use with ChatGPT or another AI assistant.
 
 ### Features
 
-- Generate structured AI prompts
-- Choose the desired tone
-- Select an output format
-- Customize instructions
-- Copy generated prompts
-- Works on mobile devices
+- English and Russian interface.
+- Four ready-made templates: business plan, social media content, learning plan, and code review.
+- Custom task, target audience, tone, output format, and extra requirements.
+- Generate a structured prompt in the browser.
+- Copy the prompt to use in your preferred AI assistant.
+- Responsive layout for mobile and desktop.
 
-### How to Use
+### How to use
 
-1. Open the AI Prompt Builder.
-2. Describe your task.
-3. Choose your audience and tone.
-4. Select an output format.
-5. Generate and copy your prompt.
+1. Open the [live demo](https://ruslannoger.github.io/useful-ai-tools/).
+2. Choose English or Russian.
+3. Select a ready-made template, or describe your own task.
+4. Adjust the audience, tone, output format, and any extra requirements.
+5. Select **Generate Prompt** (or the translated equivalent).
+6. Copy the result and paste it into your preferred AI assistant.
+
+### What this project does
+
+The tool creates and formats prompt text in your browser. It does **not** call an AI model or generate the final answer itself. You use the copied prompt with an AI assistant of your choice.
+
+The current implementation does not send form contents to a project backend or third-party API. The copy button uses the browser clipboard where supported.
 
 ### Technology
 
 - HTML
 - CSS
-- JavaScript
+- Vanilla JavaScript
+- GitHub Pages for hosting
+
+### Run locally
+
+Clone the repository and open `index.html` in a modern web browser. No build step or package installation is required.
+
+```bash
+git clone https://github.com/ruslannoger/useful-ai-tools.git
+cd useful-ai-tools
+```
+
+### Contributing
+
+Bug reports, suggestions, translations, and code improvements are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ### License
 
-MIT License
-
-## Contributions
-
-Suggestions, bug reports and improvements are welcome.
+This project is released under the MIT License. See [LICENSE](LICENSE).
