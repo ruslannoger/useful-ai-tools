@@ -351,5 +351,16 @@ document.getElementById('format').selectedIndex=0;
 
 loadUserTemplates();
 rebuildTemplateOptions();
+document.getElementById('enBtn').addEventListener('click',()=>setLang('en'));
+document.getElementById('ruBtn').addEventListener('click',()=>setLang('ru'));
+document.getElementById('templateSearch').addEventListener('input',filterTemplates);
 document.getElementById('templateSelect').addEventListener('change',refreshTemplateControls);
+document.getElementById('templateBtn').addEventListener('click',applyTemplate);
+document.getElementById('favoriteBtn').addEventListener('click',toggleFavorite);
+document.getElementById('favoritesOnly').addEventListener('change',filterTemplates);
+document.getElementById('saveTemplateBtn').addEventListener('click',saveCustomTemplate);
+document.getElementById('deleteTemplateBtn').addEventListener('click',deleteCustomTemplate);
+document.getElementById('generateBtn').addEventListener('click',generate);
+document.getElementById('copyBtn').addEventListener('click',copyPrompt);
+document.getElementById('clearBtn').addEventListener('click',clearAll);
 setLang('en');
