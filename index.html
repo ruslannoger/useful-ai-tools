@@ -8,17 +8,18 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<main id="mainContent">
 <header>
 <h1>AI Prompt Builder</h1>
 <div class="lang">
-<button id="enBtn" class="active" onclick="setLang('en')">EN</button>
-<button id="ruBtn" onclick="setLang('ru')">RU</button>
+<button type="button" id="enBtn" class="active" aria-pressed="true" onclick="setLang('en')">EN</button>
+<button type="button" id="ruBtn" aria-pressed="false" onclick="setLang('ru')">RU</button>
 </div>
 </header>
 
 <p id="subtitle">Create better prompts for ChatGPT and other AI assistants.</p>
-<section class="template-box"><label id="templateLabel" for="templateSelect">Start with a ready-made template</label><input id="templateSearch" type="search" placeholder="Search templates..." oninput="filterTemplates()" aria-label="Search templates"><select id="templateSelect"><option value="business">Business plan</option><option value="social">Social media content</option><option value="learning">Learning plan</option><option value="coding">Debug and explain code</option>
+<section class="template-box"><label id="templateLabel" for="templateSelect">Start with a ready-made template</label><input id="templateSearch" type="search" aria-controls="templateSelect" placeholder="Search templates..." oninput="filterTemplates()" aria-label="Search templates"><select id="templateSelect"><option value="business">Business plan</option><option value="social">Social media content</option><option value="learning">Learning plan</option><option value="coding">Debug and explain code</option>
 <option value="resume">CV and resume</option>
 <option value="email">Professional email</option>
 <option value="interview">Interview preparation</option>
@@ -32,8 +33,8 @@
 <option value="data">Data analysis</option>
 <option value="travel">Travel itinerary</option></select><button id="templateBtn" onclick="applyTemplate()">Use template and generate</button>
 <div class="template-tools">
-<button type="button" class="secondary" id="favoriteBtn" onclick="toggleFavorite()">☆ Add to favorites</button>
-<label class="inline-label"><input type="checkbox" id="favoritesOnly" onchange="filterTemplates()"> <span id="favoritesLabel">Show favorites only</span></label>
+<button type="button" class="secondary" id="favoriteBtn" aria-pressed="false" onclick="toggleFavorite()">☆ Add to favorites</button>
+<label class="inline-label"><input type="checkbox" id="favoritesOnly" aria-controls="templateSelect" onchange="filterTemplates()"> <span id="favoritesLabel">Show favorites only</span></label>
 <label class="sr-only" id="customNameLabel" for="customName">Name your custom template</label><input id="customName" type="text" maxlength="50" placeholder="Name your custom template">
 <button type="button" class="secondary" id="saveTemplateBtn" onclick="saveCustomTemplate()">Save current fields as template</button>
 <button type="button" class="secondary" id="deleteTemplateBtn" onclick="deleteCustomTemplate()">Delete selected custom template</button>
