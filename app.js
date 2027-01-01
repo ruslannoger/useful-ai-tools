@@ -5,7 +5,7 @@ en:{
 subtitle:'Create better prompts for ChatGPT and other AI assistants.',
 task:'What do you want AI to do?',
 template:'Start with a ready-made template',
-searchHint:'Search templates...',
+searchHint:'Search templates...',categoryLabel:'Filter templates by category',categories:{all:'All categories',business:'Business & marketing',writing:'Writing & communication',learning:'Learning & research',technology:'Technology & data',career:'Career & productivity',lifestyle:'Travel & lifestyle',custom:'Custom templates'},
 favoriteAdd:'☆ Add to favorites',favoriteRemove:'★ Remove from favorites',favoritesOnly:'Show favorites only',customName:'Name your custom template',customNameLabel:'Name your custom template',saveCustom:'Save current fields as template',deleteCustom:'Delete selected custom template',savedCustom:'Custom template saved.',deletedCustom:'Custom template deleted.',nameRequired:'Enter a name for your template.',favoriteSaved:'Favorites updated.',storageError:'Browser storage is unavailable; changes may not persist.',notCustom:'Select one of your custom templates first.',
 templateButton:'Use template and generate',
 taskHint:'Describe your task...',
@@ -38,7 +38,7 @@ ru:{
 subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',
 task:'Что должен сделать искусственный интеллект?',
 template:'Выберите готовый шаблон',
-searchHint:'Поиск шаблонов...',
+searchHint:'Поиск шаблонов...',categoryLabel:'Фильтр шаблонов по категории',categories:{all:'Все категории',business:'Бизнес и маркетинг',writing:'Тексты и коммуникация',learning:'Обучение и исследования',technology:'Технологии и данные',career:'Карьера и продуктивность',lifestyle:'Путешествия и досуг',custom:'Мои шаблоны'},
 favoriteAdd:'☆ В избранное',favoriteRemove:'★ Убрать из избранного',favoritesOnly:'Показывать только избранное',customName:'Название вашего шаблона',customNameLabel:'Название пользовательского шаблона',saveCustom:'Сохранить текущие поля как шаблон',deleteCustom:'Удалить выбранный пользовательский шаблон',savedCustom:'Пользовательский шаблон сохранён.',deletedCustom:'Пользовательский шаблон удалён.',nameRequired:'Введите название шаблона.',favoriteSaved:'Избранное обновлено.',storageError:'Хранилище браузера недоступно; изменения могут не сохраниться.',notCustom:'Сначала выберите пользовательский шаблон.',
 templateButton:'Применить шаблон и создать запрос',
 taskHint:'Опишите вашу задачу...',
@@ -91,6 +91,8 @@ document.documentElement.lang=lang;
 document.getElementById('subtitle').textContent=t.subtitle;
 document.getElementById('templateLabel').textContent=t.template;
 document.getElementById('templateSearch').placeholder=t.searchHint;
+document.getElementById('categoryLabel').textContent=t.categoryLabel;
+[...document.getElementById('templateCategory').options].forEach(option=>option.textContent=t.categories[option.value]);
 document.getElementById('templateSearch').setAttribute('aria-label',t.searchHint);
 document.getElementById('favoriteBtn').textContent=translations[lang].favoriteAdd;
 document.getElementById('favoritesLabel').textContent=t.favoritesOnly;
@@ -264,7 +266,9 @@ document.getElementById('templateSelect').value='business';rebuildTemplateOption
 document.getElementById('templateStatus').textContent=translations[lang].deletedCustom;
 }
 
+const templateCategories={business:'business',social:'business',marketing:'business',product:'business',customer:'writing',email:'writing',translation:'writing',learning:'learning',research:'learning',coding:'technology',data:'technology',resume:'career',interview:'career',presentation:'career',meeting:'career',travel:'lifestyle'};
 function filterTemplates(){
+const category=document.getElementById('templateCategory').value;
 const query=document.getElementById('templateSearch').value.trim().toLocaleLowerCase();
 [...document.getElementById('templateSelect').options].forEach(option=>{
 const id=option.value;
@@ -275,7 +279,8 @@ const searchableContent=custom
 : [option.textContent,id,...(preset?['en','ru'].flatMap(language=>{const data=preset[language];return [data.task,data.audience,data.extra,data.tone,data.format];}):[])];
 const matches=searchableContent.filter(Boolean).join(' ').toLocaleLowerCase().includes(query);
 const favoriteMatch=!document.getElementById('favoritesOnly').checked||isFavorite(id);
-option.hidden=!(matches&&favoriteMatch);
+const categoryMatch=(custom?'custom':templateCategories[id]||'custom')===category||category==='all';
+option.hidden=!(matches&&favoriteMatch&&categoryMatch);
 });
 }
 
@@ -360,6 +365,7 @@ rebuildTemplateOptions();
 document.getElementById('enBtn').addEventListener('click',()=>setLang('en'));
 document.getElementById('ruBtn').addEventListener('click',()=>setLang('ru'));
 document.getElementById('templateSearch').addEventListener('input',filterTemplates);
+document.getElementById('templateCategory').addEventListener('change',filterTemplates);
 document.getElementById('templateSelect').addEventListener('change',refreshTemplateControls);
 document.getElementById('templateBtn').addEventListener('click',applyTemplate);
 document.getElementById('favoriteBtn').addEventListener('click',toggleFavorite);
