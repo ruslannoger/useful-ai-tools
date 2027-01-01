@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest an improvement or a new prompt template
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for suggesting an improvement. Please focus on the user problem and avoid sharing personal or sensitive information."
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+      description: Explain what is difficult or missing today.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like to happen?
+      description: Describe your proposed feature or template.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any other approaches or examples?
+    validations:
+      required: false
+  - type: dropdown
+    id: language
+    attributes:
+      label: Preferred interface language
+      options:
+        - English
+        - Russian
+        - Both
+        - No preference
+    validations:
+      required: true
