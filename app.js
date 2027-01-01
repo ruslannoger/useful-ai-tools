@@ -267,8 +267,14 @@ document.getElementById('templateStatus').textContent=translations[lang].deleted
 function filterTemplates(){
 const query=document.getElementById('templateSearch').value.trim().toLocaleLowerCase();
 [...document.getElementById('templateSelect').options].forEach(option=>{
-const matches=option.textContent.toLocaleLowerCase().includes(query);
-const favoriteMatch=!document.getElementById('favoritesOnly').checked||isFavorite(option.value);
+const id=option.value;
+const custom=customTemplates.find(item=>item.id===id);
+const preset=promptTemplates[id];
+const searchableContent=custom
+? [custom.name,custom.data.task,custom.data.audience,custom.data.extra,custom.data.tone,custom.data.format]
+: [option.textContent,id,...(preset?['en','ru'].flatMap(language=>{const data=preset[language];return [data.task,data.audience,data.extra,data.tone,data.format];}):[])];
+const matches=searchableContent.filter(Boolean).join(' ').toLocaleLowerCase().includes(query);
+const favoriteMatch=!document.getElementById('favoritesOnly').checked||isFavorite(id);
 option.hidden=!(matches&&favoriteMatch);
 });
 }
