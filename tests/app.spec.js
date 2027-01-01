@@ -417,3 +417,15 @@ test('prevents duplicate prompts in the personal library and localizes the secti
   await expect(page.locator('#libraryHeading')).toHaveText('Сохранённые промпты');
   await expect(page.locator('.history-item [data-action="save"]')).toHaveText('В библиотеку');
 });
+
+
+test('generated prompts include a consistent quality and uncertainty framework in English and Russian', async ({ page }) => {
+  await page.locator('#task').fill('Compare two project management approaches');
+  await page.locator('#generateBtn').click();
+  await expect(page.locator('#result')).toContainText('distinguish verified facts from estimates or opinions');
+  await expect(page.locator('#result')).toContainText('Check calculations and internal consistency');
+  await page.locator('#ruBtn').click();
+  await page.locator('#generateBtn').click();
+  await expect(page.locator('#result')).toContainText('отделяй проверенные факты от оценок и мнений');
+  await expect(page.locator('#result')).toContainText('Проверяй расчёты и внутреннюю согласованность');
+});
