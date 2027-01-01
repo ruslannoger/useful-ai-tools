@@ -95,3 +95,17 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid #334155;color:#94a3
 .workflow-private-choice{display:flex;align-items:flex-start;gap:10px;margin:16px 0 8px;font-size:13px;font-weight:600;line-height:1.5;color:#dbeafe}
 .workflow-private-choice input{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;accent-color:#60a5fa}
 .workflow-private-choice span{display:block}
+
+
+/* First-run orientation */
+.getting-started{margin:24px 0 30px;padding:clamp(18px,3vw,26px);border:1px solid #3b506c;border-radius:18px;background:rgba(20,32,49,.72)}
+.getting-started .section-heading{margin-bottom:18px}
+.getting-started-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.getting-started-steps li{display:flex;gap:12px;min-width:0;padding:15px;border:1px solid #334b68;border-radius:12px;background:#1e293b}
+.getting-started-number{flex:0 0 auto;color:#7dd3fc;font-size:12px;font-weight:800;letter-spacing:.08em}
+.getting-started-steps h3{margin:0 0 5px;color:#f8fafc;font-size:15px}
+.getting-started-steps p{margin:0 0 10px;color:#b9c9dd;font-size:12px;line-height:1.5}
+.getting-started-steps a{color:#93c5fd;font-size:13px;font-weight:700;text-underline-offset:3px}
+.getting-started-steps a:hover{color:#bfdbfe}
+.getting-started-note{margin:14px 0 0;color:#9fb3ca;font-size:12px}
+@media(max-width:680px){.getting-started-steps{grid-template-columns:1fr}.getting-started-steps li{padding:13px}}

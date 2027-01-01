@@ -684,3 +684,26 @@ test('private meeting prompt option and privacy explanation are localized', asyn
   await expect(page.locator('#meetingWorkflowStatus')).toContainText('без сохранения');
   await expect(page.locator('.history-item')).toHaveCount(0);
 });
+
+
+test('first-run guide explains the three-step workflow and local-only behavior in English and Russian', async ({ page }) => {
+  await expect(page.locator('#gettingStartedHeading')).toHaveText('From task to a ready-to-use prompt');
+  await expect(page.locator('.getting-started-steps li')).toHaveCount(3);
+  await expect(page.locator('#gettingStartedStep1Link')).toHaveAttribute('href', '#templateSearch');
+  await expect(page.locator('#gettingStartedStep2Link')).toHaveAttribute('href', '#task');
+  await expect(page.locator('#gettingStartedStep3Link')).toHaveAttribute('href', '#generateBtn');
+  await expect(page.locator('#gettingStartedNote')).toContainText('does not send them to an AI model');
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#gettingStartedHeading')).toHaveText('От задачи к готовому промпту');
+  await expect(page.locator('#gettingStartedStep1Link')).toHaveText('Посмотреть шаблоны');
+  await expect(page.locator('#gettingStartedStep2Title')).toHaveText('Добавьте контекст');
+  await expect(page.locator('#gettingStartedNote')).toContainText('не отправляет их в ИИ-модель');
+});
+
+test('first-run guide remains readable on a narrow mobile viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.reload();
+  await expect(page.locator('.getting-started-steps li')).toHaveCount(3);
+  const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+});
