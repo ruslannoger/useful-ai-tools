@@ -3,7 +3,7 @@ let activeTemplateCategory='all';
 
 const translations={
 en:{
-subtitle:'Create better prompts for ChatGPT and other AI assistants.',libraryHeading:'Saved prompts',libraryDescription:'Keep useful prompts in your personal library on this browser.',libraryEmpty:'Save a prompt from your history to build your library.',saveToLibrary:'Save to library',savedToLibrary:'Prompt saved to your library.',alreadySaved:'This prompt is already in your library.',removeFromLibrary:'Remove',historyHeading:'Generation history',historyDescription:'Your 20 most recent prompts are saved in this browser only.',historyEmpty:'Generated prompts will appear here.',restorePrompt:'Restore',deletePrompt:'Delete',clearHistory:'Clear history',historyCleared:'Generation history cleared.',historySaved:'Prompt added to your history.',templateCount:count=>`${count} templates available`,selectedTemplateLabel:'Selected template',templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
+subtitle:'Create better prompts for ChatGPT and other AI assistants.',libraryHeading:'Saved prompts',libraryDescription:'Keep useful prompts in your personal library on this browser.',libraryEmpty:'Save a prompt from your history to build your library.',librarySearch:'Search saved prompts...',librarySort:'Sort saved prompts',sortNewest:'Newest first',sortOldest:'Oldest first',sortAZ:'A–Z',libraryNoResults:'No saved prompts match your search.',editDetails:'Edit details',saveDetails:'Save details',cancelEdit:'Cancel',tagsLabel:'Tags (comma-separated)',notesLabel:'Personal note',saveToLibrary:'Save to library',savedToLibrary:'Prompt saved to your library.',alreadySaved:'This prompt is already in your library.',removeFromLibrary:'Remove',historyHeading:'Generation history',historyDescription:'Your 20 most recent prompts are saved in this browser only.',historyEmpty:'Generated prompts will appear here.',restorePrompt:'Restore',deletePrompt:'Delete',clearHistory:'Clear history',historyCleared:'Generation history cleared.',historySaved:'Prompt added to your history.',templateCount:count=>`${count} templates available`,selectedTemplateLabel:'Selected template',templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
 task:'What do you want AI to do?',
 template:'Start with a ready-made template',
 searchHint:'Search templates...',categoryLabel:'Filter templates by category',categories:{all:'All categories',business:'Business & marketing',writing:'Writing & communication',learning:'Learning & research',technology:'Technology & data',career:'Career & productivity',lifestyle:'Travel & lifestyle',custom:'Custom templates'},
@@ -36,7 +36,7 @@ extraWord:'ADDITIONAL REQUIREMENTS:',
 instruction:'Give a clear, accurate and actionable response. State important assumptions, distinguish verified facts from estimates or opinions, and explain uncertainty. For research, use reliable and current sources and cite them. Check calculations and internal consistency. If essential information is missing, ask focused clarifying questions instead of guessing.'
 },
 ru:{
-subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',libraryHeading:'Сохранённые промпты',libraryDescription:'Полезные запросы сохраняются в личной библиотеке этого браузера.',libraryEmpty:'Сохраните запрос из истории, чтобы создать свою библиотеку.',saveToLibrary:'В библиотеку',savedToLibrary:'Запрос сохранён в библиотеке.',alreadySaved:'Этот запрос уже есть в библиотеке.',removeFromLibrary:'Удалить',historyHeading:'История генераций',historyDescription:'Последние 20 запросов сохраняются только в этом браузере.',historyEmpty:'Созданные запросы будут отображаться здесь.',restorePrompt:'Восстановить',deletePrompt:'Удалить',clearHistory:'Очистить историю',historyCleared:'История генераций очищена.',historySaved:'Запрос добавлен в историю.',templateCount:count=>`Доступно шаблонов: ${count}`,selectedTemplateLabel:'Выбранный шаблон',templateEmpty:'По вашим фильтрам ничего не найдено.',resetFilters:'Сбросить фильтры',builderHeading:'Настройте свой запрос',builderDescription:'Добавьте детали, которые сделают результат полезнее.',
+subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',libraryHeading:'Сохранённые промпты',libraryDescription:'Полезные запросы сохраняются в личной библиотеке этого браузера.',libraryEmpty:'Сохраните запрос из истории, чтобы создать свою библиотеку.',librarySearch:'Поиск по сохранённым промптам...',librarySort:'Сортировка сохранённых промптов',sortNewest:'Сначала новые',sortOldest:'Сначала старые',sortAZ:'А–Я',libraryNoResults:'Поиск не дал результатов.',editDetails:'Изменить детали',saveDetails:'Сохранить',cancelEdit:'Отмена',tagsLabel:'Теги (через запятую)',notesLabel:'Личная заметка',saveToLibrary:'В библиотеку',savedToLibrary:'Запрос сохранён в библиотеке.',alreadySaved:'Этот запрос уже есть в библиотеке.',removeFromLibrary:'Удалить',historyHeading:'История генераций',historyDescription:'Последние 20 запросов сохраняются только в этом браузере.',historyEmpty:'Созданные запросы будут отображаться здесь.',restorePrompt:'Восстановить',deletePrompt:'Удалить',clearHistory:'Очистить историю',historyCleared:'История генераций очищена.',historySaved:'Запрос добавлен в историю.',templateCount:count=>`Доступно шаблонов: ${count}`,selectedTemplateLabel:'Выбранный шаблон',templateEmpty:'По вашим фильтрам ничего не найдено.',resetFilters:'Сбросить фильтры',builderHeading:'Настройте свой запрос',builderDescription:'Добавьте детали, которые сделают результат полезнее.',
 task:'Что должен сделать искусственный интеллект?',
 template:'Выберите готовый шаблон',
 searchHint:'Поиск шаблонов...',categoryLabel:'Фильтр шаблонов по категории',categories:{all:'Все категории',business:'Бизнес и маркетинг',writing:'Тексты и коммуникация',learning:'Обучение и исследования',technology:'Технологии и данные',career:'Карьера и продуктивность',lifestyle:'Путешествия и досуг',custom:'Мои шаблоны'},
@@ -238,17 +238,40 @@ function addToLibrary(id){
 function renderSavedPrompts(){
  const list=document.getElementById('savedPromptList');if(!list)return;
  const t=translations[lang];list.replaceChildren();
+ const query=(document.getElementById('savedPromptSearch')?.value||'').trim().toLocaleLowerCase();
+ const sort=document.getElementById('savedPromptSort')?.value||'newest';
+ const entries=[...savedPrompts].filter(entry=>[entry.templateName,entry.task,entry.prompt,entry.tags,entry.notes].filter(Boolean).join(' ').toLocaleLowerCase().includes(query));
+ entries.sort((a,b)=>sort==='oldest'?a.createdAt-b.createdAt:sort==='az'?(a.templateName||a.task).localeCompare(b.templateName||b.task,lang):b.createdAt-a.createdAt);
  document.getElementById('savedPromptEmpty').textContent=t.libraryEmpty;
  document.getElementById('savedPromptEmpty').hidden=savedPrompts.length>0;
- savedPrompts.forEach(entry=>{
+ const noResults=document.getElementById('savedPromptNoResults');noResults.textContent=t.libraryNoResults;noResults.hidden=savedPrompts.length===0||entries.length>0;
+ entries.forEach(entry=>{
   const item=document.createElement('article');item.className='history-item saved-prompt-item';item.dataset.savedPromptId=entry.id;
   const heading=document.createElement('h3');heading.textContent=entry.templateName||entry.task;
   const date=document.createElement('time');date.dateTime=new Date(entry.createdAt).toISOString();date.textContent=new Date(entry.createdAt).toLocaleString(lang==='ru'?'ru-RU':'en-GB');
   const preview=document.createElement('p');preview.textContent=entry.task;
+  const details=document.createElement('p');details.className='saved-prompt-details';details.textContent=[entry.tags?((lang==='ru'?'Теги: ':'Tags: ')+entry.tags):'',entry.notes?((lang==='ru'?'Заметка: ':'Note: ')+entry.notes):''].filter(Boolean).join(' · ');
   const restore=document.createElement('button');restore.type='button';restore.dataset.action='restore-saved';restore.textContent=t.restorePrompt;
+  const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.dataset.action='edit-saved';edit.textContent=t.editDetails;
   const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.dataset.action='remove-saved';remove.textContent=t.removeFromLibrary;
-  item.append(heading,date,preview,restore,remove);list.append(item);
+  item.append(heading,date,preview,details,restore,edit,remove);list.append(item);
  });
+}
+function editSavedPrompt(id){
+ const entry=savedPrompts.find(item=>item.id===id);if(!entry)return;
+ const item=document.querySelector(`.saved-prompt-item[data-saved-prompt-id="${CSS.escape(id)}"]`);if(!item)return;
+ item.querySelector('.saved-prompt-details')?.remove();
+ item.querySelectorAll('button').forEach(button=>button.hidden=true);
+ const form=document.createElement('div');form.className='saved-prompt-editor';
+ const tagsLabel=document.createElement('label');tagsLabel.textContent=translations[lang].tagsLabel;
+ const tags=document.createElement('input');tags.type='text';tags.maxLength=200;tags.value=entry.tags||'';tagsLabel.append(tags);
+ const notesLabel=document.createElement('label');notesLabel.textContent=translations[lang].notesLabel;
+ const notes=document.createElement('textarea');notes.maxLength=1000;notes.value=entry.notes||'';notesLabel.append(notes);
+ const save=document.createElement('button');save.type='button';save.textContent=translations[lang].saveDetails;
+ const cancel=document.createElement('button');cancel.type='button';cancel.className='secondary';cancel.textContent=translations[lang].cancelEdit;
+ save.addEventListener('click',()=>{const next=savedPrompts.map(value=>value.id===id?{...value,tags:tags.value.split(',').map(tag=>tag.trim()).filter(Boolean).join(', '),notes:notes.value.trim()}:value);if(!writeStored(STORAGE_KEYS.library,next)){document.getElementById('status').textContent=translations[lang].storageError;return;}savedPrompts=next;renderSavedPrompts();});
+ cancel.addEventListener('click',renderSavedPrompts);
+ form.append(tagsLabel,notesLabel,save,cancel);item.append(form);tags.focus();
 }
 function removeSavedPrompt(id){
  const next=savedPrompts.filter(item=>item.id!==id);
@@ -546,9 +569,12 @@ document.getElementById('generateBtn').addEventListener('click',generate);
 document.getElementById('copyBtn').addEventListener('click',copyPrompt);
 document.getElementById('clearBtn').addEventListener('click',clearAll);
 document.getElementById('clearHistoryBtn').addEventListener('click',clearGenerationHistory);
+document.getElementById('savedPromptSearch').addEventListener('input',renderSavedPrompts);
+document.getElementById('savedPromptSort').addEventListener('change',renderSavedPrompts);
 document.getElementById('savedPromptList').addEventListener('click',event=>{
  const button=event.target.closest('button[data-action]');const item=event.target.closest('.saved-prompt-item');if(!button||!item)return;
  if(button.dataset.action==='restore-saved')restoreHistoryEntry(item.dataset.savedPromptId);
+ if(button.dataset.action==='edit-saved')editSavedPrompt(item.dataset.savedPromptId);
  if(button.dataset.action==='remove-saved')removeSavedPrompt(item.dataset.savedPromptId);
 });
 document.getElementById('historyList').addEventListener('click',event=>{
