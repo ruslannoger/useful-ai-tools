@@ -618,3 +618,46 @@ test('rejects backup entries with out-of-range timestamps without replacing exis
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('useful-ai-tools-generation-history-v1'))[0].id)).toBe('existing-history');
 });
 
+
+
+test('meeting follow-up workflow builds a structured prompt from notes', async ({ page }) => {
+  await page.locator('#meetingNotes').fill('Discussed pilot launch. Alex will confirm the timeline by Friday. Budget approval is still open.');
+  await page.locator('#meetingAudience').fill('Project team and client');
+  await page.locator('#meetingGoal').fill('Confirm scope and start the pilot');
+  await page.locator('#meetingGenerateBtn').click();
+
+  await expect(page.locator('#result')).toHaveValue(/Discussed pilot launch/);
+  await expect(page.locator('#result')).toHaveValue(/Project team and client/);
+  await expect(page.locator('#result')).toHaveValue(/action-item table/);
+  await expect(page.locator('#result')).toHaveValue(/Do not invent decisions, owners, dates or commitments/);
+  await expect(page.locator('#meetingWorkflowStatus')).toContainText('Follow-up prompt created');
+  await expect(page.locator('.history-item')).toHaveCount(1);
+});
+
+test('meeting follow-up workflow is bilingual and validates empty notes', async ({ page }) => {
+  await page.locator('#meetingGenerateBtn').click();
+  await expect(page.locator('#meetingWorkflowStatus')).toHaveText('Add your meeting notes first.');
+  await expect(page.locator('#meetingNotes')).toBeFocused();
+
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#workflowHeading')).toHaveText('Превратите заметки встречи в план действий');
+  await expect(page.locator('#meetingGenerateBtn')).toHaveText('Создать промпт для итогов встречи');
+  await page.locator('#meetingNotes').fill('Обсудили запуск пилота. Анна уточнит сроки до пятницы.');
+  await page.locator('#meetingGenerateBtn').click();
+  await expect(page.locator('#result')).toHaveValue(/Обсудили запуск пилота/);
+  await expect(page.locator('#result')).toHaveValue(/Не выдумывай решения/);
+  await expect(page.locator('#meetingWorkflowStatus')).toContainText('Промпт создан ниже');
+});
+
+test('meeting follow-up workflow fits a narrow mobile viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.reload();
+  await page.locator('#meetingNotes').fill('Review launch readiness and open risks.');
+  await page.locator('#meetingGenerateBtn').click();
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth
+  }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+  await expect(page.locator('#result')).toHaveValue(/Review launch readiness/);
+});
