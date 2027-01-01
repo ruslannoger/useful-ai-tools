@@ -45,6 +45,30 @@ test('search filters templates without removing options', async ({ page }) => {
   await expect(select.locator('option[value="business"]')).toHaveJSProperty('hidden', false);
 });
 
+test('category filter narrows built-in templates and resets to all categories', async ({ page }) => {
+  const select = page.locator('#templateSelect');
+  await page.locator('#templateCategory').selectOption('technology');
+  await expect(select.locator('option[value="coding"]')).toHaveJSProperty('hidden', false);
+  await expect(select.locator('option[value="business"]')).toHaveJSProperty('hidden', true);
+  await page.locator('#templateCategory').selectOption('all');
+  await expect(select.locator('option[value="business"]')).toHaveJSProperty('hidden', false);
+});
+
+test('category filter includes custom templates', async ({ page }) => {
+  await page.locator('#task').fill('Prepare a custom plan');
+  await page.locator('#customName').fill('My custom plan');
+  await page.locator('#saveTemplateBtn').click();
+  const customOption = page.locator('#templateSelect option').filter({ hasText: 'My custom plan' });
+  await page.locator('#templateCategory').selectOption('custom');
+  await expect(customOption).toHaveJSProperty('hidden', false);
+  await expect(page.locator('#templateSelect option[value="business"]')).toHaveJSProperty('hidden', true);
+});
+
+test('category labels update when switching interface language', async ({ page }) => {
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#templateCategory option[value="all"]')).toHaveText('Все категории');
+});
+
 test('search finds templates by task content in either interface language', async ({ page }) => {
   const select = page.locator('#templateSelect');
 
