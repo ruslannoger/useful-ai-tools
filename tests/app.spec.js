@@ -33,6 +33,19 @@ test('applies a built-in template and generates a prompt', async ({ page }) => {
   await expect(page.locator('#result')).toHaveValue(/TASK:/);
 });
 
+test('includes professional project and product templates in English and Russian', async ({ page }) => {
+  for (const id of ['project', 'budget', 'productbrief', 'roadmap']) {
+    await page.locator('#templateSelect').selectOption(id);
+    await page.locator('#templateBtn').click();
+    await expect(page.locator('#result')).not.toHaveValue('');
+  }
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('.template-card[data-template-id="project"]')).toContainText('План проекта');
+  await page.locator('.template-card[data-template-id="productbrief"]').click();
+  await page.locator('#templateBtn').click();
+  await expect(page.locator('#result')).toHaveValue(/Проблему пользователя/);
+});
+
 test('renders selectable template cards with title, category and description', async ({ page }) => {
   const card = page.locator('.template-card[data-template-id="business"]');
   await expect(card).toBeVisible();
@@ -54,7 +67,7 @@ test('template cards follow category and text filters', async ({ page }) => {
 
 test('search filters templates without removing options', async ({ page }) => {
   const select = page.locator('#templateSelect');
-  await expect(select.locator('option')).toHaveCount(16);
+  await expect(select.locator('option')).toHaveCount(20);
 
   await page.locator('#templateSearch').fill('resume');
   await expect(select.locator('option[value="resume"]')).toHaveJSProperty('hidden', false);
