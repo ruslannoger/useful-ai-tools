@@ -69,3 +69,12 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid #334155;color:#94a3
 .selected-template-label{display:block;margin-bottom:5px;color:#7dd3fc;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .selected-template-preview strong{display:block;color:#f8fafc;font-size:15px}
 .selected-template-preview p{margin:5px 0 0;color:#b9c9dd;font-size:12px;line-height:1.5}
+
+.history-section{margin:28px 0 0;padding:clamp(18px,3vw,28px);border:1px solid #334155;border-radius:18px;background:rgba(20,32,49,.78)}
+.history-list{display:grid;gap:12px}
+.history-item{padding:15px;border:1px solid #3b506c;border-radius:12px;background:#1e293b}
+.history-item h3{margin:0 0 5px;color:#f8fafc;font-size:16px}
+.history-item time{color:#93a4ba;font-size:12px}
+.history-item p{margin:8px 0;color:#cbd5e1;font-size:13px;line-height:1.5}
+.history-item button{width:auto;margin:8px 8px 0 0;padding:9px 12px;font-size:13px}
+.history-section>button{width:auto}
