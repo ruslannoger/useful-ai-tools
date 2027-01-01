@@ -143,3 +143,24 @@ test('custom template favorites persist after reload', async ({ page }) => {
   await expect(page.locator(`#templateSelect option[value="${customValue}"]`)).toHaveJSProperty('hidden', false);
   await expect(page.locator('#templateSelect option[value="business"]')).toHaveJSProperty('hidden', true);
 });
+
+test('language and favorite controls expose their pressed state', async ({ page }) => {
+  await expect(page.locator('#enBtn')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#ruBtn')).toHaveAttribute('aria-pressed', 'false');
+
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#enBtn')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#ruBtn')).toHaveAttribute('aria-pressed', 'true');
+
+  await page.locator('#favoriteBtn').click();
+  await expect(page.locator('#favoriteBtn')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('skip link is available to keyboard users and targets main content', async ({ page }) => {
+  const skipLink = page.locator('.skip-link');
+  await expect(skipLink).toHaveAttribute('href', '#mainContent');
+  await page.keyboard.press('Tab');
+  await expect(skipLink).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#mainContent')).toBeFocused();
+});
