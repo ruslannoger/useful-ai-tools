@@ -3,7 +3,7 @@ let activeTemplateCategory='all';
 
 const translations={
 en:{
-subtitle:'Create better prompts for ChatGPT and other AI assistants.',templateCount:count=>`${count} templates available`,selectedTemplateLabel:'Selected template',templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
+subtitle:'Create better prompts for ChatGPT and other AI assistants.',historyHeading:'Generation history',historyDescription:'Your 20 most recent prompts are saved in this browser only.',historyEmpty:'Generated prompts will appear here.',restorePrompt:'Restore',deletePrompt:'Delete',clearHistory:'Clear history',historyCleared:'Generation history cleared.',historySaved:'Prompt added to your history.',templateCount:count=>`${count} templates available`,selectedTemplateLabel:'Selected template',templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
 task:'What do you want AI to do?',
 template:'Start with a ready-made template',
 searchHint:'Search templates...',categoryLabel:'Filter templates by category',categories:{all:'All categories',business:'Business & marketing',writing:'Writing & communication',learning:'Learning & research',technology:'Technology & data',career:'Career & productivity',lifestyle:'Travel & lifestyle',custom:'Custom templates'},
@@ -36,7 +36,7 @@ extraWord:'ADDITIONAL REQUIREMENTS:',
 instruction:'Provide a clear, accurate and useful response. If important information is missing, ask clarifying questions. Do not invent facts.'
 },
 ru:{
-subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',templateCount:count=>`Доступно шаблонов: ${count}`,selectedTemplateLabel:'Выбранный шаблон',templateEmpty:'По вашим фильтрам ничего не найдено.',resetFilters:'Сбросить фильтры',builderHeading:'Настройте свой запрос',builderDescription:'Добавьте детали, которые сделают результат полезнее.',
+subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',historyHeading:'История генераций',historyDescription:'Последние 20 запросов сохраняются только в этом браузере.',historyEmpty:'Созданные запросы будут отображаться здесь.',restorePrompt:'Восстановить',deletePrompt:'Удалить',clearHistory:'Очистить историю',historyCleared:'История генераций очищена.',historySaved:'Запрос добавлен в историю.',templateCount:count=>`Доступно шаблонов: ${count}`,selectedTemplateLabel:'Выбранный шаблон',templateEmpty:'По вашим фильтрам ничего не найдено.',resetFilters:'Сбросить фильтры',builderHeading:'Настройте свой запрос',builderDescription:'Добавьте детали, которые сделают результат полезнее.',
 task:'Что должен сделать искусственный интеллект?',
 template:'Выберите готовый шаблон',
 searchHint:'Поиск шаблонов...',categoryLabel:'Фильтр шаблонов по категории',categories:{all:'Все категории',business:'Бизнес и маркетинг',writing:'Тексты и коммуникация',learning:'Обучение и исследования',technology:'Технологии и данные',career:'Карьера и продуктивность',lifestyle:'Путешествия и досуг',custom:'Мои шаблоны'},
@@ -90,6 +90,10 @@ lang=value;
 const t=translations[lang];
 document.documentElement.lang=lang;
 document.getElementById('subtitle').textContent=t.subtitle;
+document.getElementById('historyHeading').textContent=t.historyHeading;
+document.getElementById('historyDescription').textContent=t.historyDescription;
+document.getElementById('clearHistoryBtn').textContent=t.clearHistory;
+renderHistory();
 document.getElementById('builderHeading').textContent=t.builderHeading;
 document.getElementById('builderDescription').textContent=t.builderDescription;
 document.getElementById('templateLabel').textContent=t.template;
@@ -164,9 +168,11 @@ travel:{en:{task:"Create a practical travel itinerary from my destination, dates
 };
 
 
-const STORAGE_KEYS={favorites:'useful-ai-tools-favorites-v1',custom:'useful-ai-tools-custom-templates-v1'};
+const STORAGE_KEYS={favorites:'useful-ai-tools-favorites-v1',custom:'useful-ai-tools-custom-templates-v1',history:'useful-ai-tools-generation-history-v1'};
 let favorites=[];
 let customTemplates=[];
+let generationHistory=[];
+const HISTORY_LIMIT=20;
 
 function readStored(key,fallback){
 try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}catch(e){return fallback;}
@@ -201,6 +207,60 @@ typeof item.data.extra==='string'
 ):[];
 const validIds=new Set([...Object.keys(promptTemplates),...customTemplates.map(item=>item.id)]);
 favorites=Array.isArray(savedFavorites)?[...new Set(savedFavorites.filter(id=>typeof id==='string'&&validIds.has(id)))]:[];
+}
+function loadGenerationHistory(){
+ const saved=readStored(STORAGE_KEYS.history,[]);
+ generationHistory=Array.isArray(saved)?saved.filter(item=>
+  item&&typeof item.id==='string'&&typeof item.prompt==='string'&&item.prompt.length>0&&
+  typeof item.task==='string'&&typeof item.audience==='string'&&
+  ['Professional','Friendly','Creative','Academic','Simple and clear'].includes(item.tone)&&
+  ['Step-by-step guide','Detailed explanation','Bullet points','Table','Short summary'].includes(item.format)&&
+  typeof item.extra==='string'&&Number.isFinite(item.createdAt)
+ ).slice(0,HISTORY_LIMIT):[];
+}
+function saveGenerationHistory(entry){
+ const next=[entry,...generationHistory].slice(0,HISTORY_LIMIT);
+ if(!writeStored(STORAGE_KEYS.history,next))return false;
+ generationHistory=next;
+ renderHistory();
+ return true;
+}
+function renderHistory(){
+ const list=document.getElementById('historyList');
+ if(!list)return;
+ const t=translations[lang];
+ list.replaceChildren();
+ document.getElementById('historyEmpty').hidden=generationHistory.length>0;
+ document.getElementById('clearHistoryBtn').hidden=generationHistory.length===0;
+ generationHistory.forEach(entry=>{
+  const item=document.createElement('article');item.className='history-item';item.dataset.historyId=entry.id;
+  const heading=document.createElement('h3');heading.textContent=entry.templateName||entry.task;
+  const date=document.createElement('time');date.dateTime=new Date(entry.createdAt).toISOString();date.textContent=new Date(entry.createdAt).toLocaleString(lang==='ru'?'ru-RU':'en-GB');
+  const preview=document.createElement('p');preview.textContent=entry.task;
+  const restore=document.createElement('button');restore.type='button';restore.className='history-restore';restore.dataset.action='restore';restore.textContent=t.restorePrompt;
+  const remove=document.createElement('button');remove.type='button';remove.className='secondary history-delete';remove.dataset.action='delete';remove.textContent=t.deletePrompt;
+  item.append(heading,date,preview,restore,remove);list.append(item);
+ });
+}
+function restoreHistoryEntry(id){
+ const entry=generationHistory.find(item=>item.id===id);if(!entry)return;
+ document.getElementById('task').value=entry.task;
+ document.getElementById('audience').value=entry.audience;
+ document.getElementById('tone').value=entry.tone;
+ document.getElementById('format').value=entry.format;
+ document.getElementById('extra').value=entry.extra;
+ document.getElementById('result').value=entry.prompt;
+ document.getElementById('status').textContent=translations[lang].ready;
+ document.getElementById('builderHeading').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function deleteHistoryEntry(id){
+ const next=generationHistory.filter(item=>item.id!==id);
+ if(!writeStored(STORAGE_KEYS.history,next)){document.getElementById('status').textContent=translations[lang].storageError;return;}
+ generationHistory=next;renderHistory();
+}
+function clearGenerationHistory(){
+ if(!writeStored(STORAGE_KEYS.history,[])){document.getElementById('status').textContent=translations[lang].storageError;return;}
+ generationHistory=[];renderHistory();document.getElementById('status').textContent=translations[lang].historyCleared;
 }
 function selectedTemplateId(){return document.getElementById('templateSelect').value;}
 function isFavorite(id){return favorites.includes(id);}
@@ -374,7 +434,11 @@ ${extra}
 ${t.instruction}`;
 
 document.getElementById('result').value=prompt;
-document.getElementById('status').textContent=t.ready;
+ const selectedId=selectedTemplateId();
+ const selectedOption=document.querySelector('#templateSelect option:checked');
+ const entry={id:`history-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,prompt,task,audience,tone,format,extra,templateId:selectedId,templateName:selectedOption?.textContent||'',createdAt:Date.now()};
+ const saved=saveGenerationHistory(entry);
+ document.getElementById('status').textContent=saved?t.ready:t.storageError;
 }
 
 async function copyPrompt(){
@@ -409,6 +473,7 @@ document.getElementById('format').selectedIndex=0;
 }
 
 loadUserTemplates();
+loadGenerationHistory();
 rebuildTemplateOptions();
 document.getElementById('enBtn').addEventListener('click',()=>setLang('en'));
 document.getElementById('ruBtn').addEventListener('click',()=>setLang('ru'));
@@ -441,4 +506,12 @@ document.getElementById('deleteTemplateBtn').addEventListener('click',deleteCust
 document.getElementById('generateBtn').addEventListener('click',generate);
 document.getElementById('copyBtn').addEventListener('click',copyPrompt);
 document.getElementById('clearBtn').addEventListener('click',clearAll);
+document.getElementById('clearHistoryBtn').addEventListener('click',clearGenerationHistory);
+document.getElementById('historyList').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-action]');
+ const item=event.target.closest('.history-item');
+ if(!button||!item)return;
+ if(button.dataset.action==='restore')restoreHistoryEntry(item.dataset.historyId);
+ if(button.dataset.action==='delete')deleteHistoryEntry(item.dataset.historyId);
+});
 setLang('en');
