@@ -62,10 +62,10 @@ Useful AI Tools is an actively maintained, lightweight browser-based project. Th
 
 Planned areas of work:
 
-- Expand and refine practical, bilingual prompt templates based on user feedback.
-- Improve discovery with clearer categories, tags, and examples.
-- Strengthen accessibility, mobile usability, and browser compatibility.
-- Make it easier for contributors to propose, review, and test changes.
+- Validate a recurring, high-value job with freelancers and very small businesses before narrowing the target audience.
+- Prototype one complete, outcome-oriented AI workflow and test it with real users.
+- Improve reuse and repeat completion before investing in accounts, integrations, or subscriptions.
+- Strengthen accessibility, mobile usability, browser compatibility, and contributor experience.
 
 Ideas are not commitments or delivery dates. Please open an issue to discuss a proposal before starting a large change.
 
