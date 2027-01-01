@@ -169,6 +169,19 @@ try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(ra
 function writeStored(key,value){
 try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}
 }
+function writeStoredBatch(entries){
+const previous=new Map();
+try{
+entries.forEach(([key,value])=>previous.set(key,localStorage.getItem(key)));
+for(const [key,value] of entries)localStorage.setItem(key,JSON.stringify(value));
+return true;
+}catch(e){
+for(const [key,raw] of previous){
+try{if(raw===null)localStorage.removeItem(key);else localStorage.setItem(key,raw);}catch(rollbackError){}
+}
+return false;
+}
+}
 function loadUserTemplates(){
 const savedFavorites=readStored(STORAGE_KEYS.favorites,[]);
 const savedCustom=readStored(STORAGE_KEYS.custom,[]);
@@ -213,8 +226,10 @@ filterTemplates();refreshTemplateControls();
 }
 function toggleFavorite(){
 const id=selectedTemplateId();
-if(isFavorite(id))favorites=favorites.filter(value=>value!==id);else favorites.push(id);
-const ok=writeStored(STORAGE_KEYS.favorites,favorites);
+const previous=favorites;
+const next=isFavorite(id)?favorites.filter(value=>value!==id):[...favorites,id];
+const ok=writeStored(STORAGE_KEYS.favorites,next);
+favorites=ok?next:previous;
 refreshTemplateControls();
 document.getElementById('templateStatus').textContent=ok?translations[lang].favoriteSaved:translations[lang].storageError;
 }
@@ -233,10 +248,18 @@ refreshTemplateControls();document.getElementById('templateStatus').textContent=
 function deleteCustomTemplate(){
 const id=selectedTemplateId();
 if(!customTemplates.some(item=>item.id===id)){document.getElementById('templateStatus').textContent=translations[lang].notCustom;return;}
-const previous=customTemplates;
-customTemplates=customTemplates.filter(item=>item.id!==id);
-favorites=favorites.filter(value=>value!==id);
-if(!writeStored(STORAGE_KEYS.custom,customTemplates)||!writeStored(STORAGE_KEYS.favorites,favorites)){customTemplates=previous;document.getElementById('templateStatus').textContent=translations[lang].storageError;return;}
+const previousCustom=customTemplates;
+const previousFavorites=favorites;
+const nextCustom=customTemplates.filter(item=>item.id!==id);
+const nextFavorites=favorites.filter(value=>value!==id);
+if(!writeStoredBatch([[STORAGE_KEYS.custom,nextCustom],[STORAGE_KEYS.favorites,nextFavorites]])){
+customTemplates=previousCustom;
+favorites=previousFavorites;
+document.getElementById('templateStatus').textContent=translations[lang].storageError;
+return;
+}
+customTemplates=nextCustom;
+favorites=nextFavorites;
 document.getElementById('templateSelect').value='business';rebuildTemplateOptions();
 document.getElementById('templateStatus').textContent=translations[lang].deletedCustom;
 }
