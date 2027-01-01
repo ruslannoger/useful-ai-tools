@@ -54,10 +54,7 @@ jobs:
           PY
 
       - name: Check JavaScript syntax
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import re
+        run: node --check app.js
 
           source = Path("index.html").read_text(encoding="utf-8")
           scripts = re.findall(r"<script[^>]*>(.*?)</script>", source, flags=re.S | re.I)
