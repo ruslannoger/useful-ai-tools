@@ -464,7 +464,7 @@ test('copies prompts directly from generation history and the saved library', as
     Object.defineProperty(window, 'isSecureContext', { configurable: true, value: false });
     document.execCommand = command => {
       if (command !== 'copy') return false;
-      window.__copiedPrompt = document.activeElement.value;
+      window.__copiedPrompt = document.querySelector('textarea[readonly]')?.value;
       return true;
     };
   });
