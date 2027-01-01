@@ -174,9 +174,10 @@ test('all form controls have accessible names and status regions are announced',
   for (const label of ['Start with a ready-made template','Search templates...','Name your custom template','What do you want AI to do?','Who is the result for?','Choose the tone','Desired output format','Additional requirements','Your generated prompt']) {
     await expect(page.getByLabel(label)).toBeVisible();
   }
-  for (const name of ['EN','RU','Use template and generate','Add to favorites','Save current fields as template','Delete selected custom template','Generate Prompt','Copy Prompt','Clear']) {
+  for (const name of ['EN','RU','Use template and generate','Save current fields as template','Delete selected custom template','Generate Prompt','Copy Prompt','Clear']) {
     await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
   }
+  await expect(page.locator('#favoriteBtn')).toHaveAccessibleName(/Add to favorites/);
   await expect(page.locator('#status')).toHaveAttribute('aria-live', 'polite');
   await expect(page.locator('#templateStatus')).toHaveAttribute('aria-live', 'polite');
 });
