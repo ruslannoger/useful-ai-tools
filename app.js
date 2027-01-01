@@ -3,7 +3,7 @@ let activeTemplateCategory='all';
 
 const translations={
 en:{
-subtitle:'Create better prompts for ChatGPT and other AI assistants.',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
+subtitle:'Create better prompts for ChatGPT and other AI assistants.',templateCount:count=>`${count} templates available`,templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
 task:'What do you want AI to do?',
 template:'Start with a ready-made template',
 searchHint:'Search templates...',categoryLabel:'Filter templates by category',categories:{all:'All categories',business:'Business & marketing',writing:'Writing & communication',learning:'Learning & research',technology:'Technology & data',career:'Career & productivity',lifestyle:'Travel & lifestyle',custom:'Custom templates'},
@@ -36,7 +36,7 @@ extraWord:'ADDITIONAL REQUIREMENTS:',
 instruction:'Provide a clear, accurate and useful response. If important information is missing, ask clarifying questions. Do not invent facts.'
 },
 ru:{
-subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',builderHeading:'Настройте свой запрос',builderDescription:'Добавьте детали, которые сделают результат полезнее.',
+subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',templateCount:count=>`Доступно шаблонов: ${count}`,templateEmpty:'По вашим фильтрам ничего не найдено.',resetFilters:'Сбросить фильтры',builderHeading:'Настройте свой запрос',builderDescription:'Добавьте детали, которые сделают результат полезнее.',
 task:'Что должен сделать искусственный интеллект?',
 template:'Выберите готовый шаблон',
 searchHint:'Поиск шаблонов...',categoryLabel:'Фильтр шаблонов по категории',categories:{all:'Все категории',business:'Бизнес и маркетинг',writing:'Тексты и коммуникация',learning:'Обучение и исследования',technology:'Технологии и данные',career:'Карьера и продуктивность',lifestyle:'Путешествия и досуг',custom:'Мои шаблоны'},
@@ -285,6 +285,13 @@ const favoriteMatch=!document.getElementById('favoritesOnly').checked||isFavorit
 const categoryMatch=(custom?'custom':templateCategories[id]||'custom')===category||category==='all';
 option.hidden=!(matches&&favoriteMatch&&categoryMatch);
 });
+const visibleCount=[...document.getElementById('templateSelect').options].filter(option=>!option.hidden).length;
+const t=translations[lang];
+document.getElementById('templateCount').textContent=t.templateCount(visibleCount);
+document.getElementById('templateEmpty').textContent=t.templateEmpty;
+document.getElementById('templateEmpty').hidden=visibleCount>0;
+document.getElementById('resetTemplateFilters').textContent=t.resetFilters;
+document.getElementById('resetTemplateFilters').hidden=visibleCount>0;
 renderTemplateCards();
 }
 
@@ -396,6 +403,7 @@ rebuildTemplateOptions();
 document.getElementById('enBtn').addEventListener('click',()=>setLang('en'));
 document.getElementById('ruBtn').addEventListener('click',()=>setLang('ru'));
 document.getElementById('templateSearch').addEventListener('input',filterTemplates);
+document.getElementById('resetTemplateFilters').addEventListener('click',()=>{document.getElementById('templateSearch').value='';document.getElementById('favoritesOnly').checked=false;activeTemplateCategory='all';document.querySelectorAll('.category-chip').forEach(chip=>{const active=chip.dataset.category==='all';chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',String(active));});filterTemplates();});
 document.getElementById('templateCards').addEventListener('click',event=>{
 const card=event.target.closest('button[data-template-id]');
 if(!card)return;
