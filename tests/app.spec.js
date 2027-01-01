@@ -385,3 +385,35 @@ test('generation history keeps the newest 20 entries', async ({ page }) => {
   await expect(page.locator('.history-item')).toHaveCount(20);
   await expect(page.locator('.history-item').first()).toContainText('Task 0');
 });
+
+
+test('saves a generated prompt to the personal library and restores it after reload', async ({ page }) => {
+  await page.locator('#task').fill('Create a customer retention strategy');
+  await page.locator('#audience').fill('Small business owners');
+  await page.locator('#tone').selectOption('Professional');
+  await page.locator('#generateBtn').click();
+  await page.locator('.history-item [data-action="save"]').click();
+  await expect(page.locator('.saved-prompt-item')).toHaveCount(1);
+  await expect(page.locator('.saved-prompt-item')).toContainText('Create a customer retention strategy');
+  await page.reload();
+  await expect(page.locator('.saved-prompt-item')).toHaveCount(1);
+  await page.locator('.saved-prompt-item [data-action="restore-saved"]').click();
+  await expect(page.locator('#task')).toHaveValue('Create a customer retention strategy');
+  await expect(page.locator('#audience')).toHaveValue('Small business owners');
+  await expect(page.locator('#result')).toHaveValue(/Create a customer retention strategy/);
+  await page.locator('.saved-prompt-item [data-action="remove-saved"]').click();
+  await expect(page.locator('.saved-prompt-item')).toHaveCount(0);
+  await expect(page.locator('#savedPromptEmpty')).toBeVisible();
+});
+
+test('prevents duplicate prompts in the personal library and localizes the section', async ({ page }) => {
+  await page.locator('#task').fill('Draft a project update');
+  await page.locator('#generateBtn').click();
+  await page.locator('.history-item [data-action="save"]').click();
+  await page.locator('.history-item [data-action="save"]').click();
+  await expect(page.locator('.saved-prompt-item')).toHaveCount(1);
+  await expect(page.locator('#status')).toContainText('already in your library');
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#libraryHeading')).toHaveText('Сохранённые промпты');
+  await expect(page.locator('.history-item [data-action="save"]')).toHaveText('В библиотеку');
+});
