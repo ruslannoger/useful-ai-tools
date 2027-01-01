@@ -3,7 +3,7 @@ let activeTemplateCategory='all';
 
 const translations={
 en:{
-subtitle:'Create better prompts for ChatGPT and other AI assistants.',libraryHeading:'Saved prompts',libraryDescription:'Keep useful prompts in your personal library on this browser.',libraryEmpty:'Save a prompt from your history to build your library.',librarySearch:'Search saved prompts...',librarySort:'Sort saved prompts',sortNewest:'Newest first',sortOldest:'Oldest first',sortAZ:'A–Z',libraryNoResults:'No saved prompts match your search.',editDetails:'Edit details',saveDetails:'Save details',cancelEdit:'Cancel',tagsLabel:'Tags (comma-separated)',notesLabel:'Personal note',saveToLibrary:'Save to library',savedToLibrary:'Prompt saved to your library.',alreadySaved:'This prompt is already in your library.',removeFromLibrary:'Remove',historyHeading:'Generation history',historyDescription:'Your 20 most recent prompts are saved in this browser only.',historyEmpty:'Generated prompts will appear here.',restorePrompt:'Restore',deletePrompt:'Delete',clearHistory:'Clear history',historyCleared:'Generation history cleared.',historySaved:'Prompt added to your history.',templateCount:count=>`${count} templates available`,selectedTemplateLabel:'Selected template',templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
+subtitle:'Create better prompts for ChatGPT and other AI assistants.',libraryHeading:'Saved prompts',libraryDescription:'Keep useful prompts in your personal library on this browser.',libraryEmpty:'Save a prompt from your history to build your library.',librarySearch:'Search saved prompts...',librarySort:'Sort saved prompts',sortNewest:'Newest first',sortOldest:'Oldest first',sortAZ:'A–Z',libraryNoResults:'No saved prompts match your search.',editDetails:'Edit details',saveDetails:'Save details',cancelEdit:'Cancel',tagsLabel:'Tags (comma-separated)',notesLabel:'Personal note',saveToLibrary:'Save to library',savedToLibrary:'Prompt saved to your library.',alreadySaved:'This prompt is already in your library.',removeFromLibrary:'Remove',historyHeading:'Generation history',historyDescription:'Your 20 most recent prompts are saved in this browser only.',historyEmpty:'Generated prompts will appear here.',restorePrompt:'Restore',copyPrompt:'Copy prompt',promptCopied:'Prompt copied to clipboard.',copyFailed:'Could not copy prompt. Select and copy it manually.',deletePrompt:'Delete',clearHistory:'Clear history',historyCleared:'Generation history cleared.',historySaved:'Prompt added to your history.',templateCount:count=>`${count} templates available`,selectedTemplateLabel:'Selected template',templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
 task:'What do you want AI to do?',
 template:'Start with a ready-made template',
 searchHint:'Search templates...',categoryLabel:'Filter templates by category',categories:{all:'All categories',business:'Business & marketing',writing:'Writing & communication',learning:'Learning & research',technology:'Technology & data',career:'Career & productivity',lifestyle:'Travel & lifestyle',custom:'Custom templates'},
@@ -36,7 +36,7 @@ extraWord:'ADDITIONAL REQUIREMENTS:',
 instruction:'Give a clear, accurate and actionable response. State important assumptions, distinguish verified facts from estimates or opinions, and explain uncertainty. For research, use reliable and current sources and cite them. Check calculations and internal consistency. If essential information is missing, ask focused clarifying questions instead of guessing.'
 },
 ru:{
-subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',libraryHeading:'Сохранённые промпты',libraryDescription:'Полезные запросы сохраняются в личной библиотеке этого браузера.',libraryEmpty:'Сохраните запрос из истории, чтобы создать свою библиотеку.',librarySearch:'Поиск по сохранённым промптам...',librarySort:'Сортировка сохранённых промптов',sortNewest:'Сначала новые',sortOldest:'Сначала старые',sortAZ:'А–Я',libraryNoResults:'Поиск не дал результатов.',editDetails:'Изменить детали',saveDetails:'Сохранить',cancelEdit:'Отмена',tagsLabel:'Теги (через запятую)',notesLabel:'Личная заметка',saveToLibrary:'В библиотеку',savedToLibrary:'Запрос сохранён в библиотеке.',alreadySaved:'Этот запрос уже есть в библиотеке.',removeFromLibrary:'Удалить',historyHeading:'История генераций',historyDescription:'Последние 20 запросов сохраняются только в этом браузере.',historyEmpty:'Созданные запросы будут отображаться здесь.',restorePrompt:'Восстановить',deletePrompt:'Удалить',clearHistory:'Очистить историю',historyCleared:'История генераций очищена.',historySaved:'Запрос добавлен в историю.',templateCount:count=>`Доступно шаблонов: ${count}`,selectedTemplateLabel:'Выбранный шаблон',templateEmpty:'По вашим фильтрам ничего не найдено.',resetFilters:'Сбросить фильтры',builderHeading:'Настройте свой запрос',builderDescription:'Добавьте детали, которые сделают результат полезнее.',
+subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',libraryHeading:'Сохранённые промпты',libraryDescription:'Полезные запросы сохраняются в личной библиотеке этого браузера.',libraryEmpty:'Сохраните запрос из истории, чтобы создать свою библиотеку.',librarySearch:'Поиск по сохранённым промптам...',librarySort:'Сортировка сохранённых промптов',sortNewest:'Сначала новые',sortOldest:'Сначала старые',sortAZ:'А–Я',libraryNoResults:'Поиск не дал результатов.',editDetails:'Изменить детали',saveDetails:'Сохранить',cancelEdit:'Отмена',tagsLabel:'Теги (через запятую)',notesLabel:'Личная заметка',saveToLibrary:'В библиотеку',savedToLibrary:'Запрос сохранён в библиотеке.',alreadySaved:'Этот запрос уже есть в библиотеке.',removeFromLibrary:'Удалить',historyHeading:'История генераций',historyDescription:'Последние 20 запросов сохраняются только в этом браузере.',historyEmpty:'Созданные запросы будут отображаться здесь.',restorePrompt:'Восстановить',copyPrompt:'Скопировать промпт',promptCopied:'Промпт скопирован.',copyFailed:'Не удалось скопировать. Выделите и скопируйте промпт вручную.',deletePrompt:'Удалить',clearHistory:'Очистить историю',historyCleared:'История генераций очищена.',historySaved:'Запрос добавлен в историю.',templateCount:count=>`Доступно шаблонов: ${count}`,selectedTemplateLabel:'Выбранный шаблон',templateEmpty:'По вашим фильтрам ничего не найдено.',resetFilters:'Сбросить фильтры',builderHeading:'Настройте свой запрос',builderDescription:'Добавьте детали, которые сделают результат полезнее.',
 task:'Что должен сделать искусственный интеллект?',
 template:'Выберите готовый шаблон',
 searchHint:'Поиск шаблонов...',categoryLabel:'Фильтр шаблонов по категории',categories:{all:'Все категории',business:'Бизнес и маркетинг',writing:'Тексты и коммуникация',learning:'Обучение и исследования',technology:'Технологии и данные',career:'Карьера и продуктивность',lifestyle:'Путешествия и досуг',custom:'Мои шаблоны'},
@@ -253,9 +253,10 @@ function renderSavedPrompts(){
   const preview=document.createElement('p');preview.textContent=entry.task;
   const details=document.createElement('p');details.className='saved-prompt-details';details.textContent=[entry.tags?((lang==='ru'?'Теги: ':'Tags: ')+entry.tags):'',entry.notes?((lang==='ru'?'Заметка: ':'Note: ')+entry.notes):''].filter(Boolean).join(' · ');
   const restore=document.createElement('button');restore.type='button';restore.dataset.action='restore-saved';restore.textContent=t.restorePrompt;
+  const copy=document.createElement('button');copy.type='button';copy.className='secondary';copy.dataset.action='copy-saved';copy.textContent=t.copyPrompt;
   const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.dataset.action='edit-saved';edit.textContent=t.editDetails;
   const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.dataset.action='remove-saved';remove.textContent=t.removeFromLibrary;
-  item.append(heading,date,preview,details,restore,edit,remove);list.append(item);
+  item.append(heading,date,preview,details,restore,copy,edit,remove);list.append(item);
  });
 }
 function editSavedPrompt(id){
@@ -300,9 +301,21 @@ function renderHistory(){
   const preview=document.createElement('p');preview.textContent=entry.task;
   const restore=document.createElement('button');restore.type='button';restore.className='history-restore';restore.dataset.action='restore';restore.textContent=t.restorePrompt;
   const save=document.createElement('button');save.type='button';save.dataset.action='save';save.textContent=t.saveToLibrary;
+  const copy=document.createElement('button');copy.type='button';copy.className='secondary';copy.dataset.action='copy-history';copy.textContent=t.copyPrompt;
   const remove=document.createElement('button');remove.type='button';remove.className='secondary history-delete';remove.dataset.action='delete';remove.textContent=t.deletePrompt;
-  item.append(heading,date,preview,restore,save,remove);list.append(item);
+  item.append(heading,date,preview,restore,save,copy,remove);list.append(item);
  });
+}
+async function copyWorkspacePrompt(prompt){
+ const status=document.getElementById('status');
+ try{
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(prompt);}
+  else{
+   const temporary=document.createElement('textarea');temporary.value=prompt;temporary.setAttribute('readonly','');temporary.style.position='fixed';temporary.style.opacity='0';document.body.append(temporary);temporary.select();
+   const copied=document.execCommand('copy');temporary.remove();if(!copied)throw new Error('Clipboard unavailable');
+  }
+  status.textContent=translations[lang].promptCopied;
+ }catch(error){status.textContent=translations[lang].copyFailed;}
 }
 function restoreHistoryEntry(id){
  const entry=generationHistory.find(item=>item.id===id);if(!entry)return;
@@ -578,12 +591,17 @@ document.getElementById('savedPromptList').addEventListener('click',event=>{
  if(button.dataset.action==='edit-saved')editSavedPrompt(item.dataset.savedPromptId);
  if(button.dataset.action==='remove-saved')removeSavedPrompt(item.dataset.savedPromptId);
 });
+document.getElementById('savedPromptList').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-action]');const item=event.target.closest('.saved-prompt-item');if(!button||!item)return;
+ if(button.dataset.action==='copy-saved'){const entry=savedPrompts.find(value=>value.id===item.dataset.savedPromptId);if(entry)copyWorkspacePrompt(entry.prompt);}
+});
 document.getElementById('historyList').addEventListener('click',event=>{
  const button=event.target.closest('button[data-action]');
  const item=event.target.closest('.history-item');
  if(!button||!item)return;
  if(button.dataset.action==='restore')restoreHistoryEntry(item.dataset.historyId);
  if(button.dataset.action==='save')addToLibrary(item.dataset.historyId);
+ if(button.dataset.action==='copy-history'){const entry=generationHistory.find(value=>value.id===item.dataset.historyId);if(entry)copyWorkspacePrompt(entry.prompt);}
  if(button.dataset.action==='delete')deleteHistoryEntry(item.dataset.historyId);
 });
 setLang('en');
