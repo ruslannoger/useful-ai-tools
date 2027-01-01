@@ -19,7 +19,7 @@ These are sensible discovery areas, not verified demand rankings. We do not have
 
 ## 3. Current product baseline
 
-Useful AI Tools is currently a bilingual, static browser app. It creates structured prompts, offers 20 templates, stores history and a personal prompt library in browser storage, and supports JSON backup and restore. It does not call an AI model, understand uploaded files, execute workflows, synchronize data between devices, or provide accounts.
+Useful AI Tools is currently a bilingual, static browser app. It creates structured prompts, offers 21 templates, stores history and a personal prompt library in browser storage, and supports JSON backup and restore. It does not call an AI model, understand uploaded files, execute workflows, synchronize data between devices, or provide accounts.
 
 This is a useful low-friction foundation, but it is not yet an AI work assistant. The product must be honest about that distinction while it evolves.
 
