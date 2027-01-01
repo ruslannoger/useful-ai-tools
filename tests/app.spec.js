@@ -94,8 +94,14 @@ test('main controls remain usable at a narrow mobile viewport', async ({ page })
   await expect(page.locator('#result')).toHaveValue(/Plan a simple weekly schedule/);
 });
 
-test('primary controls can be reached and activated with the keyboard', async ({ page }) => {
+test('skip link and primary controls can be reached and activated with the keyboard', async ({ page }) => {
   await page.goto('/');
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.skip-link')).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#mainContent')).toBeFocused();
+
   await page.keyboard.press('Tab');
   await expect(page.locator('#enBtn')).toBeFocused();
 
