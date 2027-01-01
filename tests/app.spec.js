@@ -45,6 +45,30 @@ test('search filters templates without removing options', async ({ page }) => {
   await expect(select.locator('option[value="business"]')).toHaveJSProperty('hidden', false);
 });
 
+test('search finds templates by task content in either interface language', async ({ page }) => {
+  const select = page.locator('#templateSelect');
+
+  await page.locator('#templateSearch').fill('market research');
+  await expect(select.locator('option[value="business"]')).toHaveJSProperty('hidden', false);
+  await expect(select.locator('option[value="marketing"]')).toHaveJSProperty('hidden', false);
+  await expect(select.locator('option[value="resume"]')).toHaveJSProperty('hidden', true);
+
+  await page.locator('#ruBtn').click();
+  await page.locator('#templateSearch').fill('исследование рынка');
+  await expect(select.locator('option[value="business"]')).toHaveJSProperty('hidden', false);
+});
+
+test('search includes custom template details', async ({ page }) => {
+  await page.locator('#task').fill('Prepare a quarterly customer retention analysis');
+  await page.locator('#customName').fill('Quarterly review');
+  await page.locator('#saveTemplateBtn').click();
+
+  const customOption = page.locator('#templateSelect option').filter({ hasText: 'Quarterly review' });
+  await expect(customOption).toHaveCount(1);
+  await page.locator('#templateSearch').fill('customer retention');
+  await expect(customOption).toHaveJSProperty('hidden', false);
+});
+
 test('favorites persist after reload', async ({ page }) => {
   await page.locator('#templateSelect').selectOption('email');
   await page.locator('#favoriteBtn').click();
