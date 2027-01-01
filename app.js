@@ -93,6 +93,7 @@ document.getElementById('subtitle').textContent=t.subtitle;
 document.getElementById('libraryHeading').textContent=t.libraryHeading;
 document.getElementById('libraryDescription').textContent=t.libraryDescription;
 document.getElementById('savedPromptEmpty').textContent=t.libraryEmpty;
+document.getElementById('savedPromptSearch').placeholder=t.librarySearch;document.getElementById('savedPromptSearch').setAttribute('aria-label',t.librarySearch);document.getElementById('savedPromptSort').setAttribute('aria-label',t.librarySort);[...document.getElementById('savedPromptSort').options].forEach(option=>option.textContent=option.value==='newest'?t.sortNewest:option.value==='oldest'?t.sortOldest:t.sortAZ);
 renderSavedPrompts();
 document.getElementById('historyHeading').textContent=t.historyHeading;
 document.getElementById('historyDescription').textContent=t.historyDescription;
