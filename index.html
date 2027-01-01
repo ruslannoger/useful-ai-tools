@@ -4,119 +4,232 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Prompt Builder</title>
+<title>Useful AI Tools — Prompt Builder</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:24px;background:#101827;color:#f1f5f9;font-family:Arial,sans-serif}
-main{max-width:650px;margin:auto}
-h1{color:#60a5fa}
+main{max-width:680px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{color:#60a5fa;font-size:clamp(27px,6vw,42px)}
 p{color:#cbd5e1;line-height:1.6}
-label{display:block;margin:18px 0 8px;font-weight:bold}
-input,textarea,select{width:100%;padding:13px;border:1px solid #475569;border-radius:9px;background:#1e293b;color:white;font-size:16px}
-textarea{min-height:90px;resize:vertical}
-button{margin-top:18px;padding:13px 18px;border:0;border-radius:9px;background:#2563eb;color:white;font-size:16px;font-weight:bold;cursor:pointer}
-button:hover{background:#1d4ed8}
-#result{min-height:180px;margin-top:18px}
+.lang button{margin:0 3px;padding:9px 13px;background:#334155}
+.lang button.active{background:#2563eb}
+label{display:block;margin:20px 0 8px;font-weight:bold}
+input,textarea,select{width:100%;padding:14px;border:1px solid #475569;border-radius:10px;background:#1e293b;color:white;font-size:16px}
+textarea{min-height:100px;resize:vertical}
+button{margin-top:18px;padding:14px 18px;border:0;border-radius:10px;background:#2563eb;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+#result{min-height:210px;margin-top:8px}
 .secondary{background:#334155;margin-left:8px}
-footer{margin-top:35px;color:#94a3b8;font-size:13px}
+footer{margin-top:38px;padding-top:18px;border-top:1px solid #334155;color:#94a3b8;font-size:13px}
 </style>
 </head>
 <body>
 <main>
+<header>
 <h1>AI Prompt Builder</h1>
-<p>Create better prompts for ChatGPT and other AI assistants.</p>
+<div class="lang">
+<button id="enBtn" class="active" onclick="setLang('en')">EN</button>
+<button id="ruBtn" onclick="setLang('ru')">RU</button>
+</div>
+</header>
 
-<label for="task">What do you want AI to do?</label>
-<textarea id="task" placeholder="Example: Help me create a business plan"></textarea>
+<p id="subtitle">Create better prompts for ChatGPT and other AI assistants.</p>
 
-<label for="audience">Who is the result for?</label>
-<input id="audience" placeholder="Example: Beginners, students, customers">
+<label id="taskLabel" for="task">What do you want AI to do?</label>
+<textarea id="task" placeholder="Describe your task..."></textarea>
 
-<label for="tone">Choose the tone</label>
+<label id="audienceLabel" for="audience">Who is the result for?</label>
+<input id="audience" placeholder="Beginners, students, customers">
+
+<label id="toneLabel" for="tone">Choose the tone</label>
 <select id="tone">
-<option>Professional</option>
-<option>Friendly</option>
-<option>Creative</option>
-<option>Academic</option>
-<option>Simple and clear</option>
+<option value="Professional">Professional</option>
+<option value="Friendly">Friendly</option>
+<option value="Creative">Creative</option>
+<option value="Academic">Academic</option>
+<option value="Simple and clear">Simple and clear</option>
 </select>
 
-<label for="format">Desired output format</label>
+<label id="formatLabel" for="format">Desired output format</label>
 <select id="format">
-<option>Step-by-step guide</option>
-<option>Detailed explanation</option>
-<option>Bullet points</option>
-<option>Table</option>
-<option>Short summary</option>
+<option value="Step-by-step guide">Step-by-step guide</option>
+<option value="Detailed explanation">Detailed explanation</option>
+<option value="Bullet points">Bullet points</option>
+<option value="Table">Table</option>
+<option value="Short summary">Short summary</option>
 </select>
 
-<label for="extra">Additional requirements</label>
+<label id="extraLabel" for="extra">Additional requirements</label>
 <textarea id="extra" placeholder="Any extra details or restrictions..."></textarea>
 
-<button onclick="generate()">Generate Prompt</button>
+<button id="generateBtn" onclick="generate()">Generate Prompt</button>
 
-<label for="result">Your generated prompt</label>
-<textarea id="result" placeholder="Your prompt will appear here..." readonly></textarea>
+<label id="resultLabel" for="result">Your generated prompt</label>
+<textarea id="result" readonly placeholder="Your prompt will appear here..."></textarea>
 
-<button onclick="copyPrompt()">Copy Prompt</button>
-<button class="secondary" onclick="clearAll()">Clear</button>
+<button id="copyBtn" onclick="copyPrompt()">Copy Prompt</button>
+<button id="clearBtn" class="secondary" onclick="clearAll()">Clear</button>
 
-<footer>
-Open-source AI productivity tool · MIT License
-</footer>
+<footer>Useful AI Tools · Open-source project · MIT License</footer>
 </main>
 
 <script>
-function generate(){
-const task=document.getElementById('task').value.trim();
-if(!task){
-alert('Please describe your task first.');
-return;
+let lang='en';
+
+const translations={
+en:{
+subtitle:'Create better prompts for ChatGPT and other AI assistants.',
+task:'What do you want AI to do?',
+taskHint:'Describe your task...',
+audience:'Who is the result for?',
+audienceHint:'Beginners, students, customers',
+tone:'Choose the tone',
+format:'Desired output format',
+extra:'Additional requirements',
+extraHint:'Any extra details or restrictions...',
+generate:'Generate Prompt',
+result:'Your generated prompt',
+resultHint:'Your prompt will appear here...',
+copy:'Copy Prompt',
+clear:'Clear',
+empty:'Please describe your task first.',
+copied:'Prompt copied successfully!',
+copyError:'Please select and copy the prompt manually.',
+noPrompt:'Generate a prompt first.',
+role:'Act as an expert assistant.',
+taskWord:'TASK:',
+audienceWord:'TARGET AUDIENCE:',
+toneWord:'TONE:',
+formatWord:'OUTPUT FORMAT:',
+extraWord:'ADDITIONAL REQUIREMENTS:',
+instruction:'Provide a clear, accurate and useful response. If important information is missing, ask clarifying questions. Do not invent facts.'
+},
+ru:{
+subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',
+task:'Что должен сделать искусственный интеллект?',
+taskHint:'Опишите вашу задачу...',
+audience:'Для кого предназначен результат?',
+audienceHint:'Новички, студенты, клиенты',
+tone:'Выберите стиль ответа',
+format:'Формат результата',
+extra:'Дополнительные требования',
+extraHint:'Дополнительные детали или ограничения...',
+generate:'Создать запрос',
+result:'Ваш готовый запрос',
+resultHint:'Здесь появится ваш запрос...',
+copy:'Скопировать запрос',
+clear:'Очистить',
+empty:'Сначала опишите задачу.',
+copied:'Запрос успешно скопирован!',
+copyError:'Выделите и скопируйте запрос вручную.',
+noPrompt:'Сначала создайте запрос.',
+role:'Действуй как опытный эксперт и помощник.',
+taskWord:'ЗАДАЧА:',
+audienceWord:'ЦЕЛЕВАЯ АУДИТОРИЯ:',
+toneWord:'СТИЛЬ ОТВЕТА:',
+formatWord:'ФОРМАТ РЕЗУЛЬТАТА:',
+extraWord:'ДОПОЛНИТЕЛЬНЫЕ ТРЕБОВАНИЯ:',
+instruction:'Дай понятный, точный и полезный ответ. Если важной информации не хватает, задай уточняющие вопросы. Не выдумывай факты.'
 }
-const audience=document.getElementById('audience').value.trim()||'General audience';
+};
+
+const toneValues={
+'Professional':'Профессиональный',
+'Friendly':'Дружелюбный',
+'Creative':'Креативный',
+'Academic':'Академический',
+'Simple and clear':'Простой и понятный'
+};
+const formatValues={
+'Step-by-step guide':'Пошаговое руководство',
+'Detailed explanation':'Подробное объяснение',
+'Bullet points':'Список пунктов',
+'Table':'Таблица',
+'Short summary':'Краткое резюме'
+};
+
+function setLang(value){
+lang=value;
+const t=translations[lang];
+document.documentElement.lang=lang;
+document.getElementById('subtitle').textContent=t.subtitle;
+document.getElementById('taskLabel').textContent=t.task;
+document.getElementById('task').placeholder=t.taskHint;
+document.getElementById('audienceLabel').textContent=t.audience;
+document.getElementById('audience').placeholder=t.audienceHint;
+document.getElementById('toneLabel').textContent=t.tone;
+document.getElementById('formatLabel').textContent=t.format;
+document.getElementById('extraLabel').textContent=t.extra;
+document.getElementById('extra').placeholder=t.extraHint;
+document.getElementById('generateBtn').textContent=t.generate;
+document.getElementById('resultLabel').textContent=t.result;
+document.getElementById('result').placeholder=t.resultHint;
+document.getElementById('copyBtn').textContent=t.copy;
+document.getElementById('clearBtn').textContent=t.clear;
+document.getElementById('enBtn').classList.toggle('active',lang==='en');
+document.getElementById('ruBtn').classList.toggle('active',lang==='ru');
+const tone=document.getElementById('tone');
+const format=document.getElementById('format');
+[...tone.options].forEach(o=>o.textContent=lang==='ru'?toneValues[o.value]:o.value);
+[...format.options].forEach(o=>o.textContent=lang==='ru'?formatValues[o.value]:o.value);
+}
+
+function generate(){
+const t=translations[lang];
+const task=document.getElementById('task').value.trim();
+if(!task){alert(t.empty);return;}
+const audience=document.getElementById('audience').value.trim()||(lang==='ru'?'Общая аудитория':'General audience');
 const tone=document.getElementById('tone').value;
 const format=document.getElementById('format').value;
-const extra=document.getElementById('extra').value.trim()||'No additional requirements';
+const extra=document.getElementById('extra').value.trim()||(lang==='ru'?'Нет дополнительных требований':'No additional requirements');
 
-const prompt=`Act as an expert assistant.
+const prompt=`${t.role}
 
-TASK:
+${t.taskWord}
 ${task}
 
-TARGET AUDIENCE:
+${t.audienceWord}
 ${audience}
 
-TONE:
-${tone}
+${t.toneWord}
+${lang==='ru'?toneValues[tone]:tone}
 
-OUTPUT FORMAT:
-${format}
+${t.formatWord}
+${lang==='ru'?formatValues[format]:format}
 
-ADDITIONAL REQUIREMENTS:
+${t.extraWord}
 ${extra}
 
-Provide a clear, accurate and useful response. If important information is missing, ask clarifying questions. Do not invent facts.`;
+${t.instruction}`;
 
 document.getElementById('result').value=prompt;
 }
+
 async function copyPrompt(){
 const result=document.getElementById('result');
-if(!result.value){
-alert('Generate a prompt first.');
-return;
-}
+const t=translations[lang];
+if(!result.value){alert(t.noPrompt);return;}
 try{
 await navigator.clipboard.writeText(result.value);
-alert('Prompt copied successfully!');
+alert(t.copied);
 }catch(e){
+result.focus();
 result.select();
-alert('Select and copy the prompt manually.');
+alert(t.copyError);
 }
 }
+
 function clearAll(){
-document.querySelectorAll('input,textarea').forEach(el=>el.value='');
-document.querySelectorAll('select').forEach(el=>el.selectedIndex=0);
+document.getElementById('task').value='';
+document.getElementById('audience').value='';
+document.getElementById('extra').value='';
+document.getElementById('result').value='';
+document.getElementById('tone').selectedIndex=0;
+document.getElementById('format').selectedIndex=0;
 }
+
+setLang('en');
 </script>
 </body>
 </html>
