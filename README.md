@@ -46,14 +46,34 @@ The current implementation does not send prompt contents to a project backend or
 
 Clone the repository and open `index.html` in a modern browser. The site itself has no build step or runtime dependencies.
 
-To run the browser regression tests, install the development dependencies and Playwright Chromium:
+To run the browser regression tests from a clean checkout, install the exact dependency versions from the lockfile and then install Playwright Chromium:
 
 ```bash
-npm install
-npx playwright install chromium
 npm ci
+npx playwright install chromium
 npm run test:e2e
 ```
+
+`npm ci` keeps local and CI dependency versions reproducible. Use `npm install` only when intentionally changing dependencies, and commit the resulting `package-lock.json` update.
+
+### Project status and roadmap
+
+Useful AI Tools is an actively maintained, lightweight browser-based project. The current focus is improving the prompt library and making it more useful to individual users and contributors.
+
+Planned areas of work:
+
+- Expand and refine practical, bilingual prompt templates based on user feedback.
+- Improve discovery with clearer categories, tags, and examples.
+- Strengthen accessibility, mobile usability, and browser compatibility.
+- Make it easier for contributors to propose, review, and test changes.
+
+Ideas are not commitments or delivery dates. Please open an issue to discuss a proposal before starting a large change.
+
+### Maintainer workflow
+
+The project uses focused feature branches and pull requests. Changes to the site are checked by GitHub Actions, including HTML/JavaScript validation and Playwright browser regression tests. Maintainer responsibilities include reviewing contributions, triaging reproducible issues, keeping dependencies current, and publishing releases when changes are ready.
+
+Codex and other coding assistants may be used to help investigate issues, implement changes, and prepare tests. Human review remains responsible for validating behavior, reviewing diffs, and deciding what gets merged.
 
 ### Contributing
 
