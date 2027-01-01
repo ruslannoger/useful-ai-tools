@@ -456,3 +456,27 @@ test('saved library can search, sort, and edit tags and notes in both languages'
   await expect(page.locator('#savedPromptSearch')).toHaveAttribute('placeholder', 'Поиск по сохранённым промптам...');
   await expect(page.locator('.saved-prompt-item').first().locator('[data-action="edit-saved"]')).toHaveText('Изменить детали');
 });
+
+
+test('copies prompts directly from generation history and the saved library', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__copiedPrompt = '';
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async value => { window.__copiedPrompt = value; } }
+    });
+  });
+  await page.locator('#task').fill('Prepare a launch checklist');
+  await page.locator('#generateBtn').click();
+  const generated = await page.locator('#result').inputValue();
+  await page.locator('.history-item [data-action="copy-history"]').click();
+  await expect.poll(() => page.evaluate(() => window.__copiedPrompt)).toBe(generated);
+  await expect(page.locator('#status')).toHaveText('Prompt copied to clipboard.');
+  await page.locator('.history-item [data-action="save"]').click();
+  await page.locator('.saved-prompt-item [data-action="copy-saved"]').click();
+  await expect.poll(() => page.evaluate(() => window.__copiedPrompt)).toBe(generated);
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('.saved-prompt-item [data-action="copy-saved"]')).toHaveText('Скопировать промпт');
+  await page.locator('.saved-prompt-item [data-action="copy-saved"]').click();
+  await expect(page.locator('#status')).toHaveText('Промпт скопирован.');
+});
