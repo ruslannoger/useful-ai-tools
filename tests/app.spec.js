@@ -43,7 +43,7 @@ test('includes professional project and product templates in English and Russian
   await expect(page.locator('.template-card[data-template-id="project"]')).toContainText('План проекта');
   await page.locator('.template-card[data-template-id="productbrief"]').click();
   await page.locator('#templateBtn').click();
-  await expect(page.locator('#result')).toHaveValue(/продуктовое описание|проблему пользователя/i);
+  await expect(page.locator('#result')).toHaveValue(/проблему пользователя/i);
 });
 
 test('renders selectable template cards with title, category and description', async ({ page }) => {
