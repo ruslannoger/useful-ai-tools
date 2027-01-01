@@ -33,6 +33,7 @@ jobs:
                   self.stylesheets = []
                   self.scripts = []
                   self.inline_scripts = []
+                  self.content_security_policies = []
                   self.errors = []
 
               def handle_starttag(self, tag, attrs):
@@ -44,6 +45,8 @@ jobs:
                       if attrs["id"] in self.ids:
                           self.errors.append(f"Duplicate id: {attrs['id']}")
                       self.ids.add(attrs["id"])
+                  if tag == "meta" and attrs.get("http-equiv", "").lower() == "content-security-policy":
+                      self.content_security_policies.append(attrs.get("content", ""))
                   if tag == "title":
                       self.has_title = True
                   if tag == "link" and attrs.get("rel") == "stylesheet":
@@ -64,6 +67,12 @@ jobs:
               raise SystemExit("; ".join(parser.errors))
           if not parser.has_title or '<html lang="' not in source:
               raise SystemExit("The page must declare a language and title.")
+          if len(parser.content_security_policies) != 1:
+              raise SystemExit("Expected exactly one Content-Security-Policy meta tag.")
+          csp = parser.content_security_policies[0]
+          for directive in ("default-src 'self'", "script-src 'self'", "style-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'"):
+              if directive not in csp:
+                  raise SystemExit(f"Missing required CSP directive: {directive}")
           if parser.stylesheets != ["styles.css"]:
               raise SystemExit("Expected exactly one local stylesheet link to styles.css.")
           if parser.scripts != ["app.js"] or parser.inline_scripts:
