@@ -521,3 +521,31 @@ test('saved library filters entries by tag and keeps the filter localized', asyn
   await page.locator('#savedPromptTagFilter').selectOption('');
   await expect(page.locator('.saved-prompt-item')).toHaveCount(2);
 });
+
+
+test('generation history can be searched by task and prompt content in both languages', async ({ page }) => {
+  for (const task of ['Prepare a quarterly launch checklist', 'Review customer feedback themes']) {
+    await page.locator('#task').fill(task);
+    await page.locator('#generateBtn').click();
+  }
+  await expect(page.locator('.history-item')).toHaveCount(2);
+  await page.locator('#historySearch').fill('quarterly launch');
+  await expect(page.locator('.history-item')).toHaveCount(1);
+  await expect(page.locator('.history-item').first()).toContainText('Prepare a quarterly launch checklist');
+
+  await page.locator('#historySearch').fill('feedback themes');
+  await expect(page.locator('.history-item')).toHaveCount(1);
+  await expect(page.locator('.history-item').first()).toContainText('Review customer feedback themes');
+
+  await page.locator('#historySearch').fill('no matching history');
+  await expect(page.locator('.history-item')).toHaveCount(0);
+  await expect(page.locator('#historyNoResults')).toBeVisible();
+
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#historySearch')).toHaveAttribute('placeholder', 'Поиск по истории генераций...');
+  await expect(page.locator('#historyNoResults')).toHaveText('В истории нет совпадений.');
+
+  await page.locator('#historySearch').fill('');
+  await expect(page.locator('.history-item')).toHaveCount(2);
+  await expect(page.locator('#historyNoResults')).toBeHidden();
+});
