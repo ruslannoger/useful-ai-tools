@@ -1,0 +1,12 @@
+{
+  "name": "useful-ai-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-level regression tests for Useful AI Tools",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2"
+  }
+}
