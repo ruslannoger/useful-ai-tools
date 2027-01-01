@@ -1,14 +1,27 @@
-## Summary
+## What changed?
 
-Describe what this pull request changes and why.
+Describe the change and the user problem it addresses.
 
-## Testing
+## Why is this useful?
 
-- [ ] I tested the change in a modern browser.
-- [ ] I checked the mobile layout.
-- [ ] I checked both English and Russian where applicable.
-- [ ] I updated the documentation if user-facing behavior changed.
+Explain the expected benefit and relevant user scenario.
 
-## Notes
+## How was it tested?
 
-Add screenshots, follow-up work, or known limitations here. Do not include secrets or personal data.
+- [ ] I tested the affected behavior locally.
+- [ ] I ran the relevant automated checks.
+- [ ] I checked a narrow/mobile viewport when the UI changed.
+- [ ] I checked keyboard interaction and status/error feedback when relevant.
+
+Commands and results:
+
+## Safety, privacy, and compatibility
+
+- [ ] No secrets, credentials, or private user data are included.
+- [ ] No new tracking, analytics, or external data transfer was added without prior discussion.
+- [ ] English and Russian interface text are consistent when applicable.
+- [ ] Documentation is updated when behavior or setup changes.
+
+## Screenshots or notes
+
+Add screenshots with private information removed, or write "N/A".
