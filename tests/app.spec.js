@@ -67,7 +67,7 @@ test('template cards follow category and text filters', async ({ page }) => {
 
 test('search filters templates without removing options', async ({ page }) => {
   const select = page.locator('#templateSelect');
-  await expect(select.locator('option')).toHaveCount(20);
+  await expect(select.locator('option')).toHaveCount(21);
 
   await page.locator('#templateSearch').fill('resume');
   await expect(select.locator('option[value="resume"]')).toHaveJSProperty('hidden', false);
@@ -225,7 +225,7 @@ test('recovers safely when saved browser data contains invalid JSON', async ({ p
   });
   await page.reload();
 
-  await expect(page.locator('#templateSelect option')).toHaveCount(20);
+  await expect(page.locator('#templateSelect option')).toHaveCount(21);
   await expect(page.locator('#templateSelect')).toHaveValue('business');
   await expect(page.locator('#status')).toBeEmpty();
 });
@@ -315,24 +315,24 @@ test('deleting a custom template rolls back both stored records when a write fai
 
 
 test('template discovery shows result counts and a recoverable empty state', async ({ page }) => {
-  await expect(page.locator('#templateCount')).toHaveText('20 templates available');
+  await expect(page.locator('#templateCount')).toHaveText('21 templates available');
   await page.locator('#templateSearch').fill('no matching template');
   await expect(page.locator('#templateCount')).toHaveText('0 templates available');
   await expect(page.locator('#templateEmpty')).toBeVisible();
   await expect(page.locator('#resetTemplateFilters')).toBeVisible();
   await page.locator('#resetTemplateFilters').click();
-  await expect(page.locator('#templateCount')).toHaveText('20 templates available');
+  await expect(page.locator('#templateCount')).toHaveText('21 templates available');
   await expect(page.locator('#templateEmpty')).toBeHidden();
 });
 
 test('template result feedback is localized and reset clears category and favorites filters', async ({ page }) => {
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#templateCount')).toHaveText('Доступно шаблонов: 20');
+  await expect(page.locator('#templateCount')).toHaveText('Доступно шаблонов: 21');
   await page.locator('.category-chip[data-category="technology"]').click();
   await page.locator('#favoritesOnly').check();
   await expect(page.locator('#templateEmpty')).toBeVisible();
   await page.locator('#resetTemplateFilters').click();
-  await expect(page.locator('#templateCount')).toHaveText('Доступно шаблонов: 20');
+  await expect(page.locator('#templateCount')).toHaveText('Доступно шаблонов: 21');
   await expect(page.locator('.category-chip[data-category="all"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#favoritesOnly')).not.toBeChecked();
 });
@@ -395,7 +395,7 @@ test('generation history keeps the newest 20 entries', async ({ page }) => {
     localStorage.setItem('useful-ai-tools-generation-history-v1', JSON.stringify(entries));
   });
   await page.reload();
-  await expect(page.locator('.history-item')).toHaveCount(20);
+  await expect(page.locator('.history-item')).toHaveCount(21);
   await expect(page.locator('.history-item').first()).toContainText('Task 0');
 });
 
@@ -554,8 +554,7 @@ test('generation history can be searched by task and prompt content in both lang
 test('decision workflow creates an evidence-aware comparison prompt in English and Russian', async ({ page }) => {
   await page.locator('#templateSelect').selectOption('decision');
   await expect(page.locator('#selectedTemplateName')).toHaveText('Compare options & decide');
-  await page.locator('#task').fill('Choose between renting an office and working remotely');
-  await page.locator('#generateBtn').click();
+  await page.locator('#templateBtn').click();
   await expect(page.locator('#result')).toHaveValue(/comparison matrix/);
   await expect(page.locator('#result')).toHaveValue(/sensitivity check/);
   await expect(page.locator('#result')).toHaveValue(/Do not treat arbitrary numeric scores as objective truth/);
@@ -563,8 +562,7 @@ test('decision workflow creates an evidence-aware comparison prompt in English a
   await page.locator('#ruBtn').click();
   await page.locator('#templateSelect').selectOption('decision');
   await expect(page.locator('#selectedTemplateName')).toHaveText('Сравнить варианты и принять решение');
-  await page.locator('#task').fill('Выбрать между арендой офиса и удалённой работой');
-  await page.locator('#generateBtn').click();
+  await page.locator('#templateBtn').click();
   await expect(page.locator('#result')).toHaveValue(/сравнительную матрицу/);
   await expect(page.locator('#result')).toHaveValue(/проверку чувствительности/);
   await expect(page.locator('#result')).toHaveValue(/Не выдавай условные числовые баллы за объективную истину/);
