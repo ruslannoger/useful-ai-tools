@@ -33,6 +33,25 @@ test('applies a built-in template and generates a prompt', async ({ page }) => {
   await expect(page.locator('#result')).toHaveValue(/TASK:/);
 });
 
+test('renders selectable template cards with title, category and description', async ({ page }) => {
+  const card = page.locator('.template-card[data-template-id="business"]');
+  await expect(card).toBeVisible();
+  await expect(card).toContainText('Business plan');
+  await expect(card).toContainText('Business & marketing');
+  await expect(card).toContainText('Create a practical business plan');
+  await page.locator('.template-card[data-template-id="coding"]').click();
+  await expect(page.locator('#templateSelect')).toHaveValue('coding');
+  await expect(page.locator('.template-card[data-template-id="coding"]')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('template cards follow category and text filters', async ({ page }) => {
+  await page.locator('.category-chip[data-category="technology"]').click();
+  await expect(page.locator('.template-card')).toHaveCount(2);
+  await page.locator('#templateSearch').fill('data analysis');
+  await expect(page.locator('.template-card')).toHaveCount(1);
+  await expect(page.locator('.template-card')).toContainText('Data analysis');
+});
+
 test('search filters templates without removing options', async ({ page }) => {
   const select = page.locator('#templateSelect');
   await expect(select.locator('option')).toHaveCount(16);
@@ -74,6 +93,7 @@ test('category chips expose the active state accessibly', async ({ page }) => {
 test('category labels update when switching interface language', async ({ page }) => {
   await page.locator('#ruBtn').click();
   await expect(page.locator('.category-chip[data-category="all"]')).toHaveText('Все категории');
+  await expect(page.locator('.template-card[data-template-id="business"]')).toContainText('Бизнес-план');
 });
 
 test('search finds templates by task content in either interface language', async ({ page }) => {
