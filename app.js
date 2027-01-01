@@ -3,7 +3,7 @@ let activeTemplateCategory='all';
 
 const translations={
 en:{
-subtitle:'Create better prompts for ChatGPT and other AI assistants.',libraryHeading:'Saved prompts',libraryDescription:'Keep useful prompts in your personal library on this browser.',libraryEmpty:'Save a prompt from your history to build your library.',saveToLibrary:'Save to library',savedToLibrary:'Prompt saved to your library.',alreadySaved:'This prompt is already in your library.',removeFromLibrary:'Remove',historyHeading:'Generation history',historyDescription:'Your 20 most recent prompts are saved in this browser only.',historyEmpty:'Generated prompts will appear here.',restorePrompt:'Restore',deletePrompt:'Delete',clearHistory:'Clear history',historyCleared:'Generation history cleared.',historySaved:'Prompt added to your history.',templateCount:count=>`${count} templates available`,selectedTemplateLabel:'Selected template',templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
+subtitle:'Create better prompts for ChatGPT and other AI assistants.',libraryHeading:'Saved prompts',libraryDescription:'Keep useful prompts in your personal library on this browser.',libraryEmpty:'Save a prompt from your history to build your library.',librarySearch:'Search saved prompts...',libraryNoResults:'No saved prompts match your search.',saveToLibrary:'Save to library',savedToLibrary:'Prompt saved to your library.',alreadySaved:'This prompt is already in your library.',removeFromLibrary:'Remove',historyHeading:'Generation history',historyDescription:'Your 20 most recent prompts are saved in this browser only.',historyEmpty:'Generated prompts will appear here.',restorePrompt:'Restore',deletePrompt:'Delete',clearHistory:'Clear history',historyCleared:'Generation history cleared.',historySaved:'Prompt added to your history.',templateCount:count=>`${count} templates available`,selectedTemplateLabel:'Selected template',templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
 task:'What do you want AI to do?',
 template:'Start with a ready-made template',
 searchHint:'Search templates...',categoryLabel:'Filter templates by category',categories:{all:'All categories',business:'Business & marketing',writing:'Writing & communication',learning:'Learning & research',technology:'Technology & data',career:'Career & productivity',lifestyle:'Travel & lifestyle',custom:'Custom templates'},
@@ -36,7 +36,7 @@ extraWord:'ADDITIONAL REQUIREMENTS:',
 instruction:'Give a clear, accurate and actionable response. State important assumptions, distinguish verified facts from estimates or opinions, and explain uncertainty. For research, use reliable and current sources and cite them. Check calculations and internal consistency. If essential information is missing, ask focused clarifying questions instead of guessing.'
 },
 ru:{
-subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',libraryHeading:'Сохранённые промпты',libraryDescription:'Полезные запросы сохраняются в личной библиотеке этого браузера.',libraryEmpty:'Сохраните запрос из истории, чтобы создать свою библиотеку.',saveToLibrary:'В библиотеку',savedToLibrary:'Запрос сохранён в библиотеке.',alreadySaved:'Этот запрос уже есть в библиотеке.',removeFromLibrary:'Удалить',historyHeading:'История генераций',historyDescription:'Последние 20 запросов сохраняются только в этом браузере.',historyEmpty:'Созданные запросы будут отображаться здесь.',restorePrompt:'Восстановить',deletePrompt:'Удалить',clearHistory:'Очистить историю',historyCleared:'История генераций очищена.',historySaved:'Запрос добавлен в историю.',templateCount:count=>`Доступно шаблонов: ${count}`,selectedTemplateLabel:'Выбранный шаблон',templateEmpty:'По вашим фильтрам ничего не найдено.',resetFilters:'Сбросить фильтры',builderHeading:'Настройте свой запрос',builderDescription:'Добавьте детали, которые сделают результат полезнее.',
+subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',libraryHeading:'Сохранённые промпты',libraryDescription:'Полезные запросы сохраняются в личной библиотеке этого браузера.',libraryEmpty:'Сохраните запрос из истории, чтобы создать свою библиотеку.',librarySearch:'Поиск сохранённых промптов...',libraryNoResults:'По вашему запросу ничего не найдено.',saveToLibrary:'В библиотеку',savedToLibrary:'Запрос сохранён в библиотеке.',alreadySaved:'Этот запрос уже есть в библиотеке.',removeFromLibrary:'Удалить',historyHeading:'История генераций',historyDescription:'Последние 20 запросов сохраняются только в этом браузере.',historyEmpty:'Созданные запросы будут отображаться здесь.',restorePrompt:'Восстановить',deletePrompt:'Удалить',clearHistory:'Очистить историю',historyCleared:'История генераций очищена.',historySaved:'Запрос добавлен в историю.',templateCount:count=>`Доступно шаблонов: ${count}`,selectedTemplateLabel:'Выбранный шаблон',templateEmpty:'По вашим фильтрам ничего не найдено.',resetFilters:'Сбросить фильтры',builderHeading:'Настройте свой запрос',builderDescription:'Добавьте детали, которые сделают результат полезнее.',
 task:'Что должен сделать искусственный интеллект?',
 template:'Выберите готовый шаблон',
 searchHint:'Поиск шаблонов...',categoryLabel:'Фильтр шаблонов по категории',categories:{all:'Все категории',business:'Бизнес и маркетинг',writing:'Тексты и коммуникация',learning:'Обучение и исследования',technology:'Технологии и данные',career:'Карьера и продуктивность',lifestyle:'Путешествия и досуг',custom:'Мои шаблоны'},
@@ -92,7 +92,9 @@ document.documentElement.lang=lang;
 document.getElementById('subtitle').textContent=t.subtitle;
 document.getElementById('libraryHeading').textContent=t.libraryHeading;
 document.getElementById('libraryDescription').textContent=t.libraryDescription;
-document.getElementById('savedPromptEmpty').textContent=t.libraryEmpty;
+document.getElementById('savedPromptSearch').placeholder=t.librarySearch;
+ document.getElementById('savedPromptSearch').setAttribute('aria-label',t.librarySearch);
+ document.getElementById('savedPromptEmpty').textContent=savedPrompts.length===0?t.libraryEmpty:t.libraryNoResults;
 renderSavedPrompts();
 document.getElementById('historyHeading').textContent=t.historyHeading;
 document.getElementById('historyDescription').textContent=t.historyDescription;
@@ -240,7 +242,11 @@ function renderSavedPrompts(){
  const t=translations[lang];list.replaceChildren();
  document.getElementById('savedPromptEmpty').textContent=t.libraryEmpty;
  document.getElementById('savedPromptEmpty').hidden=savedPrompts.length>0;
- savedPrompts.forEach(entry=>{
+ const query=document.getElementById('savedPromptSearch').value.trim().toLocaleLowerCase(lang==='ru'?'ru':'en');
+ const filtered=savedPrompts.filter(entry=>!query||[entry.task,entry.prompt,entry.templateName||''].some(value=>value.toLocaleLowerCase(lang==='ru'?'ru':'en').includes(query)));
+ document.getElementById('savedPromptEmpty').hidden=filtered.length>0;
+ savedPrompts.length===0&&(document.getElementById('savedPromptEmpty').textContent=t.libraryEmpty);
+ filtered.forEach(entry=>{
   const item=document.createElement('article');item.className='history-item saved-prompt-item';item.dataset.savedPromptId=entry.id;
   const heading=document.createElement('h3');heading.textContent=entry.templateName||entry.task;
   const date=document.createElement('time');date.dateTime=new Date(entry.createdAt).toISOString();date.textContent=new Date(entry.createdAt).toLocaleString(lang==='ru'?'ru-RU':'en-GB');
@@ -546,6 +552,7 @@ document.getElementById('generateBtn').addEventListener('click',generate);
 document.getElementById('copyBtn').addEventListener('click',copyPrompt);
 document.getElementById('clearBtn').addEventListener('click',clearAll);
 document.getElementById('clearHistoryBtn').addEventListener('click',clearGenerationHistory);
+document.getElementById('savedPromptSearch').addEventListener('input',renderSavedPrompts);
 document.getElementById('savedPromptList').addEventListener('click',event=>{
  const button=event.target.closest('button[data-action]');const item=event.target.closest('.saved-prompt-item');if(!button||!item)return;
  if(button.dataset.action==='restore-saved')restoreHistoryEntry(item.dataset.savedPromptId);
