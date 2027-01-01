@@ -66,6 +66,8 @@ test('custom templates persist and can be deleted', async ({ page }) => {
   await page.reload();
   await expect(page.locator('#templateSelect option', { hasText: 'Weekly update' })).toHaveCount(1);
 
+  const customValue = await page.locator('#templateSelect option', { hasText: 'Weekly update' }).getAttribute('value');
+  await page.locator('#templateSelect').selectOption(customValue);
   await page.locator('#deleteTemplateBtn').click();
   await expect(page.locator('#templateSelect option', { hasText: 'Weekly update' })).toHaveCount(0);
 });
