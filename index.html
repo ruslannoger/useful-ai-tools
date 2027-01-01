@@ -15,6 +15,9 @@ p{color:#cbd5e1;line-height:1.6}
 .lang button{margin:0 3px;padding:9px 13px;background:#334155}
 .lang button.active{background:#2563eb}
 label{display:block;margin:20px 0 8px;font-weight:bold}
+.template-box{margin:22px 0;padding:16px;border:1px solid #334155;border-radius:14px;background:#172235}
+.template-box label{margin:0 0 10px}
+.template-box button{width:100%;margin-top:12px}
 input,textarea,select{width:100%;padding:14px;border:1px solid #475569;border-radius:10px;background:#1e293b;color:white;font-size:16px}
 textarea{min-height:100px;resize:vertical}
 button{margin-top:18px;padding:14px 18px;border:0;border-radius:10px;background:#2563eb;color:white;font-size:16px;font-weight:bold;cursor:pointer}
@@ -35,6 +38,7 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid #334155;color:#94a3
 </header>
 
 <p id="subtitle">Create better prompts for ChatGPT and other AI assistants.</p>
+<section class="template-box"><label id="templateLabel" for="templateSelect">Start with a ready-made template</label><select id="templateSelect"><option value="business">Business plan</option><option value="social">Social media content</option><option value="learning">Learning plan</option><option value="coding">Debug and explain code</option></select><button id="templateBtn" onclick="applyTemplate()">Use template and generate</button></section>
 
 <label id="taskLabel" for="task">What do you want AI to do?</label>
 <textarea id="task" placeholder="Describe your task..."></textarea>
@@ -81,6 +85,8 @@ const translations={
 en:{
 subtitle:'Create better prompts for ChatGPT and other AI assistants.',
 task:'What do you want AI to do?',
+template:'Start with a ready-made template',
+templateButton:'Use template and generate',
 taskHint:'Describe your task...',
 audience:'Who is the result for?',
 audienceHint:'Beginners, students, customers',
@@ -108,6 +114,8 @@ instruction:'Provide a clear, accurate and useful response. If important informa
 ru:{
 subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',
 task:'Что должен сделать искусственный интеллект?',
+template:'Выберите готовый шаблон',
+templateButton:'Применить шаблон и создать запрос',
 taskHint:'Опишите вашу задачу...',
 audience:'Для кого предназначен результат?',
 audienceHint:'Новички, студенты, клиенты',
@@ -154,6 +162,10 @@ lang=value;
 const t=translations[lang];
 document.documentElement.lang=lang;
 document.getElementById('subtitle').textContent=t.subtitle;
+document.getElementById('templateLabel').textContent=t.template;
+document.getElementById('templateBtn').textContent=t.templateButton;
+const templateNames=lang==='ru'?{business:'Бизнес-план',social:'Контент для соцсетей',learning:'План обучения',coding:'Проверка кода'}:{business:'Business plan',social:'Social media content',learning:'Learning plan',coding:'Debug and explain code'};
+[...document.getElementById('templateSelect').options].forEach(o=>o.textContent=templateNames[o.value]);
 document.getElementById('taskLabel').textContent=t.task;
 document.getElementById('task').placeholder=t.taskHint;
 document.getElementById('audienceLabel').textContent=t.audience;
@@ -173,6 +185,35 @@ const tone=document.getElementById('tone');
 const format=document.getElementById('format');
 [...tone.options].forEach(o=>o.textContent=lang==='ru'?toneValues[o.value]:o.value);
 [...format.options].forEach(o=>o.textContent=lang==='ru'?formatValues[o.value]:o.value);
+}
+
+const promptTemplates={
+business:{
+en:{task:'Create a practical business plan for a small online clothing store. Include market research, target customers, positioning, product range, pricing, marketing, operations, startup costs and a 90-day launch plan.',audience:'A first-time small business owner',tone:'Professional',format:'Step-by-step guide',extra:'Use realistic assumptions, separate estimates from verified facts, and highlight the biggest risks.'},
+ru:{task:'Создай практичный бизнес-план для небольшого интернет-магазина одежды. Включи анализ рынка, целевых клиентов, позиционирование, ассортимент, цены, маркетинг, операционные процессы, стартовые расходы и план запуска на 90 дней.',audience:'Начинающий владелец малого бизнеса',tone:'Professional',format:'Step-by-step guide',extra:'Используй реалистичные предположения, отделяй оценки от проверенных фактов и выдели главные риски.'}
+},
+social:{
+en:{task:'Create a one-week social media content plan for a small brand. Include post ideas, short captions, calls to action and suggested formats.',audience:'Potential customers of a small brand',tone:'Creative',format:'Table',extra:'Keep the ideas practical, varied and suitable for a limited marketing budget.'},
+ru:{task:'Создай контент-план на одну неделю для социальных сетей небольшого бренда. Добавь идеи публикаций, короткие тексты, призывы к действию и рекомендуемые форматы.',audience:'Потенциальные клиенты небольшого бренда',tone:'Creative',format:'Table',extra:'Предлагай практичные и разнообразные идеи с учётом ограниченного маркетингового бюджета.'}
+},
+learning:{
+en:{task:'Build a beginner-friendly four-week learning plan for the topic I provide. Break it into weekly goals, daily practice, resources and progress checks.',audience:'A beginner studying independently',tone:'Simple and clear',format:'Step-by-step guide',extra:'Start with fundamentals and include realistic study sessions and review days.'},
+ru:{task:'Составь понятный четырёхнедельный план изучения указанной мной темы для новичка. Разбей его на недельные цели, ежедневную практику, материалы и проверку прогресса.',audience:'Новичок, который учится самостоятельно',tone:'Simple and clear',format:'Step-by-step guide',extra:'Начни с основ, предусмотрев реалистичную продолжительность занятий и дни повторения.'}
+},
+coding:{
+en:{task:'Review the code I provide, identify bugs and explain their causes. Suggest a corrected version and practical tests.',audience:'A beginner or intermediate developer',tone:'Professional',format:'Detailed explanation',extra:'Do not invent missing code or requirements. Explain important changes and point out security or performance concerns.'},
+ru:{task:'Проверь предоставленный мной код, найди ошибки и объясни их причины. Предложи исправленную версию и практические тесты.',audience:'Начинающий или разработчик среднего уровня',tone:'Professional',format:'Detailed explanation',extra:'Не выдумывай отсутствующий код или требования. Объясни важные изменения и укажи на проблемы безопасности или производительности.'}
+}
+};
+
+function applyTemplate(){
+const preset=promptTemplates[document.getElementById('templateSelect').value][lang];
+document.getElementById('task').value=preset.task;
+document.getElementById('audience').value=preset.audience;
+document.getElementById('tone').value=preset.tone;
+document.getElementById('format').value=preset.format;
+document.getElementById('extra').value=preset.extra;
+generate();
 }
 
 function generate(){
