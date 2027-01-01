@@ -429,3 +429,26 @@ test('generated prompts include a consistent quality and uncertainty framework i
   await expect(page.locator('#result')).toHaveValue(/отделяй проверенные факты от оценок и мнений/);
   await expect(page.locator('#result')).toHaveValue(/Проверяй расчёты и внутреннюю согласованность/);
 });
+
+
+test('searches saved prompts by task and full prompt content', async ({ page }) => {
+  await page.locator('#task').fill('Prepare a customer retention strategy');
+  await page.locator('#generateBtn').click();
+  await page.locator('.history-item [data-action="save"]').click();
+  await page.locator('#task').fill('Draft a quarterly team update');
+  await page.locator('#generateBtn').click();
+  await page.locator('.history-item').first().locator('[data-action="save"]').click();
+  await page.locator('#savedPromptSearch').fill('customer retention');
+  await expect(page.locator('.saved-prompt-item')).toHaveCount(1);
+  await expect(page.locator('.saved-prompt-item')).toContainText('Prepare a customer retention strategy');
+  await page.locator('#savedPromptSearch').fill('no matching prompt');
+  await expect(page.locator('.saved-prompt-item')).toHaveCount(0);
+  await expect(page.locator('#savedPromptEmpty')).toHaveText('No saved prompts match your search.');
+});
+
+test('saved prompt search is localized in Russian', async ({ page }) => {
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#savedPromptSearch')).toHaveAttribute('placeholder', 'Поиск сохранённых промптов...');
+  await page.locator('#savedPromptSearch').fill('ничего');
+  await expect(page.locator('#savedPromptEmpty')).toHaveText('Сохраните запрос из истории, чтобы создать свою библиотеку.');
+});
