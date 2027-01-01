@@ -1,151 +1,165 @@
-# Customer discovery guide
+# User research and task discovery guide
 
-**Purpose:** find one recurring, costly job worth solving before expanding the product.  
-**Audience hypothesis:** freelancers, solo operators, and owners of very small businesses.  
-**Format:** 20–25 minutes, one participant at a time.  
-**Important:** this guide is for discovery, not a sales pitch. Do not describe the proposed solution until the participant has explained their current behavior.
+**Purpose:** identify high-value everyday tasks worth solving with an AI work assistant.  
+**Status:** research guide; not evidence that any audience or task is validated.
 
-## Who to interview
+## Research principles
 
-Recruit people who:
-- Make or influence their own day-to-day business processes.
-- Have used a general-purpose AI assistant for real work in the last 30 days.
-- Personally perform recurring tasks such as proposals, marketing, customer communication, project planning, or synthesizing feedback.
+- Do not claim to know what people ask other AI assistants in private conversations.
+- Treat common task categories as hypotheses, not demand rankings.
+- Ask about the last real task and observe actual behavior.
+- Separate direct observations and participant quotes from researcher interpretation.
+- Recruit beyond friends and colleagues; note recruitment bias.
+- Do not collect confidential documents or personal information unless genuinely necessary and explicitly consented to. Prefer redacted examples.
 
-Aim for variation across freelancers, solo operators, and very small business owners. Record the participant's role and business type, but do not collect confidential client information.
+## Who to include
 
-Do not count friends who only want to be supportive as independent demand evidence. Note existing relationships and incentives.
+Recruit participants across multiple contexts rather than assuming one narrow persona:
+- Students and lifelong learners.
+- Employees and managers.
+- Freelancers and independent professionals.
+- Small-business operators.
+- People managing everyday household or personal administration.
 
-## Interview script
+Include different levels of AI familiarity. A useful product must work for people who are not prompt experts.
 
-### 1. Context (2 minutes)
+## Task areas to explore
 
-- Tell me briefly about your work and the kinds of tasks you repeat every week.
-- Which tasks take more time than they should?
-- Which of those tasks involve an AI assistant today?
+Use these as prompts for discovery, not as a fixed list to pitch:
 
-### 2. Reconstruct a real recent task (8–10 minutes)
+1. Understanding documents: summaries, extraction, comparison, action items.
+2. Writing and communication: emails, reports, applications, proposals, presentations.
+3. Research and decisions: comparisons, evidence gathering, trade-offs.
+4. Planning and organization: projects, schedules, meetings, next steps.
+5. Data and spreadsheets: explanations, patterns, calculations, reporting.
+6. Learning: explanations, practice, feedback, study planning.
+7. Everyday administration: checklists, correspondence, preparation, organization.
 
-Choose one task they actually completed recently. Ask:
-- Think about the last time you did this. What triggered it?
-- Walk me through exactly what you did, from the first input to the final result.
-- What information did you start with, and where did it come from?
-- Which tools, documents, and people were involved?
-- Where did you use AI? What did you enter, and what did you do with the response?
-- What did you have to correct, verify, rewrite, or redo?
-- How long did the whole task take? Which part took longest?
-- What happened to the final result? Was it sent, published, approved, or used?
-- How often does this task happen?
-- What happens if it is late or the quality is poor?
+Ask participants to identify their own most frequent and frustrating tasks before showing this list.
 
-Ask for a redacted example or a verbal walkthrough if appropriate. Do not request confidential data.
+## Interview script (20–30 minutes)
 
-### 3. Existing workarounds and alternatives (4 minutes)
+### 1. Context
+
+- Tell me about the work or responsibilities that fill a typical week.
+- What tasks do you repeat?
+- Which tasks feel unnecessarily slow or difficult?
+- What tools do you currently use, including AI tools?
+
+### 2. Reconstruct one recent task
+
+Choose an actual task completed recently:
+- What triggered it?
+- What did you need to produce or decide?
+- What information did you start with?
+- Walk me through each step and tool.
+- Where did you get stuck?
+- What did you have to check, correct, or redo?
+- How long did it take?
+- How often does it happen?
+- What happened to the result? Was it actually used?
+- What is the consequence when the result is late or wrong?
+
+### 3. Existing alternatives
 
 - What have you tried to make this easier?
-- Do you have templates, saved prompts, checklists, automations, or standard operating procedures?
-- What works well about the current approach?
-- What is still frustrating or unreliable?
-- Have you paid for a tool, template, service, or expert to solve this? What did you pay for, and what made it worthwhile?
-- What would make you switch away from your current process?
+- Do you use templates, checklists, saved prompts, spreadsheets, or automations?
+- What works well today?
+- What remains frustrating?
+- Have you spent money or significant effort to solve it?
+- What would make you change your current process?
 
-### 4. Compare candidate jobs (3–4 minutes)
+### 4. Trust and constraints
 
-Only after the real-task discussion, ask the participant to rank the jobs they personally encounter. Do not assume every job applies.
+- What information would you be comfortable putting into an AI tool?
+- What information must never leave your device or organization?
+- How do you currently verify whether an AI answer is correct?
+- What mistakes would make this task unsuitable for AI assistance?
+- Do you need sources, calculations, editability, or a specific file format?
 
-- Creating a client proposal from discovery notes.
-- Planning a marketing campaign from a product or service description.
-- Turning customer feedback or meeting notes into clear decisions and next actions.
+### 5. Concept reaction (only after the real-task discussion)
 
-For each relevant job, record frequency, time, consequence of failure, current workaround, and whether the participant has already spent money to improve it.
+Describe the concept neutrally: "A task assistant that guides you through the information needed, helps produce a usable result, checks for gaps and assumptions, and lets you reuse the process."
 
-### 5. Concept reaction (optional, 3 minutes)
-
-Show a simple prototype only after the interview questions above. Explain it neutrally:
-
-"Imagine a guided workflow that collects the information you already have, helps an AI assistant produce a draft in stages, checks for missing assumptions, and lets you reuse the process next time."
-
-Then ask:
-- What part, if any, would fit into the process you just described?
-- What would you remove?
+Ask:
+- Which part, if any, would improve the task you described?
+- What would not fit your process?
+- What would need to be true for you to trust it?
+- What would you do with the result?
 - What would prevent you from using it?
-- What would need to be true for you to trust the result?
-- What would you do with the output?
 
-Avoid "Would you use this?" and "Would you pay for this?" as primary evidence.
+Avoid leading questions such as "Would you use this?" or "Would you pay for this?" as primary evidence.
 
 ## Prototype usability test
 
-Use one real task from the participant. Ask them to think aloud while completing the workflow, without coaching unless they are blocked.
+Use one real task and realistic input. Ask the participant to think aloud and avoid coaching unless they are blocked.
 
 Record:
-- Whether they complete the task without help.
-- Time to first useful output and total completion time.
-- Where they hesitate or provide incorrect/incomplete inputs.
-- Number and type of AI correction cycles.
-- Whether the result is usable in their real work.
-- What they copy, save, send, or discard.
-- Whether they ask to use the workflow again.
+- Task and intended deliverable.
+- Completion without help.
+- Time to first useful output and total time.
+- Missing inputs and clarification cycles.
+- Errors, unsupported assumptions, and corrections.
+- Time spent verifying the result.
+- Whether the output was used, sent, submitted, or acted upon.
+- What the participant saved or would reuse.
+- Whether they returned to repeat the task.
 
-A prompt copied to a clipboard is not proof of a successful outcome. Whenever possible, follow up to learn whether the output was actually used.
+A prompt copied to a clipboard is not proof of task completion.
 
-## Evidence scorecard
+## Candidate scoring
 
-Score each candidate job from 1 to 5 after interviews. Keep direct quotes and observations separate from interpretation.
+Score each task from 1 to 5 after several interviews. Scores are a comparison aid, not statistical proof.
 
-| Dimension | What counts as strong evidence |
+| Dimension | Evidence to look for |
 |---|---|
-| Frequency | The task occurs weekly or more often for several independent participants. |
-| Pain | Participants describe specific delays, rework, missed opportunities, or quality problems. |
-| Existing spend | They already spend money or meaningful effort on a workaround. |
-| AI fit | Inputs and outputs are suitable for a supervised AI-assisted process. |
-| Repeatability | The process has recognizable steps and recurring inputs. |
-| Outcome clarity | A user can tell whether the result is good enough to use. |
-| Reachability | There is a practical way to find and reach more people with this problem. |
+| Frequency | The task occurs repeatedly for independent participants. |
+| Pain | Specific delay, rework, frustration, or consequence. |
+| Outcome clarity | Participants can define what a good result looks like. |
+| AI suitability | AI can help and a human can reasonably verify the result. |
+| Repeatability | Inputs and steps recur. |
+| Reachability | There is a practical way to recruit and reach more people with this problem. |
+| Feasibility and risk | The workflow can be built responsibly at reasonable cost. |
+| Existing spend | Participants already spend money or meaningful effort on a workaround. |
 
-Do not treat the numeric score as statistical proof. Use it to compare qualitative evidence and identify unanswered questions.
-
-## Willingness-to-pay test
-
-Only after a participant has completed a prototype using a real task:
-1. Describe the specific paid benefit and its limits.
-2. Offer a concrete price and billing period; test one price at a time.
-3. Ask for a real next step, such as a paid pilot, deposit, or explicit signup when available.
-4. Record objections, alternative solutions, and whether the participant actually commits.
-
-Do not infer willingness to pay from compliments, survey checkboxes, or an unqualified "sounds useful". Do not charge until the product can reliably deliver the promised value and the terms, cancellation, privacy, and support are clear.
+Compare tasks across different user groups. Do not select a workflow solely because it scores well for one unusually enthusiastic participant.
 
 ## Interview notes template
 
-Copy this for each interview:
-
 - Participant code:
-- Role / business type:
+- Context / role:
 - Recruitment source:
 - Date:
-- Most recent task described:
-- Trigger and inputs:
-- Current steps and tools:
-- AI usage:
+- Recent task:
+- Intended outcome:
+- Inputs and tools:
+- Steps observed:
 - Time spent:
-- Rework / failure / consequence:
 - Frequency:
-- Existing workaround:
-- Existing spend:
-- Strongest verbatim quote:
-- Candidate job ranking:
-- Prototype observations (if tested):
-- Evidence that output was actually used:
-- Willingness-to-pay behavior (not stated intent):
+- Friction and rework:
+- Consequence of failure:
+- Existing workaround and spend:
+- Privacy / trust constraints:
+- Strongest direct quote:
+- Evidence that the output was used:
+- Researcher interpretation:
 - Biggest unanswered question:
-- Researcher interpretation (separate from facts):
 
 ## Decision gate
 
-After 8–12 interviews:
-- Choose a single job only if several independent participants describe the same recurring problem in concrete terms.
-- Build a prototype only when the input, steps, and acceptable output can be described clearly.
-- Run 5–8 observed task tests before broad implementation.
-- Revisit the target segment if no candidate job shows repeat frequency, meaningful pain, and a credible path to reach users.
+After an initial diverse set of interviews:
+- Identify the repeated task patterns that appear across independent participants.
+- Select a first workflow only when the problem, input, and acceptable output are concrete.
+- Test a prototype with 5–8 people who have the problem, not only people who like the idea.
+- Expand only when observed completion, quality, and repeat use justify it.
+- If evidence is weak or conflicting, continue discovery instead of building more features.
 
-If the evidence is weak or contradictory, do more discovery rather than adding features.
+## Willingness-to-pay test
+
+After a participant has completed a real task with a reliable prototype:
+1. Describe the specific paid benefit and its limits.
+2. Offer a concrete price and billing period.
+3. Ask for a real next step, such as a paid pilot or explicit signup.
+4. Record actual commitment, objections, and alternative solutions.
+
+Do not infer willingness to pay from compliments or hypothetical survey answers. Do not charge until the product can deliver the promised value and privacy, cancellation, support, and terms are clear.
