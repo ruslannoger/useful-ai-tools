@@ -67,6 +67,19 @@ jobs:
               raise SystemExit("; ".join(parser.errors))
           if not parser.has_title or '<html lang="' not in source:
               raise SystemExit("The page must declare a language and title.")
+          required_metadata = (
+              '<link rel="canonical" href="https://ruslannoger.github.io/useful-ai-tools/">',
+              '<meta property="og:type" content="website">',
+              '<meta property="og:title" content="Useful AI Tools — AI Prompt Builder">',
+              '<meta property="og:description"',
+              '<meta property="og:url" content="https://ruslannoger.github.io/useful-ai-tools/">',
+              '<meta name="twitter:card" content="summary">',
+              '<meta name="twitter:title"',
+              '<meta name="twitter:description"',
+          )
+          for metadata in required_metadata:
+              if metadata not in source:
+                  raise SystemExit(f"Missing SEO/social metadata: {metadata}")
           if len(parser.content_security_policies) != 1:
               raise SystemExit("Expected exactly one Content-Security-Policy meta tag.")
           csp = parser.content_security_policies[0]
