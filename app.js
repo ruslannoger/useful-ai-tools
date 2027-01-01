@@ -894,6 +894,7 @@ setLang('en');
 
   const update = () => {
     const t = messages[lang === 'ru' ? 'ru' : 'en'];
+    document.getElementById('readinessHeading').textContent = lang === 'ru' ? 'Готовность промпта' : 'Prompt readiness';
     const hasTask = Boolean(task.value.trim());
     const hasAudience = Boolean(audience.value.trim());
     const hasExtra = Boolean(extra.value.trim());
