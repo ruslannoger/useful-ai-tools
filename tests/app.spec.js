@@ -549,3 +549,23 @@ test('generation history can be searched by task and prompt content in both lang
   await expect(page.locator('.history-item')).toHaveCount(2);
   await expect(page.locator('#historyNoResults')).toBeHidden();
 });
+
+
+test('decision workflow creates an evidence-aware comparison prompt in English and Russian', async ({ page }) => {
+  await page.locator('#templateSelect').selectOption('decision');
+  await expect(page.locator('#selectedTemplateName')).toHaveText('Compare options & decide');
+  await page.locator('#task').fill('Choose between renting an office and working remotely');
+  await page.locator('#generateBtn').click();
+  await expect(page.locator('#result')).toHaveValue(/comparison matrix/);
+  await expect(page.locator('#result')).toHaveValue(/sensitivity check/);
+  await expect(page.locator('#result')).toHaveValue(/Do not treat arbitrary numeric scores as objective truth/);
+
+  await page.locator('#ruBtn').click();
+  await page.locator('#templateSelect').selectOption('decision');
+  await expect(page.locator('#selectedTemplateName')).toHaveText('Сравнить варианты и принять решение');
+  await page.locator('#task').fill('Выбрать между арендой офиса и удалённой работой');
+  await page.locator('#generateBtn').click();
+  await expect(page.locator('#result')).toHaveValue(/сравнительную матрицу/);
+  await expect(page.locator('#result')).toHaveValue(/проверку чувствительности/);
+  await expect(page.locator('#result')).toHaveValue(/Не выдавай условные числовые баллы за объективную истину/);
+});
