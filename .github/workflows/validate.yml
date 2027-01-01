@@ -1,0 +1,68 @@
+name: Validate site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML structure and required elements
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          source = Path("index.html").read_text(encoding="utf-8")
+
+          class PageParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.has_title = False
+                  self.errors = []
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if "id" in attrs:
+                      if attrs["id"] in self.ids:
+                          self.errors.append(f"Duplicate id: {attrs['id']}")
+                      self.ids.add(attrs["id"])
+                  if tag == "title":
+                      self.has_title = True
+
+          parser = PageParser()
+          parser.feed(source)
+          required = {"task", "audience", "tone", "format", "extra", "result", "status"}
+          missing = required - parser.ids
+          if missing:
+              raise SystemExit("Missing required element IDs: " + ", ".join(sorted(missing)))
+          if parser.errors:
+              raise SystemExit("; ".join(parser.errors))
+          if "<html lang=" not in source or not parser.has_title:
+              raise SystemExit("The page must declare a language and title.")
+          print("HTML structure checks passed.")
+          PY
+
+      - name: Check JavaScript syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          source = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script[^>]*>(.*?)</script>", source, flags=re.S | re.I)
+          if not scripts:
+              raise SystemExit("No inline JavaScript block found.")
+          Path("/tmp/useful-ai-tools.js").write_text("\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/useful-ai-tools.js
