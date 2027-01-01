@@ -33,7 +33,7 @@ audienceWord:'TARGET AUDIENCE:',
 toneWord:'TONE:',
 formatWord:'OUTPUT FORMAT:',
 extraWord:'ADDITIONAL REQUIREMENTS:',
-instruction:'Provide a clear, accurate and useful response. If important information is missing, ask clarifying questions. Do not invent facts.'
+instruction:'Give a clear, accurate and actionable response. State important assumptions, distinguish verified facts from estimates or opinions, and explain uncertainty. For research, use reliable and current sources and cite them. Check calculations and internal consistency. If essential information is missing, ask focused clarifying questions instead of guessing.'
 },
 ru:{
 subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',libraryHeading:'Сохранённые промпты',libraryDescription:'Полезные запросы сохраняются в личной библиотеке этого браузера.',libraryEmpty:'Сохраните запрос из истории, чтобы создать свою библиотеку.',saveToLibrary:'В библиотеку',savedToLibrary:'Запрос сохранён в библиотеке.',alreadySaved:'Этот запрос уже есть в библиотеке.',removeFromLibrary:'Удалить',historyHeading:'История генераций',historyDescription:'Последние 20 запросов сохраняются только в этом браузере.',historyEmpty:'Созданные запросы будут отображаться здесь.',restorePrompt:'Восстановить',deletePrompt:'Удалить',clearHistory:'Очистить историю',historyCleared:'История генераций очищена.',historySaved:'Запрос добавлен в историю.',templateCount:count=>`Доступно шаблонов: ${count}`,selectedTemplateLabel:'Выбранный шаблон',templateEmpty:'По вашим фильтрам ничего не найдено.',resetFilters:'Сбросить фильтры',builderHeading:'Настройте свой запрос',builderDescription:'Добавьте детали, которые сделают результат полезнее.',
@@ -66,7 +66,7 @@ audienceWord:'ЦЕЛЕВАЯ АУДИТОРИЯ:',
 toneWord:'СТИЛЬ ОТВЕТА:',
 formatWord:'ФОРМАТ РЕЗУЛЬТАТА:',
 extraWord:'ДОПОЛНИТЕЛЬНЫЕ ТРЕБОВАНИЯ:',
-instruction:'Дай понятный, точный и полезный ответ. Если важной информации не хватает, задай уточняющие вопросы. Не выдумывай факты.'
+instruction:'Дай понятный, точный и применимый на практике ответ. Укажи важные допущения, отделяй проверенные факты от оценок и мнений, поясняй неопределённость. Для исследований используй надёжные и актуальные источники и указывай ссылки. Проверяй расчёты и внутреннюю согласованность. Если не хватает существенной информации, задай конкретные уточняющие вопросы, а не угадывай.'
 }
 };
 
