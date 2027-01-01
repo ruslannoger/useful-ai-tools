@@ -388,9 +388,9 @@ test('generation history is localized and can be cleared', async ({ page }) => {
 test('generation history keeps the newest 20 entries', async ({ page }) => {
   await page.evaluate(() => {
     const entries = Array.from({length: 22}, (_, index) => ({
-      id: `history-${index}`, prompt: `Prompt ${index}`, task: `Task ${index}`,
+      id: `history-${index}`, prompt: `Prompt ${21 - index}`, task: `Task ${21 - index}`,
       audience: 'General audience', tone: 'Professional', format: 'Step-by-step guide',
-      extra: '', createdAt: 1700000000000 + index
+      extra: '', createdAt: 1700000000000 + (21 - index)
     }));
     localStorage.setItem('useful-ai-tools-generation-history-v1', JSON.stringify(entries));
   });
