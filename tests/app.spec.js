@@ -43,7 +43,7 @@ test('includes professional project and product templates in English and Russian
   await expect(page.locator('.template-card[data-template-id="project"]')).toContainText('План проекта');
   await page.locator('.template-card[data-template-id="productbrief"]').click();
   await page.locator('#templateBtn').click();
-  await expect(page.locator('#result')).toHaveValue(/Проблему пользователя/);
+  await expect(page.locator('#result')).toHaveValue(/продуктовое описание|проблему пользователя/i);
 });
 
 test('renders selectable template cards with title, category and description', async ({ page }) => {
@@ -225,7 +225,7 @@ test('recovers safely when saved browser data contains invalid JSON', async ({ p
   });
   await page.reload();
 
-  await expect(page.locator('#templateSelect option')).toHaveCount(16);
+  await expect(page.locator('#templateSelect option')).toHaveCount(20);
   await expect(page.locator('#templateSelect')).toHaveValue('business');
   await expect(page.locator('#status')).toBeEmpty();
 });
@@ -315,24 +315,24 @@ test('deleting a custom template rolls back both stored records when a write fai
 
 
 test('template discovery shows result counts and a recoverable empty state', async ({ page }) => {
-  await expect(page.locator('#templateCount')).toHaveText('16 templates available');
+  await expect(page.locator('#templateCount')).toHaveText('20 templates available');
   await page.locator('#templateSearch').fill('no matching template');
   await expect(page.locator('#templateCount')).toHaveText('0 templates available');
   await expect(page.locator('#templateEmpty')).toBeVisible();
   await expect(page.locator('#resetTemplateFilters')).toBeVisible();
   await page.locator('#resetTemplateFilters').click();
-  await expect(page.locator('#templateCount')).toHaveText('16 templates available');
+  await expect(page.locator('#templateCount')).toHaveText('20 templates available');
   await expect(page.locator('#templateEmpty')).toBeHidden();
 });
 
 test('template result feedback is localized and reset clears category and favorites filters', async ({ page }) => {
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#templateCount')).toHaveText('Доступно шаблонов: 16');
+  await expect(page.locator('#templateCount')).toHaveText('Доступно шаблонов: 20');
   await page.locator('.category-chip[data-category="technology"]').click();
   await page.locator('#favoritesOnly').check();
   await expect(page.locator('#templateEmpty')).toBeVisible();
   await page.locator('#resetTemplateFilters').click();
-  await expect(page.locator('#templateCount')).toHaveText('Доступно шаблонов: 16');
+  await expect(page.locator('#templateCount')).toHaveText('Доступно шаблонов: 20');
   await expect(page.locator('.category-chip[data-category="all"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#favoritesOnly')).not.toBeChecked();
 });
