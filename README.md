@@ -12,6 +12,10 @@ AI Prompt Builder helps you turn a task description into a structured prompt tha
 
 - English and Russian interface.
 - Sixteen ready-made templates covering business, social media, learning, coding, CVs, email, interviews, research, presentations, meetings, marketing, product descriptions, customer support, translation, data analysis, and travel.
+- Search across ready-made and custom templates.
+- Save any current prompt setup as a reusable custom template.
+- Mark ready-made or custom templates as favorites and filter the list to favorites.
+- Favorites and custom templates are stored locally in the browser on the current device; they are not synchronized between devices.
 - Custom task, target audience, tone, output format, and extra requirements.
 - Generate a structured prompt in the browser.
 - Copy the prompt to use in your preferred AI assistant.
@@ -21,7 +25,7 @@ AI Prompt Builder helps you turn a task description into a structured prompt tha
 
 1. Open the [live demo](https://ruslannoger.github.io/useful-ai-tools/).
 2. Choose English or Russian.
-3. Select a ready-made template, or describe your own task.
+3. Search and select a ready-made template, or describe your own task. You can save your setup as a custom template and mark templates as favorites.
 4. Adjust the audience, tone, output format, and any extra requirements.
 5. Select **Generate Prompt** (or the translated equivalent).
 6. Copy the result and paste it into your preferred AI assistant.
