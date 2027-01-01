@@ -63,3 +63,9 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid #334155;color:#94a3
 .template-results-meta p{margin:0;color:#aebed2;font-size:13px}
 .template-results-meta #templateEmpty{color:#fbbf24}
 .template-results-meta button{width:auto;margin:0;padding:8px 12px;font-size:13px}
+
+.selected-template-preview{margin:16px 0 4px;padding:14px 16px;border:1px solid #36577d;border-radius:12px;background:#172b44}
+.selected-template-preview[hidden]{display:none}
+.selected-template-label{display:block;margin-bottom:5px;color:#7dd3fc;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.selected-template-preview strong{display:block;color:#f8fafc;font-size:15px}
+.selected-template-preview p{margin:5px 0 0;color:#b9c9dd;font-size:12px;line-height:1.5}
