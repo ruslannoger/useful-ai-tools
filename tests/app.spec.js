@@ -105,3 +105,14 @@ test('primary controls can be reached and activated with the keyboard', async ({
   await page.keyboard.press('Enter');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
 });
+
+test('custom template name input has an explicit accessible label', async ({ page }) => {
+  await page.goto('/');
+  const nameInput = page.getByLabel('Name your custom template');
+  await expect(nameInput).toBeVisible();
+  await nameInput.fill('Accessible template');
+  await expect(nameInput).toHaveValue('Accessible template');
+
+  await page.locator('#ruBtn').click();
+  await expect(page.getByLabel('Название пользовательского шаблона')).toBeVisible();
+});
