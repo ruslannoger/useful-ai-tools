@@ -44,7 +44,8 @@
   <input id="meetingAudience" type="text" placeholder="e.g. Project team and client">
   <label id="workflowGoalLabel" for="meetingGoal">What should happen next? (optional)</label>
   <input id="meetingGoal" type="text" placeholder="e.g. Confirm scope and start the pilot">
-  <p class="workflow-privacy" id="workflowPrivacy">This creates a prompt locally; no AI request is sent. The prompt is saved in this browser's generation history.</p>
+  <label class="workflow-private-choice" for="meetingPrivateMode"><input type="checkbox" id="meetingPrivateMode"> <span id="meetingPrivateModeLabel">Do not save this prompt to generation history</span></label>
+  <p class="workflow-privacy" id="workflowPrivacy">Your notes stay in this browser. By default, the generated prompt is saved in local generation history. No AI request is sent.</p>
   <button type="button" id="meetingGenerateBtn">Build follow-up prompt</button>
   <p id="meetingWorkflowStatus" role="status" aria-live="polite"></p>
 </section>

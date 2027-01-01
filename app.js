@@ -514,7 +514,7 @@ refreshTemplateControls();
 generate();
 }
 
-function generate(){
+function generate(saveToHistory=true){
 const t=translations[lang];
 const task=document.getElementById('task').value.trim();
 if(!task){document.getElementById('status').textContent=t.empty;document.getElementById('task').focus();return;}
@@ -546,8 +546,12 @@ document.getElementById('result').value=prompt;
  const selectedId=selectedTemplateId();
  const selectedOption=document.querySelector('#templateSelect option:checked');
  const entry={id:`history-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,prompt,task,audience,tone,format,extra,templateId:selectedId,templateName:selectedOption?.textContent||'',createdAt:Date.now()};
- const saved=saveGenerationHistory(entry);
- document.getElementById('status').textContent=saved?t.ready:t.storageError;
+ if(saveToHistory){
+  const saved=saveGenerationHistory(entry);
+  document.getElementById('status').textContent=saved?t.ready:t.storageError;
+ }else{
+  document.getElementById('status').textContent=lang==='ru'?'Промпт создан и не сохранён в истории генераций.':'Prompt created and not saved to generation history.';
+ }
 }
 
 async function copyPrompt(){
@@ -764,7 +768,9 @@ setLang('en');
   const goal = document.getElementById('meetingGoal');
   const button = document.getElementById('meetingGenerateBtn');
   const status = document.getElementById('meetingWorkflowStatus');
-  if (!notes || !audience || !goal || !button || !status) return;
+  const privateMode = document.getElementById('meetingPrivateMode');
+  const privateModeLabel = document.getElementById('meetingPrivateModeLabel');
+  if (!notes || !audience || !goal || !button || !status || !privateMode || !privateModeLabel) return;
 
   const copy = {
     en: {
@@ -772,14 +778,16 @@ setLang('en');
       task: 'Turn these meeting notes into a practical follow-up package:',
       missingGoal: 'No additional outcome specified.',
       requirements: 'Create: (1) a concise meeting recap, (2) confirmed decisions, (3) an action-item table with owner and deadline only when explicitly stated, (4) open questions and risks, and (5) a ready-to-edit follow-up email. Do not invent decisions, owners, dates or commitments. Mark missing details as “Not specified”. Keep the tone professional and the output easy to scan.',
-      ready: 'Follow-up prompt created below. Review it, then copy it into your AI assistant.'
+      ready: 'Follow-up prompt created below. Review it, then copy it into your AI assistant.',
+      privateReady: 'Follow-up prompt created without saving it to generation history.'
     },
     ru: {
       empty: 'Сначала добавьте заметки встречи.',
       task: 'Преобразуй эти заметки встречи в практический пакет дальнейших действий:',
       missingGoal: 'Дополнительный результат не указан.',
       requirements: 'Подготовь: (1) краткое резюме встречи, (2) подтверждённые решения, (3) таблицу задач с ответственными и сроками только если они прямо указаны, (4) открытые вопросы и риски, (5) черновик письма по итогам встречи. Не выдумывай решения, ответственных, даты или обязательства. Отмечай отсутствующие сведения как «Не указано». Используй деловой тон и удобную структуру.',
-      ready: 'Промпт создан ниже. Проверь его и скопируй в свой ИИ-помощник.'
+      ready: 'Промпт создан ниже. Проверь его и скопируй в свой ИИ-помощник.',
+      privateReady: 'Промпт создан без сохранения в истории генераций.'
     }
   };
 
@@ -794,7 +802,8 @@ setLang('en');
       audienceHint: 'Например: команда проекта и заказчик',
       goal: 'Какой следующий результат нужен? (необязательно)',
       goalHint: 'Например: согласовать объём и начать пилот',
-      privacy: 'Промпт создаётся локально; запрос к ИИ не отправляется. Он сохраняется в истории генераций этого браузера.',
+      privacy: 'Заметки остаются в этом браузере. По умолчанию созданный промпт сохраняется в локальной истории генераций. Запрос к ИИ не отправляется.',
+      privateChoice: 'Не сохранять этот промпт в истории генераций',
       button: 'Создать промпт для итогов встречи'
     } : {
       heading: 'Turn meeting notes into a follow-up',
@@ -805,7 +814,8 @@ setLang('en');
       audienceHint: 'e.g. Project team and client',
       goal: 'What should happen next? (optional)',
       goalHint: 'e.g. Confirm scope and start the pilot',
-      privacy: "This creates a prompt locally; no AI request is sent. The prompt is saved in this browser's generation history.",
+      privacy: 'Your notes stay in this browser. By default, the generated prompt is saved in local generation history. No AI request is sent.',
+      privateChoice: 'Do not save this prompt to generation history',
       button: 'Build follow-up prompt'
     };
     document.getElementById('workflowHeading').textContent = t.heading;
@@ -817,6 +827,7 @@ setLang('en');
     document.getElementById('workflowGoalLabel').textContent = t.goal;
     goal.placeholder = t.goalHint;
     document.getElementById('workflowPrivacy').textContent = t.privacy;
+    privateModeLabel.textContent = t.privateChoice;
     button.textContent = t.button;
   };
 
@@ -835,8 +846,8 @@ setLang('en');
     document.getElementById('format').value = 'Table';
     const nextOutcome = goal.value.trim() || t.missingGoal;
     document.getElementById('extra').value = (ru ? 'Желаемый следующий результат: ' : 'Desired next outcome: ') + nextOutcome + '\n\n' + t.requirements;
-    generate();
-    status.textContent = t.ready;
+    generate(!privateMode.checked);
+    status.textContent = privateMode.checked ? t.privateReady : t.ready;
     document.getElementById('result').scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 
