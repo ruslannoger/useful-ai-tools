@@ -170,3 +170,49 @@ test('skip link is available to keyboard users and targets main content', async 
   await page.keyboard.press('Enter');
   await expect(page.locator('#mainContent')).toBeFocused();
 });
+test('all form controls have accessible names and status regions are announced', async ({ page }) => {
+  for (const label of ['Start with a ready-made template','Search templates...','Name your custom template','What do you want AI to do?','Who is the result for?','Choose the tone','Desired output format','Additional requirements','Your generated prompt']) {
+    await expect(page.getByLabel(label)).toBeVisible();
+  }
+  for (const name of ['EN','RU','Use template and generate','Add to favorites','Save current fields as template','Delete selected custom template','Generate Prompt','Copy Prompt','Clear']) {
+    await expect(page.getByRole('button', { name })).toBeVisible();
+  }
+  await expect(page.locator('#status')).toHaveAttribute('aria-live', 'polite');
+  await expect(page.locator('#templateStatus')).toHaveAttribute('aria-live', 'polite');
+});
+
+test('favorite state rolls back when browser storage rejects a write', async ({ page }) => {
+  await page.evaluate(() => {
+    const originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'useful-ai-tools-favorites-v1') throw new Error('Storage blocked');
+      return originalSetItem.call(this, key, value);
+    };
+  });
+  await page.locator('#favoriteBtn').click();
+  await expect(page.locator('#favoriteBtn')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('#templateStatus')).toContainText('Browser storage is unavailable');
+  expect(await page.evaluate(() => localStorage.getItem('useful-ai-tools-favorites-v1'))).toBeNull();
+});
+
+test('deleting a custom template rolls back both stored records when a write fails', async ({ page }) => {
+  await page.locator('#task').fill('Prepare a rollback test');
+  await page.locator('#customName').fill('Rollback template');
+  await page.locator('#saveTemplateBtn').click();
+  const customValue = await page.locator('#templateSelect').inputValue();
+  await page.locator('#favoriteBtn').click();
+  await page.evaluate(() => {
+    const originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'useful-ai-tools-favorites-v1') throw new Error('Storage blocked');
+      return originalSetItem.call(this, key, value);
+    };
+  });
+  await page.locator('#deleteTemplateBtn').click();
+  await expect(page.locator('#templateStatus')).toContainText('Browser storage is unavailable');
+  await expect(page.locator('#templateSelect option').filter({ hasText: 'Rollback template' })).toHaveCount(1);
+  await page.reload();
+  await expect(page.locator('#templateSelect option').filter({ hasText: 'Rollback template' })).toHaveCount(1);
+  await page.locator('#templateSelect').selectOption(customValue);
+  await expect(page.locator('#favoriteBtn')).toHaveAttribute('aria-pressed', 'true');
+});
