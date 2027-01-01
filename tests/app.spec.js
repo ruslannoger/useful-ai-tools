@@ -340,3 +340,48 @@ test('selected template preview remains accurate when selection changes through 
   await expect(page.locator('#selectedTemplateName')).toHaveText('CV and resume');
   await expect(page.locator('#selectedTemplateDescription')).toContainText('achievement-focused CV');
 });
+
+
+test('generation history persists, restores and can delete entries', async ({ page }) => {
+  await page.locator('#task').fill('Prepare a customer onboarding plan');
+  await page.locator('#audience').fill('New customers');
+  await page.locator('#tone').selectOption('Friendly');
+  await page.locator('#generateBtn').click();
+  await expect(page.locator('.history-item')).toHaveCount(1);
+  await expect(page.locator('.history-item')).toContainText('Prepare a customer onboarding plan');
+  await page.reload();
+  await expect(page.locator('.history-item')).toHaveCount(1);
+  await page.locator('.history-restore').click();
+  await expect(page.locator('#task')).toHaveValue('Prepare a customer onboarding plan');
+  await expect(page.locator('#audience')).toHaveValue('New customers');
+  await expect(page.locator('#tone')).toHaveValue('Friendly');
+  await expect(page.locator('#result')).toHaveValue(/Prepare a customer onboarding plan/);
+  await page.locator('.history-delete').click();
+  await expect(page.locator('.history-item')).toHaveCount(0);
+  await expect(page.locator('#historyEmpty')).toBeVisible();
+});
+
+test('generation history is localized and can be cleared', async ({ page }) => {
+  await page.locator('#task').fill('Create a project plan');
+  await page.locator('#generateBtn').click();
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#historyHeading')).toHaveText('История генераций');
+  await expect(page.locator('#clearHistoryBtn')).toHaveText('Очистить историю');
+  await page.locator('#clearHistoryBtn').click();
+  await expect(page.locator('#historyEmpty')).toBeVisible();
+  await expect(page.locator('#status')).toContainText('История генераций очищена');
+});
+
+test('generation history keeps the newest 20 entries', async ({ page }) => {
+  await page.evaluate(() => {
+    const entries = Array.from({length: 22}, (_, index) => ({
+      id: `history-${index}`, prompt: `Prompt ${index}`, task: `Task ${index}`,
+      audience: 'General audience', tone: 'Professional', format: 'Step-by-step guide',
+      extra: '', createdAt: 1700000000000 + index
+    }));
+    localStorage.setItem('useful-ai-tools-generation-history-v1', JSON.stringify(entries));
+  });
+  await page.reload();
+  await expect(page.locator('.history-item')).toHaveCount(20);
+  await expect(page.locator('.history-item').first()).toContainText('Task 0');
+});
