@@ -299,3 +299,27 @@ test('deleting a custom template rolls back both stored records when a write fai
   await page.locator('#templateSelect').selectOption(customValue);
   await expect(page.locator('#favoriteBtn')).toHaveAttribute('aria-pressed', 'true');
 });
+
+
+test('template discovery shows result counts and a recoverable empty state', async ({ page }) => {
+  await expect(page.locator('#templateCount')).toHaveText('16 templates available');
+  await page.locator('#templateSearch').fill('no matching template');
+  await expect(page.locator('#templateCount')).toHaveText('0 templates available');
+  await expect(page.locator('#templateEmpty')).toBeVisible();
+  await expect(page.locator('#resetTemplateFilters')).toBeVisible();
+  await page.locator('#resetTemplateFilters').click();
+  await expect(page.locator('#templateCount')).toHaveText('16 templates available');
+  await expect(page.locator('#templateEmpty')).toBeHidden();
+});
+
+test('template result feedback is localized and reset clears category and favorites filters', async ({ page }) => {
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#templateCount')).toHaveText('Доступно шаблонов: 16');
+  await page.locator('.category-chip[data-category="technology"]').click();
+  await page.locator('#favoritesOnly').check();
+  await expect(page.locator('#templateEmpty')).toBeVisible();
+  await page.locator('#resetTemplateFilters').click();
+  await expect(page.locator('#templateCount')).toHaveText('Доступно шаблонов: 16');
+  await expect(page.locator('.category-chip[data-category="all"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#favoritesOnly')).not.toBeChecked();
+});

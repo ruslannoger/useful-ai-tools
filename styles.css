@@ -58,3 +58,8 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid #334155;color:#94a3
 .section-heading h2{margin:7px 0 4px;color:#f8fafc;font-size:clamp(22px,3vw,28px);letter-spacing:-.02em}
 .section-heading p{margin:0;color:#aebed2;font-size:14px}
 @media(max-width:520px){.site-header{align-items:flex-start}.lang{margin-left:auto}.builder-section{margin-top:24px}}
+
+.template-results-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+.template-results-meta p{margin:0;color:#aebed2;font-size:13px}
+.template-results-meta #templateEmpty{color:#fbbf24}
+.template-results-meta button{width:auto;margin:0;padding:8px 12px;font-size:13px}
