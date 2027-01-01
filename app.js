@@ -189,6 +189,7 @@ let customTemplates=[];
 let generationHistory=[];
 let savedPrompts=[];
 const HISTORY_LIMIT=20;
+const isValidTimestamp=value=>Number.isFinite(value)&&Number.isFinite(new Date(value).getTime());
 
 function readStored(key,fallback){
 try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}catch(e){return fallback;}
@@ -231,12 +232,12 @@ function loadGenerationHistory(){
   typeof item.task==='string'&&typeof item.audience==='string'&&
   ['Professional','Friendly','Creative','Academic','Simple and clear'].includes(item.tone)&&
   ['Step-by-step guide','Detailed explanation','Bullet points','Table','Short summary'].includes(item.format)&&
-  typeof item.extra==='string'&&Number.isFinite(item.createdAt)
+  typeof item.extra==='string'&&isValidTimestamp(item.createdAt)
  ).slice(0,HISTORY_LIMIT):[];
 }
 function loadSavedPrompts(){
  const saved=readStored(STORAGE_KEYS.library,[]);
- savedPrompts=Array.isArray(saved)?saved.filter(item=>item&&typeof item.id==='string'&&typeof item.prompt==='string'&&item.prompt.length>0&&typeof item.task==='string'&&typeof item.audience==='string'&&['Professional','Friendly','Creative','Academic','Simple and clear'].includes(item.tone)&&['Step-by-step guide','Detailed explanation','Bullet points','Table','Short summary'].includes(item.format)&&typeof item.extra==='string'&&Number.isFinite(item.createdAt)).slice(0,100):[];
+ savedPrompts=Array.isArray(saved)?saved.filter(item=>item&&typeof item.id==='string'&&typeof item.prompt==='string'&&item.prompt.length>0&&typeof item.task==='string'&&typeof item.audience==='string'&&['Professional','Friendly','Creative','Academic','Simple and clear'].includes(item.tone)&&['Step-by-step guide','Detailed explanation','Bullet points','Table','Short summary'].includes(item.format)&&typeof item.extra==='string'&&isValidTimestamp(item.createdAt)).slice(0,100):[];
 }
 function addToLibrary(id){
  const entry=generationHistory.find(item=>item.id===id);if(!entry)return;
@@ -636,7 +637,7 @@ setLang('en');
   const presets = ['business','social','learning','coding','resume','email','interview','research','presentation','meeting','marketing','product','customer','translation','data','travel','project','budget','productbrief','roadmap'];
   const tones = ['Professional','Friendly','Creative','Academic','Simple and clear'];
   const formats = ['Step-by-step guide','Detailed explanation','Bullet points','Table','Short summary'];
-  const validEntry = item => item && typeof item.id === 'string' && typeof item.prompt === 'string' && item.prompt.length > 0 && typeof item.task === 'string' && typeof item.audience === 'string' && tones.includes(item.tone) && formats.includes(item.format) && typeof item.extra === 'string' && Number.isFinite(item.createdAt);
+  const validEntry = item => item && typeof item.id === 'string' && typeof item.prompt === 'string' && item.prompt.length > 0 && typeof item.task === 'string' && typeof item.audience === 'string' && tones.includes(item.tone) && formats.includes(item.format) && typeof item.extra === 'string' && isValidTimestamp(item.createdAt);
   const validCustom = item => item && typeof item.id === 'string' && item.id.startsWith('custom-') && typeof item.name === 'string' && item.name.trim().length > 0 && item.name.length <= 50 && item.data && typeof item.data.task === 'string' && item.data.task.trim().length > 0 && typeof item.data.audience === 'string' && tones.includes(item.data.tone) && formats.includes(item.data.format) && typeof item.data.extra === 'string';
   const text = (en, ru) => document.documentElement.lang === 'ru' ? ru : en;
   const status = document.getElementById('backupStatus');

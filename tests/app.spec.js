@@ -568,3 +568,36 @@ test('decision workflow creates an evidence-aware comparison prompt in English a
   await expect(page.locator('#result')).toHaveValue(/проверь чувствительность результата/);
   await expect(page.locator('#result')).toHaveValue(/Не выдавай условные числовые баллы за объективную истину/);
 });
+
+test('rejects backup entries with out-of-range timestamps without replacing existing data', async ({ page }) => {
+  const existingEntry = {
+    id: 'existing-history', prompt: 'Existing safe prompt', task: 'Existing safe task',
+    audience: 'General audience', tone: 'Professional', format: 'Step-by-step guide',
+    extra: '', createdAt: 1700000000000
+  };
+  await page.evaluate(entry => {
+    localStorage.setItem('useful-ai-tools-generation-history-v1', JSON.stringify([entry]));
+  }, existingEntry);
+  await page.reload();
+  await expect(page.locator('.history-item')).toHaveCount(1);
+  await expect(page.locator('.history-item')).toContainText('Existing safe task');
+
+  const invalidEntry = { ...existingEntry, id: 'invalid-history', createdAt: Number.MAX_VALUE };
+  const backup = {
+    app: 'Useful AI Tools',
+    schemaVersion: 1,
+    exportedAt: new Date().toISOString(),
+    data: { favorites: [], customTemplates: [], history: [invalidEntry], library: [] }
+  };
+  await page.locator('#importDataFile').setInputFiles({
+    name: 'invalid-timestamp-backup.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(backup))
+  });
+
+  await expect(page.locator('#backupStatus')).toContainText('Import failed');
+  await expect(page.locator('.history-item')).toHaveCount(1);
+  await expect(page.locator('.history-item')).toContainText('Existing safe task');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('useful-ai-tools-generation-history-v1'))[0].id)).toBe('existing-history');
+});
+
