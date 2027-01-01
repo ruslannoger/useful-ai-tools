@@ -13,13 +13,13 @@
 <header>
 <h1>AI Prompt Builder</h1>
 <div class="lang">
-<button type="button" id="enBtn" class="active" aria-pressed="true" onclick="setLang('en')">EN</button>
-<button type="button" id="ruBtn" aria-pressed="false" onclick="setLang('ru')">RU</button>
+<button type="button" id="enBtn" class="active" aria-pressed="true">EN</button>
+<button type="button" id="ruBtn" aria-pressed="false">RU</button>
 </div>
 </header>
 
 <p id="subtitle">Create better prompts for ChatGPT and other AI assistants.</p>
-<section class="template-box"><label id="templateLabel" for="templateSelect">Start with a ready-made template</label><input id="templateSearch" type="search" aria-controls="templateSelect" placeholder="Search templates..." oninput="filterTemplates()" aria-label="Search templates"><select id="templateSelect"><option value="business">Business plan</option><option value="social">Social media content</option><option value="learning">Learning plan</option><option value="coding">Debug and explain code</option>
+<section class="template-box"><label id="templateLabel" for="templateSelect">Start with a ready-made template</label><input id="templateSearch" type="search" aria-controls="templateSelect" placeholder="Search templates..." aria-label="Search templates"><select id="templateSelect"><option value="business">Business plan</option><option value="social">Social media content</option><option value="learning">Learning plan</option><option value="coding">Debug and explain code</option>
 <option value="resume">CV and resume</option>
 <option value="email">Professional email</option>
 <option value="interview">Interview preparation</option>
@@ -31,13 +31,13 @@
 <option value="customer">Customer support reply</option>
 <option value="translation">Translation and localization</option>
 <option value="data">Data analysis</option>
-<option value="travel">Travel itinerary</option></select><button id="templateBtn" onclick="applyTemplate()">Use template and generate</button>
+<option value="travel">Travel itinerary</option></select><button id="templateBtn">Use template and generate</button>
 <div class="template-tools">
-<button type="button" class="secondary" id="favoriteBtn" aria-pressed="false" onclick="toggleFavorite()">☆ Add to favorites</button>
-<label class="inline-label"><input type="checkbox" id="favoritesOnly" aria-controls="templateSelect" onchange="filterTemplates()"> <span id="favoritesLabel">Show favorites only</span></label>
+<button type="button" class="secondary" id="favoriteBtn" aria-pressed="false">☆ Add to favorites</button>
+<label class="inline-label"><input type="checkbox" id="favoritesOnly" aria-controls="templateSelect"> <span id="favoritesLabel">Show favorites only</span></label>
 <label class="sr-only" id="customNameLabel" for="customName">Name your custom template</label><input id="customName" type="text" maxlength="50" placeholder="Name your custom template">
-<button type="button" class="secondary" id="saveTemplateBtn" onclick="saveCustomTemplate()">Save current fields as template</button>
-<button type="button" class="secondary" id="deleteTemplateBtn" onclick="deleteCustomTemplate()">Delete selected custom template</button>
+<button type="button" class="secondary" id="saveTemplateBtn">Save current fields as template</button>
+<button type="button" class="secondary" id="deleteTemplateBtn">Delete selected custom template</button>
 <p id="templateStatus" role="status" aria-live="polite"></p>
 </div></section>
 
@@ -68,14 +68,14 @@
 <label id="extraLabel" for="extra">Additional requirements</label>
 <textarea id="extra" placeholder="Any extra details or restrictions..."></textarea>
 
-<button id="generateBtn" onclick="generate()">Generate Prompt</button>
+<button id="generateBtn">Generate Prompt</button>
 
 <label id="resultLabel" for="result">Your generated prompt</label>
 <textarea id="result" readonly aria-describedby="status" placeholder="Your prompt will appear here..."></textarea>
 <p id="status" role="status" aria-live="polite"></p>
 
-<button id="copyBtn" onclick="copyPrompt()">Copy Prompt</button>
-<button id="clearBtn" class="secondary" onclick="clearAll()">Clear</button>
+<button id="copyBtn">Copy Prompt</button>
+<button id="clearBtn" class="secondary">Clear</button>
 
 <footer>Useful AI Tools · Open-source project · MIT License</footer>
 </main>
