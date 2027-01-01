@@ -459,7 +459,7 @@ test('saved library can search, sort, and edit tags and notes in both languages'
   await page.locator('#savedPromptSort').selectOption('az');
   await expect(page.locator('.saved-prompt-item').first()).toContainText('Alpha customer strategy');
   await page.locator('.saved-prompt-item').filter({ hasText: 'Alpha customer strategy' }).locator('[data-action="edit-saved"]').click();
-  await page.locator('.saved-prompt-editor input').fill('work, planning');
+  await page.locator('.saved-prompt-editor input').nth(1).fill('work, planning');
   await page.locator('.saved-prompt-editor textarea').fill('Review this next week.');
   await page.locator('.saved-prompt-editor button').first().click();
   await expect(page.locator('.saved-prompt-item').filter({ hasText: 'Alpha customer strategy' })).toContainText('work, planning');
