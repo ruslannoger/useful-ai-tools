@@ -1,4 +1,5 @@
 let lang='en';
+let activeTemplateCategory='all';
 
 const translations={
 en:{
@@ -92,7 +93,7 @@ document.getElementById('subtitle').textContent=t.subtitle;
 document.getElementById('templateLabel').textContent=t.template;
 document.getElementById('templateSearch').placeholder=t.searchHint;
 document.getElementById('categoryLabel').textContent=t.categoryLabel;
-[...document.getElementById('templateCategory').options].forEach(option=>option.textContent=t.categories[option.value]);
+[...document.querySelectorAll('.category-chip')].forEach(button=>button.textContent=t.categories[button.dataset.category]);
 document.getElementById('templateSearch').setAttribute('aria-label',t.searchHint);
 document.getElementById('favoriteBtn').textContent=translations[lang].favoriteAdd;
 document.getElementById('favoritesLabel').textContent=t.favoritesOnly;
@@ -268,7 +269,7 @@ document.getElementById('templateStatus').textContent=translations[lang].deleted
 
 const templateCategories={business:'business',social:'business',marketing:'business',product:'business',customer:'writing',email:'writing',translation:'writing',learning:'learning',research:'learning',coding:'technology',data:'technology',resume:'career',interview:'career',presentation:'career',meeting:'career',travel:'lifestyle'};
 function filterTemplates(){
-const category=document.getElementById('templateCategory').value;
+const category=activeTemplateCategory;
 const query=document.getElementById('templateSearch').value.trim().toLocaleLowerCase();
 [...document.getElementById('templateSelect').options].forEach(option=>{
 const id=option.value;
@@ -365,7 +366,17 @@ rebuildTemplateOptions();
 document.getElementById('enBtn').addEventListener('click',()=>setLang('en'));
 document.getElementById('ruBtn').addEventListener('click',()=>setLang('ru'));
 document.getElementById('templateSearch').addEventListener('input',filterTemplates);
-document.getElementById('templateCategory').addEventListener('change',filterTemplates);
+document.getElementById('templateCategories').addEventListener('click',event=>{
+const button=event.target.closest('button[data-category]');
+if(!button)return;
+activeTemplateCategory=button.dataset.category;
+document.querySelectorAll('.category-chip').forEach(chip=>{
+const active=chip===button;
+chip.classList.toggle('active',active);
+chip.setAttribute('aria-pressed',String(active));
+});
+filterTemplates();
+});
 document.getElementById('templateSelect').addEventListener('change',refreshTemplateControls);
 document.getElementById('templateBtn').addEventListener('click',applyTemplate);
 document.getElementById('favoriteBtn').addEventListener('click',toggleFavorite);
