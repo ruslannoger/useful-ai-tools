@@ -461,11 +461,13 @@ test('saved library can search, sort, and edit tags and notes in both languages'
 test('copies prompts directly from generation history and the saved library', async ({ page }) => {
   await page.addInitScript(() => {
     window.__copiedPrompt = '';
-    Object.defineProperty(window, 'isSecureContext', { configurable: true, value: true });
-    Object.defineProperty(navigator, 'clipboard', {
-      configurable: true,
-      value: { writeText: async value => { window.__copiedPrompt = value; } }
-    });
+    Object.defineProperty(window, 'isSecureContext', { configurable: true, value: false });
+    document.execCommand = command => {
+      if (command !== 'copy') return false;
+      window.__copiedPrompt = document.activeElement.value;
+      return true;
+    };
+  });
   });
   await page.locator('#task').fill('Prepare a launch checklist');
   await page.locator('#generateBtn').click();
