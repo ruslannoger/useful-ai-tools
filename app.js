@@ -283,6 +283,34 @@ const favoriteMatch=!document.getElementById('favoritesOnly').checked||isFavorit
 const categoryMatch=(custom?'custom':templateCategories[id]||'custom')===category||category==='all';
 option.hidden=!(matches&&favoriteMatch&&categoryMatch);
 });
+renderTemplateCards();
+}
+
+function renderTemplateCards(){
+const container=document.getElementById('templateCards');
+if(!container)return;
+const select=document.getElementById('templateSelect');
+const selected=selectedTemplateId();
+container.replaceChildren();
+[...select.options].filter(option=>!option.hidden).forEach(option=>{
+const id=option.value;
+const custom=customTemplates.find(item=>item.id===id);
+const data=custom?custom.data:promptTemplates[id]?.[lang];
+const category=custom?'custom':templateCategories[id]||'custom';
+const card=document.createElement('button');
+card.type='button';
+card.className='template-card'+(id===selected?' selected':'');
+card.dataset.templateId=id;
+card.setAttribute('aria-pressed',String(id===selected));
+const title=document.createElement('span');title.className='template-card-title';title.textContent=option.textContent;
+const tag=document.createElement('span');tag.className='template-card-category';tag.textContent=translations[lang].categories[category];
+const description=document.createElement('span');description.className='template-card-description';description.textContent=(data?.task||'').replace(/\\s+/g,' ').trim();
+card.append(title,tag,description);
+if(isFavorite(id)){const star=document.createElement('span');star.className='template-card-favorite';star.textContent='★';star.setAttribute('aria-label',lang==='ru'?'В избранном':'Favorite');card.append(star);}
+container.append(card);
+});
+const empty=document.getElementById('templateEmpty');
+if(empty)empty.hidden=container.children.length>0;
 }
 
 function applyTemplate(){
@@ -366,6 +394,13 @@ rebuildTemplateOptions();
 document.getElementById('enBtn').addEventListener('click',()=>setLang('en'));
 document.getElementById('ruBtn').addEventListener('click',()=>setLang('ru'));
 document.getElementById('templateSearch').addEventListener('input',filterTemplates);
+document.getElementById('templateCards').addEventListener('click',event=>{
+const card=event.target.closest('button[data-template-id]');
+if(!card)return;
+document.getElementById('templateSelect').value=card.dataset.templateId;
+refreshTemplateControls();
+renderTemplateCards();
+});
 document.getElementById('templateCategories').addEventListener('click',event=>{
 const button=event.target.closest('button[data-category]');
 if(!button)return;
