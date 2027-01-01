@@ -13,9 +13,9 @@ test('generates a structured prompt from user input', async ({ page }) => {
   await page.locator('#generateBtn').click();
 
   const result = page.locator('#result');
-  await expect(result).toContainText('Create a launch plan');
-  await expect(result).toContainText('Small business owners');
-  await expect(result).toContainText('Keep the budget under 500 EUR');
+  await expect(result).toHaveValue(/Create a launch plan/);
+  await expect(result).toHaveValue(/Small business owners/);
+  await expect(result).toHaveValue(/Keep the budget under 500 EUR/);
   await expect(page.locator('#status')).toContainText('Prompt generated');
 });
 
@@ -30,7 +30,7 @@ test('applies a built-in template and generates a prompt', async ({ page }) => {
   await page.locator('#templateBtn').click();
 
   await expect(page.locator('#task')).not.toHaveValue('');
-  await expect(page.locator('#result')).toContainText('TASK:');
+  await expect(page.locator('#result')).toHaveValue(/TASK:/);
 });
 
 test('search filters templates without removing options', async ({ page }) => {
@@ -38,11 +38,11 @@ test('search filters templates without removing options', async ({ page }) => {
   await expect(select.locator('option')).toHaveCount(16);
 
   await page.locator('#templateSearch').fill('resume');
-  await expect(select.locator('option[value="resume"]')).toBeVisible();
-  await expect(select.locator('option[value="business"]')).toBeHidden();
+  await expect(select.locator('option[value="resume"]')).toHaveJSProperty('hidden', false);
+  await expect(select.locator('option[value="business"]')).toHaveJSProperty('hidden', true);
 
   await page.locator('#templateSearch').fill('');
-  await expect(select.locator('option[value="business"]')).toBeVisible();
+  await expect(select.locator('option[value="business"]')).toHaveJSProperty('hidden', false);
 });
 
 test('favorites persist after reload', async ({ page }) => {
@@ -52,8 +52,8 @@ test('favorites persist after reload', async ({ page }) => {
 
   await page.reload();
   await page.locator('#favoritesOnly').check();
-  await expect(page.locator('#templateSelect option[value="email"]')).toBeVisible();
-  await expect(page.locator('#templateSelect option[value="business"]')).toBeHidden();
+  await expect(page.locator('#templateSelect option[value="email"]')).toHaveJSProperty('hidden', false);
+  await expect(page.locator('#templateSelect option[value="business"]')).toHaveJSProperty('hidden', true);
 });
 
 test('custom templates persist and can be deleted', async ({ page }) => {
