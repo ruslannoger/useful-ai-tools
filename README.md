@@ -58,7 +58,7 @@ npm run test:e2e
 
 ### Project status and roadmap
 
-Useful AI Tools is an actively maintained, lightweight browser-based project. The current focus is improving the prompt library and making it more useful to individual users and contributors.
+Useful AI Tools is an actively maintained, lightweight browser-based project. The current app prepares prompts for external AI assistants; it does not execute them. The product direction is to validate and build practical, reusable AI-assisted workflows for recurring work—not to grow a generic prompt catalog. See the [product strategy](docs/PRODUCT_STRATEGY.md) and [roadmap](ROADMAP.md) for the current hypotheses, validation plan, and decision gates.
 
 Planned areas of work:
 
