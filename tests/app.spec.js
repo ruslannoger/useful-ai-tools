@@ -661,3 +661,26 @@ test('meeting follow-up workflow fits a narrow mobile viewport', async ({ page }
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
   await expect(page.locator('#result')).toHaveValue(/Review launch readiness/);
 });
+
+
+test('meeting follow-up can create a prompt without saving meeting content to history', async ({ page }) => {
+  await page.locator('#meetingNotes').fill('Confidential acquisition discussion and draft valuation.');
+  await page.locator('#meetingPrivateMode').check();
+  await page.locator('#meetingGenerateBtn').click();
+  await expect(page.locator('#result')).toHaveValue(/Confidential acquisition discussion/);
+  await expect(page.locator('#meetingWorkflowStatus')).toContainText('without saving');
+  await expect(page.locator('.history-item')).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('useful-ai-tools-generation-history-v1') || '[]'))).toHaveLength(0);
+});
+
+test('private meeting prompt option and privacy explanation are localized', async ({ page }) => {
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#meetingPrivateModeLabel')).toHaveText('Не сохранять этот промпт в истории генераций');
+  await expect(page.locator('#workflowPrivacy')).toContainText('По умолчанию');
+  await page.locator('#meetingNotes').fill('Конфиденциальное обсуждение условий договора.');
+  await page.locator('#meetingPrivateMode').check();
+  await page.locator('#meetingGenerateBtn').click();
+  await expect(page.locator('#result')).toHaveValue(/Конфиденциальное обсуждение/);
+  await expect(page.locator('#meetingWorkflowStatus')).toContainText('без сохранения');
+  await expect(page.locator('.history-item')).toHaveCount(0);
+});
