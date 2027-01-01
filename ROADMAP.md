@@ -1,31 +1,41 @@
 # Roadmap
 
-This roadmap describes areas the project may explore. It is intentionally outcome-oriented rather than a promise of specific delivery dates.
+This roadmap describes evidence-led areas of work, not delivery-date promises. The product direction and validation gates are documented in [Product strategy](docs/PRODUCT_STRATEGY.md).
 
 ## Current focus
 
-- Keep the prompt builder reliable, accessible, and usable on mobile.
-- Improve the usefulness and discoverability of the bilingual template catalog.
-- Make personal prompt management, backup, and restore dependable.
-- Welcome external feedback and contributions through clear issue and pull request workflows.
+- Validate one high-frequency job for freelancers, solo operators, and very small businesses before committing to a narrower positioning.
+- Prototype one complete, outcome-oriented AI workflow rather than expanding the generic prompt catalog.
+- Improve repeat use: make successful workflows easy to save, find, adapt, and run again.
+- Keep the current browser app reliable, accessible, bilingual, and portable.
 
-## Next areas to explore
+## Near-term sequence
 
-1. **Community-informed templates** — add and refine templates in response to concrete user requests and documented use cases.
-2. **Discovery and reuse** — improve tags, examples, and ways to find relevant prompts without making the interface harder to use.
-3. **Quality and compatibility** — expand browser coverage, accessibility checks, and regression tests.
-4. **Contributor experience** — keep setup, contribution guidance, and release notes clear and current.
+1. **Customer discovery** — interview 8–12 people in the proposed segment about recent real tasks, current workarounds, frequency, time, and rework.
+2. **Workflow prototype** — compare candidate jobs and test one end-to-end workflow with 5–8 target users.
+3. **Workflow quality** — add clear input guidance, examples, assumptions, validation steps, and a useful final deliverable.
+4. **Reuse and retention** — measure whether users return to complete the same workflow again.
+5. **Paid pilot** — test a concrete paid offer only after repeated value and willingness to pay are demonstrated.
 
-## Longer-term possibilities
+## Longer-term possibilities (evidence required)
 
-- Optional integrations with AI providers, designed with clear user consent and transparent data handling.
-- Portable sharing of curated prompt collections.
-- Collaboration features, only if user demand justifies the added infrastructure and privacy responsibilities.
+- Optional AI-provider integrations when users show that manual handoff is a significant source of friction.
+- Accounts and cross-device sync when portability needs exceed local backup.
+- Paid individual workflow packs and reusable business context.
+- Team workspaces, sharing, and approvals if team demand is demonstrated.
 
-## Principles
+## Explicit non-goals for now
 
-- Keep the core experience lightweight and useful without an account.
-- Do not introduce tracking or send prompt content to a backend without a clear, disclosed reason and user choice.
-- Validate demand before adding accounts, subscriptions, or paid features.
-- Prefer small, reviewable pull requests backed by tests.
-- Do not present planned ideas as shipped functionality.
+- Increasing template count as a proxy for product value.
+- Building subscriptions, billing, accounts, or a backend before validating repeat usage and willingness to pay.
+- Adding analytics that collect prompt contents or personal business data without informed choice.
+- Presenting planned integrations or AI execution as existing functionality.
+
+## Decision principles
+
+- Prefer completed user outcomes over feature count.
+- Use observed behavior and real task tests, not compliments or hypothetical purchase intent.
+- Set numerical targets after collecting a baseline.
+- Keep the free core useful, accessible, and portable.
+- Preserve the current product's honest description: it prepares prompts but does not execute them with an AI model.
+- Ship focused changes with automated tests and clear user-facing documentation.
