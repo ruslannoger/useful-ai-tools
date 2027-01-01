@@ -856,3 +856,62 @@ setLang('en');
   document.getElementById('ruBtn')?.addEventListener('click', setWorkflowLanguage);
   setWorkflowLanguage();
 })();
+
+
+// Live prompt-readiness guidance. This checks only whether useful context is present;
+// it does not score content quality or transmit any field values.
+(() => {
+  const task = document.getElementById('task');
+  const audience = document.getElementById('audience');
+  const extra = document.getElementById('extra');
+  const summary = document.getElementById('readinessSummary');
+  if (!task || !audience || !extra || !summary) return;
+
+  const messages = {
+    en: {
+      start: 'Add a task to begin checking your prompt.',
+      ready: 'A task is provided. You can generate your prompt.',
+      richer: 'A task is provided. Add an audience or constraints if they matter.',
+      task: 'Task description is required',
+      taskDone: 'Task description added',
+      audience: 'Audience helps tailor the result (optional)',
+      audienceDone: 'Audience specified',
+      extra: 'Constraints and context improve precision (optional)',
+      extraDone: 'Additional context provided'
+    },
+    ru: {
+      start: 'Добавьте задачу, чтобы проверить полноту вводных.',
+      ready: 'Задача указана. Можно создавать промпт.',
+      richer: 'Задача указана. При необходимости добавьте аудиторию или ограничения.',
+      task: 'Описание задачи обязательно',
+      taskDone: 'Описание задачи добавлено',
+      audience: 'Аудитория помогает точнее настроить результат (необязательно)',
+      audienceDone: 'Аудитория указана',
+      extra: 'Контекст и ограничения повышают точность (необязательно)',
+      extraDone: 'Дополнительный контекст указан'
+    }
+  };
+
+  const update = () => {
+    const t = messages[lang === 'ru' ? 'ru' : 'en'];
+    document.getElementById('readinessHeading').textContent = lang === 'ru' ? 'Готовность промпта' : 'Prompt readiness';
+    const hasTask = Boolean(task.value.trim());
+    const hasAudience = Boolean(audience.value.trim());
+    const hasExtra = Boolean(extra.value.trim());
+    const setItem = (id, done, required, doneText, emptyText) => {
+      const item = document.getElementById(id);
+      item.dataset.state = done ? 'complete' : (required ? 'missing' : 'optional');
+      item.querySelector('span:last-child').textContent = done ? doneText : emptyText;
+    };
+    setItem('readinessTask', hasTask, true, t.taskDone, t.task);
+    setItem('readinessAudience', hasAudience, false, t.audienceDone, t.audience);
+    setItem('readinessExtra', hasExtra, false, t.extraDone, t.extra);
+    summary.textContent = !hasTask ? t.start : (hasAudience && hasExtra ? t.ready : t.richer);
+    summary.dataset.ready = String(hasTask);
+  };
+
+  [task, audience, extra].forEach(field => field.addEventListener('input', update));
+  document.getElementById('enBtn')?.addEventListener('click', update);
+  document.getElementById('ruBtn')?.addEventListener('click', update);
+  update();
+})();

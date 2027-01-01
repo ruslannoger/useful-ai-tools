@@ -707,3 +707,51 @@ test('first-run guide remains readable on a narrow mobile viewport', async ({ pa
   const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth }));
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
 });
+
+
+test('prompt readiness reflects required task and optional context as fields change', async ({ page }) => {
+  const summary = page.locator('#readinessSummary');
+  await expect(summary).toHaveAttribute('data-ready', 'false');
+  await expect(summary).toHaveText('Add a task to begin checking your prompt.');
+  await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'missing');
+  await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'optional');
+
+  await page.locator('#task').fill('Prepare a launch plan');
+  await expect(summary).toHaveAttribute('data-ready', 'true');
+  await expect(summary).toHaveText('A task is provided. Add an audience or constraints if they matter.');
+  await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'complete');
+
+  await page.locator('#audience').fill('Small business owners');
+  await page.locator('#extra').fill('Keep the budget under 500 EUR');
+  await expect(summary).toHaveText('A task is provided. You can generate your prompt.');
+  await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'complete');
+  await expect(page.locator('#readinessExtra')).toHaveAttribute('data-state', 'complete');
+
+  await page.locator('#task').fill('   ');
+  await expect(summary).toHaveAttribute('data-ready', 'false');
+  await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'missing');
+});
+
+test('prompt readiness guidance is localized in Russian and does not block generation', async ({ page }) => {
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#readinessHeading')).toHaveText('Готовность промпта');
+  await expect(page.locator('#readinessSummary')).toHaveText('Добавьте задачу, чтобы проверить полноту вводных.');
+  await expect(page.locator('#readinessTaskText')).toHaveText('Описание задачи обязательно');
+
+  await page.locator('#task').fill('Составить план запуска');
+  await expect(page.locator('#readinessSummary')).toContainText('Задача указана');
+  await page.locator('#generateBtn').click();
+  await expect(page.locator('#result')).toHaveValue(/Составить план запуска/);
+  await expect(page.locator('#status')).toContainText('Запрос создан');
+});
+
+test('prompt readiness checklist remains within a 320px viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.reload();
+  await expect(page.locator('#prompt-readiness')).toBeVisible();
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth
+  }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+});
