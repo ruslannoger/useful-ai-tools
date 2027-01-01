@@ -16,11 +16,12 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Check HTML structure and required elements
+      - name: Check HTML structure and local resources
         run: |
           python - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
+          from urllib.parse import urlparse
 
           source = Path("index.html").read_text(encoding="utf-8")
 
@@ -29,6 +30,9 @@ jobs:
                   super().__init__()
                   self.ids = set()
                   self.has_title = False
+                  self.stylesheets = []
+                  self.scripts = []
+                  self.inline_scripts = []
                   self.errors = []
 
               def handle_starttag(self, tag, attrs):
@@ -39,18 +43,35 @@ jobs:
                       self.ids.add(attrs["id"])
                   if tag == "title":
                       self.has_title = True
+                  if tag == "link" and attrs.get("rel") == "stylesheet":
+                      self.stylesheets.append(attrs.get("href", ""))
+                  if tag == "script":
+                      if attrs.get("src"):
+                          self.scripts.append(attrs["src"])
+                      else:
+                          self.inline_scripts.append(True)
 
           parser = PageParser()
           parser.feed(source)
-          required = {"task", "audience", "tone", "format", "extra", "result", "status"}
+          required = {"mainContent", "task", "audience", "tone", "format", "extra", "result", "status"}
           missing = required - parser.ids
           if missing:
               raise SystemExit("Missing required element IDs: " + ", ".join(sorted(missing)))
           if parser.errors:
               raise SystemExit("; ".join(parser.errors))
-          if "<html lang=" not in source or not parser.has_title:
+          if not parser.has_title or '<html lang="' not in source:
               raise SystemExit("The page must declare a language and title.")
-          print("HTML structure checks passed.")
+          if parser.stylesheets != ["styles.css"]:
+              raise SystemExit("Expected exactly one local stylesheet link to styles.css.")
+          if parser.scripts != ["app.js"] or parser.inline_scripts:
+              raise SystemExit("Expected exactly one external app.js script and no inline scripts.")
+          for resource in parser.stylesheets + parser.scripts:
+              parsed = urlparse(resource)
+              if parsed.scheme or parsed.netloc or resource.startswith("/"):
+                  raise SystemExit(f"Resource must use a relative local path: {resource}")
+              if not Path(resource).is_file():
+                  raise SystemExit(f"Missing local resource: {resource}")
+          print("HTML structure and local resource checks passed.")
           PY
 
       - name: Check JavaScript syntax

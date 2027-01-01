@@ -117,6 +117,8 @@ document.getElementById('copyBtn').textContent=t.copy;
 document.getElementById('clearBtn').textContent=t.clear;
 document.getElementById('enBtn').classList.toggle('active',lang==='en');
 document.getElementById('ruBtn').classList.toggle('active',lang==='ru');
+document.getElementById('enBtn').setAttribute('aria-pressed',String(lang==='en'));
+document.getElementById('ruBtn').setAttribute('aria-pressed',String(lang==='ru'));
 const tone=document.getElementById('tone');
 const format=document.getElementById('format');
 [...tone.options].forEach(o=>o.textContent=lang==='ru'?toneValues[o.value]:o.value);
@@ -188,7 +190,11 @@ function refreshTemplateControls(){
 const id=selectedTemplateId();
 const t=translations[lang];
 const favoriteButton=document.getElementById('favoriteBtn');
-if(favoriteButton)favoriteButton.textContent=isFavorite(id)?t.favoriteRemove:t.favoriteAdd;
+if(favoriteButton){
+const favorite=isFavorite(id);
+favoriteButton.textContent=favorite?t.favoriteRemove:t.favoriteAdd;
+favoriteButton.setAttribute('aria-pressed',String(favorite));
+}
 const custom=customTemplates.some(item=>item.id===id);
 const deleteButton=document.getElementById('deleteTemplateBtn');
 if(deleteButton)deleteButton.disabled=!custom;
