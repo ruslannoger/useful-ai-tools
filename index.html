@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Prompt Builder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#101827;color:#f1f5f9;font-family:Arial,sans-serif}
+main{max-width:650px;margin:auto}
+h1{color:#60a5fa}
+p{color:#cbd5e1;line-height:1.6}
+label{display:block;margin:18px 0 8px;font-weight:bold}
+input,textarea,select{width:100%;padding:13px;border:1px solid #475569;border-radius:9px;background:#1e293b;color:white;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+button{margin-top:18px;padding:13px 18px;border:0;border-radius:9px;background:#2563eb;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{background:#1d4ed8}
+#result{min-height:180px;margin-top:18px}
+.secondary{background:#334155;margin-left:8px}
+footer{margin-top:35px;color:#94a3b8;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>AI Prompt Builder</h1>
+<p>Create better prompts for ChatGPT and other AI assistants.</p>
+
+<label for="task">What do you want AI to do?</label>
+<textarea id="task" placeholder="Example: Help me create a business plan"></textarea>
+
+<label for="audience">Who is the result for?</label>
+<input id="audience" placeholder="Example: Beginners, students, customers">
+
+<label for="tone">Choose the tone</label>
+<select id="tone">
+<option>Professional</option>
+<option>Friendly</option>
+<option>Creative</option>
+<option>Academic</option>
+<option>Simple and clear</option>
+</select>
+
+<label for="format">Desired output format</label>
+<select id="format">
+<option>Step-by-step guide</option>
+<option>Detailed explanation</option>
+<option>Bullet points</option>
+<option>Table</option>
+<option>Short summary</option>
+</select>
+
+<label for="extra">Additional requirements</label>
+<textarea id="extra" placeholder="Any extra details or restrictions..."></textarea>
+
+<button onclick="generate()">Generate Prompt</button>
+
+<label for="result">Your generated prompt</label>
+<textarea id="result" placeholder="Your prompt will appear here..." readonly></textarea>
+
+<button onclick="copyPrompt()">Copy Prompt</button>
+<button class="secondary" onclick="clearAll()">Clear</button>
+
+<footer>
+Open-source AI productivity tool · MIT License
+</footer>
+</main>
+
+<script>
+function generate(){
+const task=document.getElementById('task').value.trim();
+if(!task){
+alert('Please describe your task first.');
+return;
+}
+const audience=document.getElementById('audience').value.trim()||'General audience';
+const tone=document.getElementById('tone').value;
+const format=document.getElementById('format').value;
+const extra=document.getElementById('extra').value.trim()||'No additional requirements';
+
+const prompt=`Act as an expert assistant.
+
+TASK:
+${task}
+
+TARGET AUDIENCE:
+${audience}
+
+TONE:
+${tone}
+
+OUTPUT FORMAT:
+${format}
+
+ADDITIONAL REQUIREMENTS:
+${extra}
+
+Provide a clear, accurate and useful response. If important information is missing, ask clarifying questions. Do not invent facts.`;
+
+document.getElementById('result').value=prompt;
+}
+async function copyPrompt(){
+const result=document.getElementById('result');
+if(!result.value){
+alert('Generate a prompt first.');
+return;
+}
+try{
+await navigator.clipboard.writeText(result.value);
+alert('Prompt copied successfully!');
+}catch(e){
+result.select();
+alert('Select and copy the prompt manually.');
+}
+}
+function clearAll(){
+document.querySelectorAll('input,textarea').forEach(el=>el.value='');
+document.querySelectorAll('select').forEach(el=>el.selectedIndex=0);
+}
+</script>
+</body>
+</html>
