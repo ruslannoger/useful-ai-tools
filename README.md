@@ -11,7 +11,7 @@ AI Prompt Builder helps you turn a task description into a structured prompt tha
 ### Features
 
 - English and Russian interface.
-- Four ready-made templates: business plan, social media content, learning plan, and code review.
+- Sixteen ready-made templates covering business, social media, learning, coding, CVs, email, interviews, research, presentations, meetings, marketing, product descriptions, customer support, translation, data analysis, and travel.
 - Custom task, target audience, tone, output format, and extra requirements.
 - Generate a structured prompt in the browser.
 - Copy the prompt to use in your preferred AI assistant.
