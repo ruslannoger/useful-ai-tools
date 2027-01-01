@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,82 +30,22 @@
 <button type="button" id="ruBtn" aria-pressed="false">RU</button>
 </div>
 </header>
-
 <p id="subtitle">Create better prompts for ChatGPT and other AI assistants.</p>
-<section class="template-box"><label id="templateLabel" for="templateSelect">Start with a ready-made template</label><div class="category-filter"><p id="categoryLabel">Filter templates by category</p><div id="templateCategories" class="category-chips" role="group" aria-labelledby="categoryLabel"><button type="button" class="category-chip active" data-category="all" aria-pressed="true">All categories</button><button type="button" class="category-chip" data-category="business" aria-pressed="false">Business & marketing</button><button type="button" class="category-chip" data-category="writing" aria-pressed="false">Writing & communication</button><button type="button" class="category-chip" data-category="learning" aria-pressed="false">Learning & research</button><button type="button" class="category-chip" data-category="technology" aria-pressed="false">Technology & data</button><button type="button" class="category-chip" data-category="career" aria-pressed="false">Career & productivity</button><button type="button" class="category-chip" data-category="lifestyle" aria-pressed="false">Travel & lifestyle</button><button type="button" class="category-chip" data-category="custom" aria-pressed="false">Custom templates</button></div></div><input id="templateSearch" type="search" aria-controls="templateCards" placeholder="Search templates..." aria-label="Search templates"><div class="template-results-meta"><p id="templateCount" role="status" aria-live="polite"></p><p id="templateEmpty" hidden>No templates match your filters.</p><button type="button" class="secondary" id="resetTemplateFilters" hidden>Clear filters</button></div><div id="templateCards" class="template-grid" role="group" aria-label="Prompt templates"></div><div id="selectedTemplatePreview" class="selected-template-preview" aria-live="polite"><span id="selectedTemplateLabel" class="selected-template-label">Selected template</span><strong id="selectedTemplateName"></strong><p id="selectedTemplateDescription"></p></div><label class="sr-only" for="templateSelect">Choose a prompt template</label><select id="templateSelect" class="sr-only" aria-hidden="true" tabindex="-1"><option value="business">Business plan</option><option value="social">Social media content</option><option value="learning">Learning plan</option><option value="coding">Debug and explain code</option>
-<option value="resume">CV and resume</option>
-<option value="email">Professional email</option>
-<option value="interview">Interview preparation</option>
-<option value="research">Research outline</option>
-<option value="presentation">Presentation plan</option>
-<option value="meeting">Meeting agenda</option>
-<option value="marketing">Marketing strategy</option>
-<option value="product">Product description</option>
-<option value="customer">Customer support reply</option>
-<option value="translation">Translation and localization</option>
-<option value="data">Data analysis</option>
-<option value="travel">Travel itinerary</option></select><button id="templateBtn">Use template and generate</button>
-<div class="template-tools">
-<button type="button" class="secondary" id="favoriteBtn" aria-pressed="false">☆ Add to favorites</button>
-<label class="inline-label"><input type="checkbox" id="favoritesOnly" aria-controls="templateSelect"> <span id="favoritesLabel">Show favorites only</span></label>
-<label class="sr-only" id="customNameLabel" for="customName">Name your custom template</label><input id="customName" type="text" maxlength="50" placeholder="Name your custom template">
-<button type="button" class="secondary" id="saveTemplateBtn">Save current fields as template</button>
-<button type="button" class="secondary" id="deleteTemplateBtn">Delete selected custom template</button>
-<p id="templateStatus" role="status" aria-live="polite"></p>
-</div></section>
-
+<section class="template-box"><label id="templateLabel" for="templateSelect">Start with a ready-made template</label><div class="category-filter"><p id="categoryLabel">Filter templates by category</p><div id="templateCategories" class="category-chips" role="group" aria-labelledby="categoryLabel"><button type="button" class="category-chip active" data-category="all" aria-pressed="true">All categories</button><button type="button" class="category-chip" data-category="business" aria-pressed="false">Business &amp; marketing</button><button type="button" class="category-chip" data-category="writing" aria-pressed="false">Writing &amp; communication</button><button type="button" class="category-chip" data-category="learning" aria-pressed="false">Learning &amp; research</button><button type="button" class="category-chip" data-category="technology" aria-pressed="false">Technology &amp; data</button><button type="button" class="category-chip" data-category="career" aria-pressed="false">Career &amp; productivity</button><button type="button" class="category-chip" data-category="lifestyle" aria-pressed="false">Travel &amp; lifestyle</button><button type="button" class="category-chip" data-category="custom" aria-pressed="false">Custom templates</button></div></div><input id="templateSearch" type="search" aria-controls="templateCards" placeholder="Search templates..." aria-label="Search templates"><div class="template-results-meta"><p id="templateCount" role="status" aria-live="polite"></p><p id="templateEmpty" hidden>No templates match your filters.</p><button type="button" class="secondary" id="resetTemplateFilters" hidden>Clear filters</button></div><div id="templateCards" class="template-grid" role="group" aria-label="Prompt templates"></div><div id="selectedTemplatePreview" class="selected-template-preview" aria-live="polite"><span id="selectedTemplateLabel" class="selected-template-label">Selected template</span><strong id="selectedTemplateName"></strong><p id="selectedTemplateDescription"></p></div><label class="sr-only" for="templateSelect">Choose a prompt template</label><select id="templateSelect" class="sr-only" aria-hidden="true" tabindex="-1"><option value="business">Business plan</option><option value="social">Social media content</option><option value="learning">Learning plan</option><option value="coding">Debug and explain code</option><option value="resume">CV and resume</option><option value="email">Professional email</option><option value="interview">Interview preparation</option><option value="research">Research outline</option><option value="presentation">Presentation plan</option><option value="meeting">Meeting agenda</option><option value="marketing">Marketing strategy</option><option value="product">Product description</option><option value="customer">Customer support reply</option><option value="translation">Translation and localization</option><option value="data">Data analysis</option><option value="travel">Travel itinerary</option></select><button id="templateBtn">Use template and generate</button>
+<div class="template-tools"><button type="button" class="secondary" id="favoriteBtn" aria-pressed="false">☆ Add to favorites</button><label class="inline-label"><input type="checkbox" id="favoritesOnly" aria-controls="templateSelect"> <span id="favoritesLabel">Show favorites only</span></label><label class="sr-only" id="customNameLabel" for="customName">Name your custom template</label><input id="customName" type="text" maxlength="50" placeholder="Name your custom template"><button type="button" class="secondary" id="saveTemplateBtn">Save current fields as template</button><button type="button" class="secondary" id="deleteTemplateBtn">Delete selected custom template</button><p id="templateStatus" role="status" aria-live="polite"></p></div></section>
 <section class="builder-section" aria-labelledby="builderHeading"><div class="section-heading"><span class="section-kicker">STEP 02</span><h2 id="builderHeading">Customize your prompt</h2><p id="builderDescription">Add the details that will make the result useful.</p></div>
-<label id="taskLabel" for="task">What do you want AI to do?</label>
-<textarea id="task" placeholder="Describe your task..."></textarea>
-
-<label id="audienceLabel" for="audience">Who is the result for?</label>
-<input id="audience" placeholder="Beginners, students, customers">
-
-<label id="toneLabel" for="tone">Choose the tone</label>
-<select id="tone">
-<option value="Professional">Professional</option>
-<option value="Friendly">Friendly</option>
-<option value="Creative">Creative</option>
-<option value="Academic">Academic</option>
-<option value="Simple and clear">Simple and clear</option>
-</select>
-
-<label id="formatLabel" for="format">Desired output format</label>
-<select id="format">
-<option value="Step-by-step guide">Step-by-step guide</option>
-<option value="Detailed explanation">Detailed explanation</option>
-<option value="Bullet points">Bullet points</option>
-<option value="Table">Table</option>
-<option value="Short summary">Short summary</option>
-</select>
-
-<label id="extraLabel" for="extra">Additional requirements</label>
-<textarea id="extra" placeholder="Any extra details or restrictions..."></textarea>
-
-<button id="generateBtn">Generate Prompt</button>
-
-<label id="resultLabel" for="result">Your generated prompt</label>
-<textarea id="result" readonly aria-describedby="status" placeholder="Your prompt will appear here..."></textarea>
-<p id="status" role="status" aria-live="polite"></p>
-
-<button id="copyBtn">Copy Prompt</button>
-<button id="clearBtn" class="secondary">Clear</button>
-
+<label id="taskLabel" for="task">What do you want AI to do?</label><textarea id="task" placeholder="Describe your task..."></textarea>
+<label id="audienceLabel" for="audience">Who is the result for?</label><input id="audience" placeholder="Beginners, students, customers">
+<label id="toneLabel" for="tone">Choose the tone</label><select id="tone"><option value="Professional">Professional</option><option value="Friendly">Friendly</option><option value="Creative">Creative</option><option value="Academic">Academic</option><option value="Simple and clear">Simple and clear</option></select>
+<label id="formatLabel" for="format">Desired output format</label><select id="format"><option value="Step-by-step guide">Step-by-step guide</option><option value="Detailed explanation">Detailed explanation</option><option value="Bullet points">Bullet points</option><option value="Table">Table</option><option value="Short summary">Short summary</option></select>
+<label id="extraLabel" for="extra">Additional requirements</label><textarea id="extra" placeholder="Any extra details or restrictions..."></textarea>
+<button id="generateBtn">Generate Prompt</button><label id="resultLabel" for="result">Your generated prompt</label><textarea id="result" readonly aria-describedby="status" placeholder="Your prompt will appear here..."></textarea><p id="status" role="status" aria-live="polite"></p><button id="copyBtn">Copy Prompt</button><button id="clearBtn" class="secondary">Clear</button>
 </section>
-<section class="history-section" aria-labelledby="historyHeading">
-<div class="section-heading"><span class="section-kicker">YOUR WORKSPACE</span><h2 id="historyHeading">Generation history</h2><p id="historyDescription">Your 20 most recent prompts are saved in this browser only.</p></div>
-<p id="historyEmpty">Generated prompts will appear here.</p>
-<div id="historyList" class="history-list" aria-live="polite"></div>
-<button type="button" class="secondary" id="clearHistoryBtn" hidden>Clear history</button>
-</section>
-<section class="history-section" aria-labelledby="libraryHeading">
-<div class="section-heading"><span class="section-kicker">PERSONAL LIBRARY</span><h2 id="libraryHeading">Saved prompts</h2><p id="libraryDescription">Keep useful prompts in your personal library on this browser.</p></div>
-<p id="savedPromptEmpty">Save a prompt from your history to build your library.</p>
-<div id="savedPromptList" class="history-list"></div>
-</section>
+<section class="history-section" aria-labelledby="historyHeading"><div class="section-heading"><span class="section-kicker">YOUR WORKSPACE</span><h2 id="historyHeading">Generation history</h2><p id="historyDescription">Your 20 most recent prompts are saved in this browser only.</p></div><p id="historyEmpty">Generated prompts will appear here.</p><div id="historyList" class="history-list" aria-live="polite"></div><button type="button" class="secondary" id="clearHistoryBtn" hidden>Clear history</button></section>
+<section class="history-section" aria-labelledby="libraryHeading"><div class="section-heading"><span class="section-kicker">PERSONAL LIBRARY</span><h2 id="libraryHeading">Saved prompts</h2><p id="libraryDescription">Keep useful prompts in your personal library on this browser.</p></div><p id="savedPromptEmpty">Save a prompt from your history to build your library.</p><div id="savedPromptList" class="history-list"></div></section>
+<section class="history-section" aria-labelledby="backupHeading"><div class="section-heading"><span class="section-kicker">YOUR DATA</span><h2 id="backupHeading">Backup and restore</h2><p id="backupDescription">Export your prompts and settings to a JSON file, or restore them in another browser.</p></div><div class="template-tools"><button type="button" class="secondary" id="exportDataBtn">Export my data</button><label class="inline-label" for="importDataFile" id="importDataLabel">Import backup file</label><input id="importDataFile" type="file" accept="application/json,.json"><p id="backupStatus" role="status" aria-live="polite"></p></div></section>
 <footer>Useful AI Tools · Open-source project · MIT License</footer>
 </main>
-
 <script src="app.js" defer></script>
-</body>
-</html>
+<script src="data-portability.js" defer></script>
+</body></html>
