@@ -496,3 +496,28 @@ test('copies prompts directly from generation history and the saved library', as
   await page.locator('.saved-prompt-item [data-action="copy-saved"]').click();
   await expect(page.locator('#status')).toHaveText('Промпт скопирован.');
 });
+
+
+test('saved library filters entries by tag and keeps the filter localized', async ({ page }) => {
+  for (const task of ['Prepare a launch plan', 'Review a customer journey']) {
+    await page.locator('#task').fill(task);
+    await page.locator('#generateBtn').click();
+    await page.locator('.history-item').filter({ hasText: task }).locator('[data-action="save"]').click();
+  }
+  const first = page.locator('.saved-prompt-item').filter({ hasText: 'Prepare a launch plan' });
+  await first.locator('[data-action="edit-saved"]').click();
+  await first.locator('.saved-prompt-editor input').fill('planning, launch');
+  await first.locator('.saved-prompt-editor button').first().click();
+  const second = page.locator('.saved-prompt-item').filter({ hasText: 'Review a customer journey' });
+  await second.locator('[data-action="edit-saved"]').click();
+  await second.locator('.saved-prompt-editor input').fill('research');
+  await second.locator('.saved-prompt-editor button').first().click();
+  await page.locator('#savedPromptTagFilter').selectOption('planning');
+  await expect(page.locator('.saved-prompt-item')).toHaveCount(1);
+  await expect(page.locator('.saved-prompt-item')).toContainText('Prepare a launch plan');
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#savedPromptTagFilter')).toHaveAttribute('aria-label', 'Фильтр сохранённых промптов по тегу');
+  await expect(page.locator('#savedPromptTagFilter option').first()).toHaveText('Все теги');
+  await page.locator('#savedPromptTagFilter').selectOption('');
+  await expect(page.locator('.saved-prompt-item')).toHaveCount(2);
+});
