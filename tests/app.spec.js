@@ -175,7 +175,7 @@ test('all form controls have accessible names and status regions are announced',
     await expect(page.getByLabel(label)).toBeVisible();
   }
   for (const name of ['EN','RU','Use template and generate','Add to favorites','Save current fields as template','Delete selected custom template','Generate Prompt','Copy Prompt','Clear']) {
-    await expect(page.getByRole('button', { name })).toBeVisible();
+    await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
   }
   await expect(page.locator('#status')).toHaveAttribute('aria-live', 'polite');
   await expect(page.locator('#templateStatus')).toHaveAttribute('aria-live', 'polite');
