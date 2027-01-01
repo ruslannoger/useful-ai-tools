@@ -461,6 +461,7 @@ test('saved library can search, sort, and edit tags and notes in both languages'
 test('copies prompts directly from generation history and the saved library', async ({ page }) => {
   await page.addInitScript(() => {
     window.__copiedPrompt = '';
+    Object.defineProperty(window, 'isSecureContext', { configurable: true, value: true });
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
       value: { writeText: async value => { window.__copiedPrompt = value; } }
