@@ -146,6 +146,14 @@ test('custom templates persist and can be deleted', async ({ page }) => {
   await expect(page.locator('#templateSelect option', { hasText: 'Weekly update' })).toHaveCount(0);
 });
 
+test('product sections and builder heading adapt to Russian', async ({ page }) => {
+  await expect(page.locator('.brand-lockup')).toBeVisible();
+  await expect(page.locator('#builderHeading')).toHaveText('Customize your prompt');
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#builderHeading')).toHaveText('Настройте свой запрос');
+  await expect(page.locator('#builderDescription')).toContainText('Добавьте детали');
+});
+
 test('switches interface language to Russian', async ({ page }) => {
   await page.locator('#ruBtn').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');

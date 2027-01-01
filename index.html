@@ -23,7 +23,8 @@
 <body>
 <a class="skip-link" href="#mainContent">Skip to main content</a>
 <main id="mainContent" tabindex="-1">
-<header>
+<header class="site-header">
+<div class="brand-lockup"><span class="brand-mark" aria-hidden="true">✦</span><span class="brand-name">USEFUL AI TOOLS</span></div>
 <h1>AI Prompt Builder</h1>
 <div class="lang">
 <button type="button" id="enBtn" class="active" aria-pressed="true">EN</button>
@@ -54,6 +55,7 @@
 <p id="templateStatus" role="status" aria-live="polite"></p>
 </div></section>
 
+<section class="builder-section" aria-labelledby="builderHeading"><div class="section-heading"><span class="section-kicker">STEP 02</span><h2 id="builderHeading">Customize your prompt</h2><p id="builderDescription">Add the details that will make the result useful.</p></div>
 <label id="taskLabel" for="task">What do you want AI to do?</label>
 <textarea id="task" placeholder="Describe your task..."></textarea>
 
@@ -90,6 +92,7 @@
 <button id="copyBtn">Copy Prompt</button>
 <button id="clearBtn" class="secondary">Clear</button>
 
+</section>
 <footer>Useful AI Tools · Open-source project · MIT License</footer>
 </main>
 
