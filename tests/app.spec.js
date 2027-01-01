@@ -468,7 +468,6 @@ test('copies prompts directly from generation history and the saved library', as
       return true;
     };
   });
-  });
   await page.locator('#task').fill('Prepare a launch checklist');
   await page.locator('#generateBtn').click();
   const generated = await page.locator('#result').inputValue();
