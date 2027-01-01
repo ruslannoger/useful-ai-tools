@@ -3,7 +3,7 @@ let activeTemplateCategory='all';
 
 const translations={
 en:{
-subtitle:'Create better prompts for ChatGPT and other AI assistants.',libraryHeading:'Saved prompts',libraryDescription:'Keep useful prompts in your personal library on this browser.',libraryEmpty:'Save a prompt from your history to build your library.',saveToLibrary:'Save to library',savedToLibrary:'Prompt saved to your library.',alreadySaved:'This prompt is already in your library.',removeFromLibrary:'Remove',libraryHeading:'Saved prompts',historyHeading:'Generation history',historyDescription:'Your 20 most recent prompts are saved in this browser only.',historyEmpty:'Generated prompts will appear here.',restorePrompt:'Restore',deletePrompt:'Delete',clearHistory:'Clear history',historyCleared:'Generation history cleared.',historySaved:'Prompt added to your history.',templateCount:count=>`${count} templates available`,selectedTemplateLabel:'Selected template',templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
+subtitle:'Create better prompts for ChatGPT and other AI assistants.',libraryHeading:'Saved prompts',libraryDescription:'Keep useful prompts in your personal library on this browser.',libraryEmpty:'Save a prompt from your history to build your library.',saveToLibrary:'Save to library',savedToLibrary:'Prompt saved to your library.',alreadySaved:'This prompt is already in your library.',removeFromLibrary:'Remove',historyHeading:'Generation history',historyDescription:'Your 20 most recent prompts are saved in this browser only.',historyEmpty:'Generated prompts will appear here.',restorePrompt:'Restore',deletePrompt:'Delete',clearHistory:'Clear history',historyCleared:'Generation history cleared.',historySaved:'Prompt added to your history.',templateCount:count=>`${count} templates available`,selectedTemplateLabel:'Selected template',templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
 task:'What do you want AI to do?',
 template:'Start with a ready-made template',
 searchHint:'Search templates...',categoryLabel:'Filter templates by category',categories:{all:'All categories',business:'Business & marketing',writing:'Writing & communication',learning:'Learning & research',technology:'Technology & data',career:'Career & productivity',lifestyle:'Travel & lifestyle',custom:'Custom templates'},
@@ -92,6 +92,7 @@ document.documentElement.lang=lang;
 document.getElementById('subtitle').textContent=t.subtitle;
 document.getElementById('libraryHeading').textContent=t.libraryHeading;
 document.getElementById('libraryDescription').textContent=t.libraryDescription;
+document.getElementById('savedPromptEmpty').textContent=t.libraryEmpty;
 renderSavedPrompts();
 document.getElementById('historyHeading').textContent=t.historyHeading;
 document.getElementById('historyDescription').textContent=t.historyDescription;
@@ -237,6 +238,7 @@ function addToLibrary(id){
 function renderSavedPrompts(){
  const list=document.getElementById('savedPromptList');if(!list)return;
  const t=translations[lang];list.replaceChildren();
+ document.getElementById('savedPromptEmpty').textContent=t.libraryEmpty;
  document.getElementById('savedPromptEmpty').hidden=savedPrompts.length>0;
  savedPrompts.forEach(entry=>{
   const item=document.createElement('article');item.className='history-item saved-prompt-item';item.dataset.savedPromptId=entry.id;
