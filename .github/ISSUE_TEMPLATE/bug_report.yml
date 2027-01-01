@@ -1,58 +1,45 @@
 name: Bug report
-description: Report a reproducible problem with the AI Prompt Builder
+description: Report a reproducible problem in Useful AI Tools.
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: "Thanks for helping improve Useful AI Tools. Please do not include passwords, tokens, private messages, or other sensitive information."
+      value: |
+        Search existing issues first. Do not include passwords, access tokens, private prompts, confidential documents, or personal data.
   - type: textarea
-    id: expected
+    id: summary
     attributes:
-      label: What did you expect?
-      description: Describe what should have happened.
-      placeholder: I expected...
-    validations:
-      required: true
-  - type: textarea
-    id: actual
-    attributes:
-      label: What happened instead?
-      description: Describe the problem you saw.
+      label: What happened?
+      description: Describe the unexpected behavior.
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
       label: Steps to reproduce
-      description: List the steps that trigger the problem.
       placeholder: |
-        1. Open...
-        2. Choose...
-        3. Tap...
+        1. Open ...
+        2. Choose ...
+        3. Observe ...
     validations:
       required: true
-  - type: dropdown
-    id: language
+  - type: textarea
+    id: expected
     attributes:
-      label: Interface language
-      options:
-        - English
-        - Russian
-        - Other
+      label: Expected behavior
     validations:
       required: true
   - type: input
     id: browser
     attributes:
-      label: Browser and device
-      placeholder: Safari on iPhone, Chrome on Windows, etc.
-    validations:
-      required: false
-  - type: textarea
-    id: extra
+      label: Browser and version
+  - type: input
+    id: device
     attributes:
-      label: Additional context
-      description: Add screenshots or details if useful. Remove personal information first.
-    validations:
-      required: false
+      label: Device and operating system
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Safe supporting evidence
+      description: Remove private or sensitive information from screenshots and logs.
