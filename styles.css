@@ -81,3 +81,12 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid #334155;color:#94a3
 
 .saved-prompt-item{border-color:#42658a}
 .saved-prompt-item button{width:auto;margin:8px 8px 0 0;padding:9px 12px;font-size:13px}
+
+/* Guided task workflow */
+.workflow-section{margin:28px 0 0;padding:clamp(18px,3vw,28px);border:1px solid #42658a;border-radius:18px;background:linear-gradient(145deg,#172b44,#142236)}
+.workflow-section .section-heading{margin-bottom:18px}
+.workflow-section>label{margin-top:14px}
+.workflow-section textarea{min-height:145px}
+.workflow-privacy{margin:12px 0;color:#9fb3ca;font-size:12px;line-height:1.55}
+#meetingWorkflowStatus{min-height:22px;margin:10px 0 0;color:#93c5fd;font-size:13px}
+@media(max-width:520px){.workflow-section{margin-top:20px}.workflow-section button{width:100%}}
