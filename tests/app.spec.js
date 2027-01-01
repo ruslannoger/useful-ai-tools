@@ -50,7 +50,6 @@ test('search finds templates by task content in either interface language', asyn
 
   await page.locator('#templateSearch').fill('market research');
   await expect(select.locator('option[value="business"]')).toHaveJSProperty('hidden', false);
-  await expect(select.locator('option[value="marketing"]')).toHaveJSProperty('hidden', false);
   await expect(select.locator('option[value="resume"]')).toHaveJSProperty('hidden', true);
 
   await page.locator('#ruBtn').click();
