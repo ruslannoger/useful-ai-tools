@@ -385,6 +385,23 @@ test('generation history is localized and can be cleared', async ({ page }) => {
   await expect(page.locator('#status')).toContainText('История генераций очищена');
 });
 
+test('clearing generation history can be undone without losing entries', async ({ page }) => {
+  await page.locator('#task').fill('Prepare a project launch checklist');
+  await page.locator('#generateBtn').click();
+  await page.locator('#task').fill('Draft a customer update');
+  await page.locator('#generateBtn').click();
+  await page.locator('#ruBtn').click();
+  await page.locator('#clearHistoryBtn').click();
+  await expect(page.locator('.history-item')).toHaveCount(0);
+  await expect(page.locator('#undoClearHistoryBtn')).toHaveText('Отменить очистку');
+  await page.locator('#undoClearHistoryBtn').click();
+  await expect(page.locator('.history-item')).toHaveCount(2);
+  await expect(page.locator('.history-item').first()).toContainText('Draft a customer update');
+  await expect(page.locator('.history-item').last()).toContainText('Prepare a project launch checklist');
+  await expect(page.locator('#undoClearHistoryBtn')).toBeHidden();
+  await expect(page.locator('#status')).toContainText('восстановлена');
+});
+
 test('generation history keeps the newest 20 entries', async ({ page }) => {
   await page.evaluate(() => {
     const entries = Array.from({length: 22}, (_, index) => ({
