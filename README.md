@@ -11,13 +11,14 @@ AI Prompt Builder turns a task description into a structured prompt that you can
 ### Features
 
 - English and Russian interface.
-- Sixteen ready-made templates covering business, social media, learning, coding, CVs, email, interviews, research, presentations, meetings, marketing, product descriptions, customer support, translation, data analysis, and travel.
+- Twenty ready-made templates, including project plans, project budgets, product briefs, and product roadmaps, alongside templates for business, social media, learning, coding, CVs, email, interviews, research, presentations, meetings, marketing, customer support, translation, data analysis, and travel.
 - Search templates by name and prompt content, with category filters and favorites-only view.
 - Save custom templates based on your current task, audience, tone, format, and requirements.
 - Generate prompts with guidance to state assumptions, distinguish facts from estimates, explain uncertainty, cite sources for research, and check calculations.
 - Keep the 20 most recent generated prompts in browser history; restore or delete entries.
-- Save up to 100 prompts in a separate personal library; restore or remove saved prompts.
-- Favorites, custom templates, generation history, and saved prompts are stored locally in the current browser. They are not synchronized between devices.
+- Save up to 100 prompts in a separate personal library; search saved prompts, sort them by date or title, edit tags and personal notes, copy, restore, or remove entries.
+- Export and restore favorites, custom templates, generation history, and saved prompts using a validated JSON backup. Imports enforce file-size and collection limits and protect existing data from invalid files.
+- Favorites, custom templates, generation history, saved prompts, tags, and notes are stored locally in the current browser. They are not synchronized between devices.
 - Responsive layout, keyboard support, and accessible status feedback.
 
 ### How to use
@@ -50,6 +51,7 @@ To run the browser regression tests, install the development dependencies and Pl
 ```bash
 npm install
 npx playwright install chromium
+npm ci
 npm run test:e2e
 ```
 
