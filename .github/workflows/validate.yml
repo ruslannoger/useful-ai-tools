@@ -55,11 +55,3 @@ jobs:
 
       - name: Check JavaScript syntax
         run: node --check app.js
-
-          source = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script[^>]*>(.*?)</script>", source, flags=re.S | re.I)
-          if not scripts:
-              raise SystemExit("No inline JavaScript block found.")
-          Path("/tmp/useful-ai-tools.js").write_text("\n".join(scripts), encoding="utf-8")
-          PY
-          node --check /tmp/useful-ai-tools.js
