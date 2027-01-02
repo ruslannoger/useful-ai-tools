@@ -535,6 +535,7 @@ document.getElementById('tone').value=preset.tone;
 document.getElementById('format').value=preset.format;
 document.getElementById('extra').value=preset.extra;
 refreshTemplateControls();
+renderTemplateCards();
 }
 
 function generate(saveToHistory=true){
