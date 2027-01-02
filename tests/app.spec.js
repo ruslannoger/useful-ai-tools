@@ -838,3 +838,24 @@ test('advanced template controls stay collapsed until requested', async ({ page 
   await expect(page.locator('#favoriteBtn')).toBeVisible();
   await expect(page.locator('#saveTemplateBtn')).toBeVisible();
 });
+
+
+test('saved prompt titles can be edited, searched, sorted and remain after reload', async ({ page }) => {
+  await page.locator('#task').fill('Prepare a quarterly business review');
+  await page.locator('#generateBtn').click();
+  await page.locator('.history-item [data-action="save"]').click();
+  const saved = page.locator('.saved-prompt-item').first();
+  await saved.locator('[data-action="edit-saved"]').click();
+  await saved.locator('.saved-prompt-editor input').first().fill('Q1 leadership review');
+  await saved.locator('.saved-prompt-editor button').first().click();
+  await expect(saved.locator('h3')).toHaveText('Q1 leadership review');
+  await page.locator('#savedPromptSearch').fill('leadership');
+  await expect(page.locator('.saved-prompt-item')).toHaveCount(1);
+  await page.locator('#savedPromptSearch').fill('');
+  await page.locator('#savedPromptSort').selectOption('az');
+  await page.reload();
+  await expect(page.locator('.saved-prompt-item h3')).toHaveText('Q1 leadership review');
+  await page.locator('#ruBtn').click();
+  await page.locator('.saved-prompt-item [data-action="edit-saved"]').click();
+  await expect(page.locator('.saved-prompt-editor label').first()).toContainText('Название сохранённого промпта');
+});
