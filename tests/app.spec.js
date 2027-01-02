@@ -540,7 +540,7 @@ test('saved library filters entries by tag and keeps the filter localized', asyn
   await first.locator('.saved-prompt-editor button').first().click();
   const second = page.locator('.saved-prompt-item').filter({ hasText: 'Review a customer journey' });
   await second.locator('[data-action="edit-saved"]').click();
-  await second.locator('.saved-prompt-editor input').fill('research');
+  await second.locator('.saved-prompt-editor input').nth(1).fill('research');
   await second.locator('.saved-prompt-editor button').first().click();
   await page.locator('#savedPromptTagFilter').selectOption('planning');
   await expect(page.locator('.saved-prompt-item')).toHaveCount(1);
