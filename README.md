@@ -58,7 +58,7 @@ npm run test:e2e
 
 ### Project status and roadmap
 
-Useful AI Tools is an actively maintained, lightweight browser-based project. The current app prepares prompts for external AI assistants; it does not execute them. The long-term direction is a task-first AI work assistant for personal, educational, and professional tasks. The first workflows will be chosen through user research and real-task testing, not assumed demand. See the [product strategy](docs/PRODUCT_STRATEGY.md), [user research guide](docs/CUSTOMER_DISCOVERY.md), and [roadmap](ROADMAP.md).
+Useful AI Tools is an actively maintained, lightweight browser-based project. The current app prepares prompts for external AI assistants; it does not execute them. The long-term direction is a task-first AI work assistant for personal, educational, and professional tasks. The first workflows will be chosen through user research and real-task testing, not assumed demand. See the [product direction](docs/PRODUCT_DIRECTION.md), [product strategy](docs/PRODUCT_STRATEGY.md), [user research guide](docs/CUSTOMER_DISCOVERY.md), and [roadmap](ROADMAP.md).
 
 Planned areas of work:
 
