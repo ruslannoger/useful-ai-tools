@@ -553,10 +553,17 @@ test('saved library can search, sort, and edit tags and notes in both languages'
 test('copies prompts directly from generation history and the saved library', async ({ page }) => {
   await page.addInitScript(() => {
     window.__copiedPrompt = '';
+    window.__clipboardFallbackClass = '';
+    window.__clipboardFallbackWasPositioned = false;
     Object.defineProperty(window, 'isSecureContext', { configurable: true, value: false });
     document.execCommand = command => {
       if (command !== 'copy') return false;
-      window.__copiedPrompt = document.querySelector('textarea[readonly]')?.value;
+      const active = document.activeElement;
+      window.__copiedPrompt = active?.value || '';
+      window.__clipboardFallbackClass = active?.className || '';
+      window.__clipboardFallbackWasPositioned = active instanceof HTMLTextAreaElement &&
+        getComputedStyle(active).position === 'fixed' &&
+        getComputedStyle(active).opacity === '0';
       return true;
     };
   });
@@ -566,6 +573,9 @@ test('copies prompts directly from generation history and the saved library', as
   const generated = await page.locator('#result').inputValue();
   await page.locator('.history-item [data-action="copy-history"]').click();
   await expect.poll(() => page.evaluate(() => window.__copiedPrompt)).toBe(generated);
+  await expect.poll(() => page.evaluate(() => window.__clipboardFallbackClass)).toBe('clipboard-fallback-input');
+  await expect.poll(() => page.evaluate(() => window.__clipboardFallbackWasPositioned)).toBe(true);
+  await expect(page.locator('.clipboard-fallback-input')).toHaveCount(0);
   await expect(page.locator('#status')).toHaveText('Prompt copied to clipboard.');
   await page.locator('.history-item [data-action="save"]').click();
   await page.locator('.saved-prompt-item [data-action="copy-saved"]').click();
@@ -576,6 +586,20 @@ test('copies prompts directly from generation history and the saved library', as
   await expect(page.locator('#status')).toHaveText('Промпт скопирован.');
 });
 
+
+test('removes the clipboard fallback element when copying throws', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'isSecureContext', { configurable: true, value: false });
+    document.execCommand = () => { throw new Error('Simulated clipboard failure'); };
+  });
+  await page.reload();
+  await page.locator('#task').fill('Prepare a customer follow-up');
+  await page.locator('#generateBtn').click();
+  await page.locator('.history-item [data-action="copy-history"]').click();
+
+  await expect(page.locator('#status')).toContainText('Could not copy prompt');
+  await expect(page.locator('.clipboard-fallback-input')).toHaveCount(0);
+});
 
 test('saved library filters entries by tag and keeps the filter localized', async ({ page }) => {
   for (const task of ['Prepare a launch plan', 'Review a customer journey']) {
