@@ -59,6 +59,17 @@ test('includes professional project and product templates in English and Russian
   await expect(page.locator('#result')).toHaveValue(/проблему пользователя/i);
 });
 
+test('choosing a template opens its optional context and returns focus to the task form', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 700 });
+  await page.locator('.template-card[data-template-id="email"]').click();
+  await expect(page.locator('#promptOptions')).toHaveAttribute('open', '');
+  await expect(page.locator('#task')).toHaveValue(/professional email/i);
+  await expect(page.locator('#audience')).toBeVisible();
+  await expect(page.locator('#builderHeading')).toBeInViewport();
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#promptOptionsSummary')).toHaveText('Дополнительные настройки (необязательно)');
+});
+
 test('renders selectable template cards with title, category and description', async ({ page }) => {
   const card = page.locator('.template-card[data-template-id="business"]');
   await expect(card).toBeVisible();
@@ -283,7 +294,7 @@ test('skip link is available and targets main content', async ({ page }) => {
   await expect(page.locator('#mainContent')).toBeFocused();
 });
 test('all form controls have accessible names and status regions are announced', async ({ page }) => {
-  for (const label of ['Start with a ready-made template','Search templates...','Name your custom template','What do you want AI to do?','Who is the result for?','Choose the tone','Desired output format','Additional requirements','Your generated prompt']) {
+  for (const label of ['Browse templates (optional)','Search templates...','Name your custom template','What do you want AI to do?','Who is the result for?','Choose the tone','Desired output format','Additional requirements','Your generated prompt']) {
     await expect(page.getByLabel(label)).toBeVisible();
   }
   for (const selector of ['#enBtn','#ruBtn','#saveTemplateBtn','#deleteTemplateBtn','#generateBtn','#copyBtn','#clearBtn']) {
