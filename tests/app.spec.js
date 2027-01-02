@@ -825,6 +825,8 @@ test('main page presents the template catalog and prompt builder before the opti
 });
 
 
+test('getting started links directly to the meeting follow-up workflow', async ({ page }) => { const link = page.locator('#gettingStartedStep1Link'); await expect(link).toHaveAttribute('href', '#meetingNotes'); await expect(link).toHaveText('Try meeting follow-up'); await page.locator('#ruBtn').click(); await expect(link).toHaveAttribute('href', '#meetingNotes'); await expect(link).toHaveText('Промпт для итогов встречи'); });
+
 test('advanced template controls stay collapsed until requested', async ({ page }) => {
   await expect(page.locator('.category-options')).not.toHaveAttribute('open', '');
   await expect(page.locator('.template-tools-options')).not.toHaveAttribute('open', '');
