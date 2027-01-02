@@ -652,7 +652,7 @@ test('meeting follow-up workflow is bilingual and validates empty notes', async 
   await expect(page.locator('#meetingNotes')).toBeFocused();
 
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#workflowHeading')).toHaveText('Превратите заметки встречи в план действий');
+  await expect(page.locator('#workflowHeading')).toHaveText('Создайте промпт по заметкам встречи');
   await expect(page.locator('#meetingGenerateBtn')).toHaveText('Создать промпт для итогов встречи');
   await page.locator('#meetingNotes').fill('Обсудили запуск пилота. Анна уточнит сроки до пятницы.');
   await page.locator('#meetingGenerateBtn').click();
