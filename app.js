@@ -13,7 +13,7 @@ let clearedHistorySnapshot=null;
 
 const translations={
 en:{
-subtitle:'Prepare a clear request for ChatGPT or another AI assistant.',capabilityNote:'Your text stays in this browser. This tool prepares a request; it does not send it to an AI model. Copy the request into your AI assistant.',libraryHeading:'Saved requests',libraryDescription:'Keep useful AI requests in your personal library on this browser.',libraryEmpty:'Save a request from your history to build your library.',librarySearch:'Search saved requests...',librarySort:'Sort saved requests',tagFilterAll:'All tags',tagFilterLabel:'Filter saved prompts by tag',sortNewest:'Newest first',sortOldest:'Oldest first',sortAZ:'A–Z',libraryNoResults:'No saved requests match your search.',editDetails:'Edit details',titleLabel:'Saved request title',saveDetails:'Save details',cancelEdit:'Cancel',tagsLabel:'Tags (comma-separated)',notesLabel:'Personal note',saveToLibrary:'Save to library',savedToLibrary:'Request saved to your library.',alreadySaved:'This request is already in your library.',removeFromLibrary:'Remove',historyHeading:'Request history',historyDescription:'Your 20 most recent requests are saved in this browser only.',historyEmpty:'Requests you prepare will appear here.',historySearch:'Search request history...',historyNoResults:'No request-history entries match your search.',restorePrompt:'Restore',copyPrompt:'Copy request',promptCopied:'Request copied to clipboard.',copyFailed:'Could not copy request. Select and copy it manually.',deletePrompt:'Delete',clearHistory:'Clear history',undoClearHistory:'Undo clear',historyCleared:'Generation history cleared.',historyRestored:'Generation history restored.',historySaved:'Request added to your history.',templateCount:count=>`${count} examples available`,selectedTemplateLabel:'Selected example',templateEmpty:'No examples match your filters.',resetFilters:'Clear filters',taskHelp:'Write one sentence or paste rough notes. You can refine the result afterward.',builderKicker:'YOUR TASK',builderHeading:'Start with your task',builderDescription:'Describe what you need in your own words. Add details only when they help.',promptOptionsSummary:'Add optional details (audience, tone and format)',templateHint:'Templates are optional. Choose one to fill in the task form.',
+subtitle:'Prepare a clear request for ChatGPT or another AI assistant.',capabilityNote:'Your text stays in this browser. This tool prepares a request; it does not send it to an AI model. Copy the request into your AI assistant.',libraryHeading:'Saved requests',libraryDescription:'Keep useful AI requests in your personal library on this browser.',libraryEmpty:'Save a request from your history to build your library.',librarySearch:'Search saved requests...',librarySort:'Sort saved requests',tagFilterAll:'All tags',tagFilterLabel:'Filter saved requests by tag',sortNewest:'Newest first',sortOldest:'Oldest first',sortAZ:'A–Z',libraryNoResults:'No saved requests match your search.',editDetails:'Edit details',titleLabel:'Saved request title',saveDetails:'Save details',cancelEdit:'Cancel',tagsLabel:'Tags (comma-separated)',notesLabel:'Personal note',saveToLibrary:'Save to library',savedToLibrary:'Request saved to your library.',alreadySaved:'This request is already in your library.',removeFromLibrary:'Remove',historyHeading:'Request history',historyDescription:'Your 20 most recent requests are saved in this browser only.',historyEmpty:'Requests you prepare will appear here.',historySearch:'Search request history...',historyNoResults:'No request-history entries match your search.',restorePrompt:'Restore',copyPrompt:'Copy request',promptCopied:'Request copied to clipboard.',copyFailed:'Could not copy request. Select and copy it manually.',deletePrompt:'Delete',clearHistory:'Clear history',undoClearHistory:'Undo clear',historyCleared:'Request history cleared.',historyRestored:'Request history restored.',historySaved:'Request added to your history.',templateCount:count=>`${count} examples available`,selectedTemplateLabel:'Selected example',templateEmpty:'No examples match your filters.',resetFilters:'Clear filters',taskHelp:'Write one sentence or paste rough notes. You can refine the result afterward.',builderKicker:'YOUR TASK',builderHeading:'Start with your task',builderDescription:'Describe what you need in your own words. Add details only when they help.',promptOptionsSummary:'Add optional details (audience, tone and format)',templateHint:'Examples are optional. Choose one to fill in the task form.',
 task:'What do you need help with?',
 template:'Browse examples (optional)',
 searchHint:'Search examples...',categoryLabel:'Filter examples by category',categories:{all:'All categories',business:'Business & marketing',writing:'Writing & communication',learning:'Learning & research',technology:'Technology & data',career:'Career & productivity',lifestyle:'Travel & lifestyle',custom:'Custom templates'},
@@ -46,7 +46,7 @@ extraWord:'ADDITIONAL REQUIREMENTS:',
 instruction:'Give a clear, accurate and actionable response. State important assumptions, distinguish verified facts from estimates or opinions, and explain uncertainty. For research, use reliable and current sources and cite them. Check calculations and internal consistency. If essential information is missing, ask focused clarifying questions instead of guessing.'
 },
 ru:{
-subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',capabilityNote:'Текст остаётся в этом браузере. Инструмент готовит запрос, но не отправляет его в ИИ-модель. Скопируйте запрос и вставьте в свой ИИ-помощник.',libraryHeading:'Сохранённые запросы',libraryDescription:'Полезные запросы хранятся в личной библиотеке этого браузера.',libraryEmpty:'Сохраните запрос из истории, чтобы добавить его в библиотеку.',librarySearch:'Поиск по сохранённым запросам...',librarySort:'Сортировка сохранённых запросов',tagFilterAll:'Все теги',tagFilterLabel:'Фильтр сохранённых промптов по тегу',sortNewest:'Сначала новые',sortOldest:'Сначала старые',sortAZ:'А–Я',libraryNoResults:'Сохранённые запросы не найдены.',editDetails:'Изменить детали',titleLabel:'Название сохранённого запроса',saveDetails:'Сохранить',cancelEdit:'Отмена',tagsLabel:'Теги (через запятую)',notesLabel:'Личная заметка',saveToLibrary:'В библиотеку',savedToLibrary:'Запрос сохранён в библиотеке.',alreadySaved:'Этот запрос уже есть в библиотеке.',removeFromLibrary:'Удалить',historyHeading:'История запросов',historyDescription:'Последние 20 запросов хранятся только в этом браузере.',historyEmpty:'Подготовленные запросы будут отображаться здесь.',historySearch:'Поиск по истории запросов...',historyNoResults:'В истории нет совпадений.',restorePrompt:'Восстановить',copyPrompt:'Скопировать запрос',promptCopied:'Запрос скопирован.',copyFailed:'Не удалось скопировать. Выделите и скопируйте запрос вручную.',deletePrompt:'Удалить',clearHistory:'Очистить историю',undoClearHistory:'Отменить очистку',historyCleared:'История генераций очищена.',historyRestored:'История генераций восстановлена.',historySaved:'Запрос добавлен в историю.',templateCount:count=>`Доступно примеров: ${count}`,selectedTemplateLabel:'Выбранный пример',templateEmpty:'По вашему запросу ничего не найдено.',resetFilters:'Сбросить фильтры',taskHelp:'Напишите одно предложение или вставьте черновые заметки. Результат можно доработать позже.',builderKicker:'ВАША ЗАДАЧА',builderHeading:'Начните с описания задачи',builderDescription:'Напишите своими словами, что нужно сделать. Дополнительные детали можно добавить при необходимости.',promptOptionsSummary:'Дополнительные настройки (необязательно)',templateHint:'Шаблоны необязательны. Выберите один, чтобы заполнить форму задачи.',
+subtitle:'Подготовьте понятный запрос для ChatGPT или другого ИИ-помощника.',capabilityNote:'Текст остаётся в этом браузере. Инструмент готовит запрос, но не отправляет его в ИИ-модель. Скопируйте запрос и вставьте в свой ИИ-помощник.',libraryHeading:'Сохранённые запросы',libraryDescription:'Полезные запросы хранятся в личной библиотеке этого браузера.',libraryEmpty:'Сохраните запрос из истории, чтобы добавить его в библиотеку.',librarySearch:'Поиск по сохранённым запросам...',librarySort:'Сортировка сохранённых запросов',tagFilterAll:'Все теги',tagFilterLabel:'Фильтр сохранённых запросов по тегу',sortNewest:'Сначала новые',sortOldest:'Сначала старые',sortAZ:'А–Я',libraryNoResults:'Сохранённые запросы не найдены.',editDetails:'Изменить детали',titleLabel:'Название сохранённого запроса',saveDetails:'Сохранить',cancelEdit:'Отмена',tagsLabel:'Теги (через запятую)',notesLabel:'Личная заметка',saveToLibrary:'В библиотеку',savedToLibrary:'Запрос сохранён в библиотеке.',alreadySaved:'Этот запрос уже есть в библиотеке.',removeFromLibrary:'Удалить',historyHeading:'История запросов',historyDescription:'Последние 20 запросов хранятся только в этом браузере.',historyEmpty:'Подготовленные запросы будут отображаться здесь.',historySearch:'Поиск по истории запросов...',historyNoResults:'В истории нет совпадений.',restorePrompt:'Восстановить',copyPrompt:'Скопировать запрос',promptCopied:'Запрос скопирован.',copyFailed:'Не удалось скопировать. Выделите и скопируйте запрос вручную.',deletePrompt:'Удалить',clearHistory:'Очистить историю',undoClearHistory:'Отменить очистку',historyCleared:'История запросов очищена.',historyRestored:'История запросов восстановлена.',historySaved:'Запрос добавлен в историю.',templateCount:count=>`Доступно примеров: ${count}`,selectedTemplateLabel:'Выбранный пример',templateEmpty:'По вашему запросу ничего не найдено.',resetFilters:'Сбросить фильтры',taskHelp:'Напишите одно предложение или вставьте черновые заметки. Результат можно доработать позже.',builderKicker:'ВАША ЗАДАЧА',builderHeading:'Начните с описания задачи',builderDescription:'Напишите своими словами, что нужно сделать. Дополнительные детали можно добавить при необходимости.',promptOptionsSummary:'Дополнительные настройки (необязательно)',templateHint:'Примеры необязательны. Выберите один, чтобы заполнить форму задачи.',
 task:'С чем вам нужна помощь?',
 template:'Примеры (необязательно)',
 searchHint:'Поиск примеров...',categoryLabel:'Фильтр примеров по категории',categories:{all:'Все категории',business:'Бизнес и маркетинг',writing:'Тексты и коммуникация',learning:'Обучение и исследования',technology:'Технологии и данные',career:'Карьера и продуктивность',lifestyle:'Путешествия и досуг',custom:'Мои шаблоны'},
@@ -66,7 +66,7 @@ copy:'Скопировать запрос',
 clear:'Очистить',
 ready:'Запрос подготовлен. Проверьте его и скопируйте в свой ИИ-помощник.',
 cleared:'Поля очищены.',
-empty:'Сначала опишите задачу.',
+empty:'Сначала опишите, с чем вам нужна помощь.',
 copied:'Запрос успешно скопирован!',
 copyError:'Выделите и скопируйте запрос вручную.',
 noPrompt:'Сначала подготовьте запрос.',
@@ -841,43 +841,43 @@ setLang(lang);
       task: 'Turn these meeting notes into a practical follow-up package:',
       missingGoal: 'No additional outcome specified.',
       requirements: 'Create: (1) a concise meeting recap, (2) confirmed decisions, (3) an action-item table with owner and deadline only when explicitly stated, (4) open questions and risks, and (5) a ready-to-edit follow-up email. Do not invent decisions, owners, dates or commitments. Mark missing details as “Not specified”. Keep the tone professional and the output easy to scan.',
-      ready: 'Follow-up prompt created below. Review it, then copy it into your AI assistant.',
-      privateReady: 'Follow-up prompt created without saving it to generation history.'
+      ready: 'Follow-up request created below. Review it, then copy it into your AI assistant.',
+      privateReady: 'Follow-up request created without saving it to request history.'
     },
     ru: {
       empty: 'Сначала добавьте заметки встречи.',
       task: 'Преобразуй эти заметки встречи в практический пакет дальнейших действий:',
       missingGoal: 'Дополнительный результат не указан.',
       requirements: 'Подготовь: (1) краткое резюме встречи, (2) подтверждённые решения, (3) таблицу задач с ответственными и сроками только если они прямо указаны, (4) открытые вопросы и риски, (5) черновик письма по итогам встречи. Не выдумывай решения, ответственных, даты или обязательства. Отмечай отсутствующие сведения как «Не указано». Используй деловой тон и удобную структуру.',
-      ready: 'Промпт создан ниже. Проверь его и скопируй в свой ИИ-помощник.',
-      privateReady: 'Промпт создан без сохранения в истории генераций.'
+      ready: 'Запрос подготовлен ниже. Проверь его и скопируй в свой ИИ-помощник.',
+      privateReady: 'Запрос подготовлен без сохранения в истории запросов.'
     }
   };
 
   const setWorkflowLanguage = () => {
     const ru = lang === 'ru';
     const t = ru ? {
-      heading: 'Создайте промпт по заметкам встречи', description: 'Подготовьте запрос для ИИ-помощника: резюме, подтверждённые решения, задачи и черновик письма по итогам встречи.',
+      heading: 'Подготовьте запрос по заметкам встречи', description: 'Составьте запрос для ИИ-помощника: резюме, подтверждённые решения, задачи и черновик письма по итогам встречи.',
       notes: 'Добавьте заметки встречи',
       notesHint: 'Черновые заметки, решения, вопросы и следующие шаги...',
       audience: 'Кому отправить итоги?',
       audienceHint: 'Например: команда проекта и заказчик',
       goal: 'Какой следующий результат нужен? (необязательно)',
       goalHint: 'Например: согласовать объём и начать пилот',
-      privacy: 'Заметки остаются в этом браузере. По умолчанию созданный промпт сохраняется в локальной истории генераций. Запрос к ИИ не отправляется.',
+      privacy: 'Заметки остаются в этом браузере. Подготовленный запрос сохраняется в локальной истории запросов. В ИИ-модель ничего не отправляется.',
       privateChoice: 'Не сохранять этот промпт в истории генераций',
-      button: 'Создать промпт для итогов встречи'
+      button: 'Подготовить запрос для итогов встречи'
     } : {
-      heading: 'Create a follow-up prompt from meeting notes', description: 'Build a prompt for your AI assistant to produce a recap, confirmed decisions, action items and a follow-up email draft.',
+      heading: 'Prepare a follow-up request from meeting notes', description: 'Create a request for your AI assistant to produce a recap, confirmed decisions, action items and a follow-up email draft.',
       notes: 'Paste your meeting notes',
       notesHint: 'Raw notes, decisions, questions and next steps...',
       audience: 'Who should receive the follow-up?',
       audienceHint: 'e.g. Project team and client',
       goal: 'What should happen next? (optional)',
       goalHint: 'e.g. Confirm scope and start the pilot',
-      privacy: 'Your notes stay in this browser. By default, the generated prompt is saved in local generation history. No AI request is sent.',
+      privacy: 'Your notes stay in this browser. The prepared request is saved in local request history. Nothing is sent to an AI model.',
       privateChoice: 'Do not save this prompt to generation history',
-      button: 'Build follow-up prompt'
+      button: 'Prepare meeting follow-up request'
     };
     document.getElementById('workflowHeading').textContent = t.heading;
     document.getElementById('workflowDescription').textContent = t.description;
