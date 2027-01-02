@@ -743,11 +743,11 @@ test('home screen puts the real task form first and explains local-only prompt g
   await expect(page.locator('#builderHeading')).toHaveText('Start with your task');
   await expect(page.locator('#task')).toBeVisible();
   await expect(page.locator('#generateBtn')).toBeVisible();
-  await expect(page.locator('#gettingStartedNote')).toContainText('does not send them to an AI model');
+  await expect(page.locator('#capabilityNote')).toContainText('does not send them to an AI model');
   await page.locator('#ruBtn').click();
   await expect(page.locator('#builderHeading')).toHaveText('Начните с описания задачи');
   await expect(page.locator('#taskLabel')).toHaveText('Что должен сделать искусственный интеллект?');
-  await expect(page.locator('#gettingStartedNote')).toContainText('не отправляет их в ИИ-модель');
+  await expect(page.locator('#capabilityNote')).toContainText('не отправляет их в ИИ-модель');
 });
 
 test('task-first screen fits a narrow mobile viewport without redundant onboarding', async ({ page }) => {
