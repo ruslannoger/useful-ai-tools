@@ -466,6 +466,26 @@ test('saves a generated prompt to the personal library and restores it after rel
   await expect(page.locator('#savedPromptEmpty')).toBeVisible();
 });
 
+test('saved prompts remain restorable after they leave the recent generation history', async ({ page }) => {
+  await page.locator('#task').fill('Original client response');
+  await page.locator('#audience').fill('Customer');
+  await page.locator('#generateBtn').click();
+  await page.locator('.history-item [data-action="save"]').click();
+
+  for (let index = 1; index <= 20; index += 1) {
+    await page.locator('#task').fill(`New task ${index}`);
+    await page.locator('#generateBtn').click();
+  }
+
+  await expect(page.locator('#historyList')).not.toContainText('Original client response');
+  await expect(page.locator('.saved-prompt-item')).toHaveCount(1);
+  await page.locator('.saved-prompt-item [data-action="restore-saved"]').click();
+
+  await expect(page.locator('#task')).toHaveValue('Original client response');
+  await expect(page.locator('#audience')).toHaveValue('Customer');
+  await expect(page.locator('#result')).toHaveValue(/Original client response/);
+});
+
 test('prevents duplicate prompts in the personal library and localizes the section', async ({ page }) => {
   await page.locator('#task').fill('Draft a project update');
   await page.locator('#generateBtn').click();
