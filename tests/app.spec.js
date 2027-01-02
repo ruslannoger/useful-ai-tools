@@ -805,7 +805,7 @@ test('main page presents the task-first builder before templates and optional me
   await expect(page.locator('#meetingGenerateBtn')).toBeVisible();
   await expect(page.locator('#task')).toBeVisible();
   await expect(page.locator('#promptOptionsSummary')).toContainText('Add optional details');
-  await expect(page.locator('.getting-started-steps')).toBeHidden();
+  await expect(page.locator('.getting-started-steps')).toHaveCount(0);
   await page.setViewportSize({ width: 320, height: 740 });
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
