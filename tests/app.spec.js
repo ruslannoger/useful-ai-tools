@@ -738,26 +738,23 @@ test('private meeting prompt option and privacy explanation are localized', asyn
 });
 
 
-test('first-run guide explains the three-step workflow and local-only behavior in English and Russian', async ({ page }) => {
-  await expect(page.locator('#gettingStartedHeading')).toHaveText('From task to a ready-to-use prompt');
-  await expect(page.locator('.getting-started-steps')).toBeHidden();
-  await expect(page.locator('#templateCards')).toBeVisible();
-  await expect(page.locator('#builderHeading')).toBeVisible();
-  await expect(page.locator('#gettingStartedStep1Link')).toHaveAttribute('href', '#meetingNotes');
-  await expect(page.locator('#gettingStartedStep2Link')).toHaveAttribute('href', '#task');
-  await expect(page.locator('#gettingStartedStep3Link')).toHaveAttribute('href', '#generateBtn');
+test('home screen puts the real task form first and explains local-only prompt generation', async ({ page }) => {
+  await expect(page.locator('.getting-started')).toHaveCount(0);
+  await expect(page.locator('#builderHeading')).toHaveText('Start with your task');
+  await expect(page.locator('#task')).toBeVisible();
+  await expect(page.locator('#generateBtn')).toBeVisible();
   await expect(page.locator('#gettingStartedNote')).toContainText('does not send them to an AI model');
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#gettingStartedHeading')).toHaveText('От задачи к готовому промпту');
-  await expect(page.locator('#gettingStartedStep1Link')).toHaveText('Промпт для итогов встречи');
-  await expect(page.locator('#gettingStartedStep2Title')).toHaveText('Добавьте контекст');
+  await expect(page.locator('#builderHeading')).toHaveText('Начните с описания задачи');
+  await expect(page.locator('#taskLabel')).toHaveText('Что должен сделать искусственный интеллект?');
   await expect(page.locator('#gettingStartedNote')).toContainText('не отправляет их в ИИ-модель');
 });
 
-test('first-run guide remains readable on a narrow mobile viewport', async ({ page }) => {
+test('task-first screen fits a narrow mobile viewport without redundant onboarding', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.reload();
-  await expect(page.locator('.getting-started-steps li')).toHaveCount(3);
+  await expect(page.locator('.getting-started')).toHaveCount(0);
+  await expect(page.locator('#task')).toBeVisible();
   const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth }));
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
 });
@@ -818,7 +815,16 @@ test('main page presents the task-first builder before templates and optional me
 });
 
 
-test('getting started links directly to the meeting follow-up workflow', async ({ page }) => { const link = page.locator('#gettingStartedStep1Link'); await expect(link).toHaveAttribute('href', '#meetingNotes'); await expect(link).toHaveText('Try meeting follow-up'); await page.locator('#ruBtn').click(); await expect(link).toHaveAttribute('href', '#meetingNotes'); await expect(link).toHaveText('Промпт для итогов встречи'); });
+test('meeting follow-up remains an optional secondary workflow', async ({ page }) => {
+  await expect(page.locator('#meetingNotes')).toBeVisible();
+  await expect(page.locator('#builderHeading')).toBeVisible();
+  const order = await page.evaluate(() => {
+    const builder = document.querySelector('.builder-section');
+    const meeting = document.querySelector('.workflow-section');
+    return builder.compareDocumentPosition(meeting) & Node.DOCUMENT_POSITION_FOLLOWING;
+  });
+  expect(order).toBeTruthy();
+});
 
 test('advanced template controls stay collapsed until requested', async ({ page }) => {
   await expect(page.locator('.category-options')).not.toHaveAttribute('open', '');
