@@ -100,7 +100,7 @@ test('applies collection limits and restores imported data after reload', async 
   const backup = {
     app:'Useful AI Tools', schemaVersion:1, exportedAt:'2027-01-01T00:00:00.000Z',
     data:{
-      favorites:['business','unknown-template'],
+      favorites:['business','decision','unknown-template'],
       customTemplates:Array.from({length:101},(_,index)=>({
         id:`custom-${index}`,name:`Custom ${index}`,
         data:{task:'A task',audience:'Readers',tone:'Professional',format:'Short summary',extra:''}
@@ -120,7 +120,7 @@ test('applies collection limits and restores imported data after reload', async 
     history:JSON.parse(localStorage.getItem('useful-ai-tools-generation-history-v1')),
     library:JSON.parse(localStorage.getItem('useful-ai-tools-saved-prompts-v1'))
   }));
-  expect(restored.favorites).toEqual(['business']);
+  expect(restored.favorites).toEqual(['business','decision']);
   expect(restored.custom).toHaveLength(100);
   expect(restored.history).toHaveLength(20);
   expect(restored.library).toHaveLength(100);
