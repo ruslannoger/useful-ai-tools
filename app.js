@@ -355,14 +355,25 @@ function renderHistory(){
 }
 async function copyWorkspacePrompt(prompt){
  const status=document.getElementById('status');
+ let temporary=null;
  try{
   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(prompt);}
   else{
-   const temporary=document.createElement('textarea');temporary.value=prompt;temporary.setAttribute('readonly','');temporary.style.position='fixed';temporary.style.opacity='0';document.body.append(temporary);temporary.select();
-   const copied=document.execCommand('copy');temporary.remove();if(!copied)throw new Error('Clipboard unavailable');
+   temporary=document.createElement('textarea');
+   temporary.value=prompt;
+   temporary.setAttribute('readonly','');
+   temporary.className='clipboard-fallback-input';
+   document.body.append(temporary);
+   temporary.select();
+   const copied=document.execCommand('copy');
+   if(!copied)throw new Error('Clipboard unavailable');
   }
   status.textContent=translations[lang].promptCopied;
- }catch(error){status.textContent=translations[lang].copyFailed;}
+ }catch(error){
+  status.textContent=translations[lang].copyFailed;
+ }finally{
+  temporary?.remove();
+ }
 }
 function restorePromptEntry(entry){
  if(!entry)return;
