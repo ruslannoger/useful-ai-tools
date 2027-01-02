@@ -35,12 +35,12 @@ test('generates a structured prompt from user input', async ({ page }) => {
   await expect(result).toHaveValue(/Create a launch plan/);
   await expect(result).toHaveValue(/Small business owners/);
   await expect(result).toHaveValue(/Keep the budget under 500 EUR/);
-  await expect(page.locator('#status')).toContainText('Prompt generated');
+  await expect(page.locator('#status')).toContainText('Request prepared');
 });
 
 test('does not generate an empty prompt', async ({ page }) => {
   await page.locator('#generateBtn').click();
-  await expect(page.locator('#status')).toContainText('Please describe your task first.');
+  await expect(page.locator('#status')).toContainText('Describe what you need help with first.');
   await expect(page.locator('#result')).toHaveValue('');
 });
 
@@ -302,10 +302,10 @@ test('skip link is available and targets main content', async ({ page }) => {
   await expect(page.locator('#mainContent')).toBeFocused();
 });
 test('all form controls have accessible names and status regions are announced', async ({ page }) => {
-  for (const label of ['Search templates...','Name your custom template','What do you want AI to do?','Who is the result for?','Choose the tone','Desired output format','Additional requirements','Your generated prompt']) {
+  for (const label of ['Search examples...','Name your custom template','What do you need help with?','Who is the result for?','Choose the tone','Desired output format','Additional requirements','Ready-to-use request for your AI assistant']) {
     await expect(page.getByLabel(label)).toBeVisible();
   }
-  await expect(page.locator('#templateCatalogSummary')).toHaveAccessibleName('Browse templates (optional)');
+  await expect(page.locator('#templateCatalogSummary')).toHaveAccessibleName('Browse examples (optional)');
   for (const selector of ['#enBtn','#ruBtn','#saveTemplateBtn','#deleteTemplateBtn','#generateBtn','#copyBtn','#clearBtn']) {
     await expect(page.locator(selector)).toBeVisible();
   }
@@ -355,24 +355,24 @@ test('deleting a custom template rolls back both stored records when a write fai
 
 
 test('template discovery shows result counts and a recoverable empty state', async ({ page }) => {
-  await expect(page.locator('#templateCount')).toHaveText('21 templates available');
+  await expect(page.locator('#templateCount')).toHaveText('21 examples available');
   await page.locator('#templateSearch').fill('no matching template');
-  await expect(page.locator('#templateCount')).toHaveText('0 templates available');
+  await expect(page.locator('#templateCount')).toHaveText('0 examples available');
   await expect(page.locator('#templateEmpty')).toBeVisible();
   await expect(page.locator('#resetTemplateFilters')).toBeVisible();
   await page.locator('#resetTemplateFilters').click();
-  await expect(page.locator('#templateCount')).toHaveText('21 templates available');
+  await expect(page.locator('#templateCount')).toHaveText('21 examples available');
   await expect(page.locator('#templateEmpty')).toBeHidden();
 });
 
 test('template result feedback is localized and reset clears category and favorites filters', async ({ page }) => {
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#templateCount')).toHaveText('Доступно шаблонов: 21');
+  await expect(page.locator('#templateCount')).toHaveText('Доступно примеров: 21');
   await page.locator('.category-chip[data-category="technology"]').click();
   await page.locator('#favoritesOnly').check();
   await expect(page.locator('#templateEmpty')).toBeVisible();
   await page.locator('#resetTemplateFilters').click();
-  await expect(page.locator('#templateCount')).toHaveText('Доступно шаблонов: 21');
+  await expect(page.locator('#templateCount')).toHaveText('Доступно примеров: 21');
   await expect(page.locator('.category-chip[data-category="all"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#favoritesOnly')).not.toBeChecked();
 });
@@ -419,11 +419,11 @@ test('generation history is localized and can be cleared', async ({ page }) => {
   await page.locator('#task').fill('Create a project plan');
   await page.locator('#generateBtn').click();
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#historyHeading')).toHaveText('История генераций');
+  await expect(page.locator('#historyHeading')).toHaveText('История запросов');
   await expect(page.locator('#clearHistoryBtn')).toHaveText('Очистить историю');
   await page.locator('#clearHistoryBtn').click();
   await expect(page.locator('#historyEmpty')).toBeVisible();
-  await expect(page.locator('#status')).toContainText('История генераций очищена');
+  await expect(page.locator('#status')).toContainText('История запросов очищена');
 });
 
 test('clearing generation history can be undone without losing entries', async ({ page }) => {
@@ -506,7 +506,7 @@ test('prevents duplicate prompts in the personal library and localizes the secti
   await expect(page.locator('.saved-prompt-item')).toHaveCount(1);
   await expect(page.locator('#status')).toContainText('already in your library');
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#libraryHeading')).toHaveText('Сохранённые промпты');
+  await expect(page.locator('#libraryHeading')).toHaveText('Сохранённые запросы');
   await expect(page.locator('.history-item [data-action="save"]')).toHaveText('В библиотеку');
 });
 
@@ -545,7 +545,7 @@ test('saved library can search, sort, and edit tags and notes in both languages'
   await page.reload();
   await expect(page.locator('.saved-prompt-item').filter({ hasText: 'Review this next week.' })).toHaveCount(1);
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#savedPromptSearch')).toHaveAttribute('placeholder', 'Поиск по сохранённым промптам...');
+  await expect(page.locator('#savedPromptSearch')).toHaveAttribute('placeholder', 'Поиск по сохранённым запросам...');
   await expect(page.locator('.saved-prompt-item').first().locator('[data-action="edit-saved"]')).toHaveText('Изменить детали');
 });
 
@@ -576,14 +576,14 @@ test('copies prompts directly from generation history and the saved library', as
   await expect.poll(() => page.evaluate(() => window.__clipboardFallbackClass)).toBe('clipboard-fallback-input');
   await expect.poll(() => page.evaluate(() => window.__clipboardFallbackWasPositioned)).toBe(true);
   await expect(page.locator('.clipboard-fallback-input')).toHaveCount(0);
-  await expect(page.locator('#status')).toHaveText('Prompt copied to clipboard.');
+  await expect(page.locator('#status')).toHaveText('Request copied to clipboard.');
   await page.locator('.history-item [data-action="save"]').click();
   await page.locator('.saved-prompt-item [data-action="copy-saved"]').click();
   await expect.poll(() => page.evaluate(() => window.__copiedPrompt)).toBe(generated);
   await page.locator('#ruBtn').click();
-  await expect(page.locator('.saved-prompt-item [data-action="copy-saved"]')).toHaveText('Скопировать промпт');
+  await expect(page.locator('.saved-prompt-item [data-action="copy-saved"]')).toHaveText('Скопировать запрос');
   await page.locator('.saved-prompt-item [data-action="copy-saved"]').click();
-  await expect(page.locator('#status')).toHaveText('Промпт скопирован.');
+  await expect(page.locator('#status')).toHaveText('Запрос скопирован.');
 });
 
 
@@ -619,7 +619,7 @@ test('saved library filters entries by tag and keeps the filter localized', asyn
   await expect(page.locator('.saved-prompt-item')).toHaveCount(1);
   await expect(page.locator('.saved-prompt-item')).toContainText('Prepare a launch plan');
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#savedPromptTagFilter')).toHaveAttribute('aria-label', 'Фильтр сохранённых промптов по тегу');
+  await expect(page.locator('#savedPromptTagFilter')).toHaveAttribute('aria-label', 'Фильтр сохранённых запросов по тегу');
   await expect(page.locator('#savedPromptTagFilter option').first()).toHaveText('Все теги');
   await page.locator('#savedPromptTagFilter').selectOption('');
   await expect(page.locator('.saved-prompt-item')).toHaveCount(2);
@@ -939,10 +939,10 @@ test('template catalog stays collapsed until explicitly opened', async ({ page }
   await page.locator('#templateCatalogSummary').click();
   await expect(page.locator('#templateCatalog')).toHaveAttribute('open', '');
   await expect(page.locator('#templateCards')).toBeVisible();
-  await expect(page.locator('#templateCount')).toHaveText('21 templates available');
+  await expect(page.locator('#templateCount')).toHaveText('21 examples available');
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#templateCatalogSummary')).toHaveText('Шаблоны (необязательно)');
-  await expect(page.locator('#templateCatalogSummary')).toHaveAccessibleName('Шаблоны (необязательно)');
+  await expect(page.locator('#templateCatalogSummary')).toHaveText('Примеры (необязательно)');
+  await expect(page.locator('#templateCatalogSummary')).toHaveAccessibleName('Примеры (необязательно)');
 });
 
 test('chosen interface language is remembered after reload', async ({ page }) => {
@@ -974,7 +974,7 @@ test('primary task entry starts simple and optional details stay collapsed', asy
   await page.locator('#task').fill('Write a polite reply to a customer asking for a refund.');
   await page.locator('#generateBtn').click();
   await expect(page.locator('#result')).toHaveValue(/polite reply to a customer/);
-  await expect(page.locator('#status')).toContainText('Prompt generated');
+  await expect(page.locator('#status')).toContainText('Request prepared');
 });
 
 test('optional prompt details can be expanded on demand and are localized', async ({ page }) => {
@@ -1048,5 +1048,5 @@ test('saved prompt titles can be edited, searched, sorted and remain after reloa
   await expect(page.locator('.saved-prompt-item h3')).toHaveText('Q1 leadership review');
   await page.locator('#ruBtn').click();
   await page.locator('.saved-prompt-item [data-action="edit-saved"]').click();
-  await expect(page.locator('.saved-prompt-editor label').first()).toContainText('Название сохранённого промпта');
+  await expect(page.locator('.saved-prompt-editor label').first()).toContainText('Название сохранённого запроса');
 });
