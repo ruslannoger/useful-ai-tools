@@ -1066,3 +1066,57 @@ test('saved prompt titles can be edited, searched, sorted and remain after reloa
   await page.locator('.saved-prompt-item [data-action="edit-saved"]').click();
   await expect(page.locator('.saved-prompt-editor label').first()).toContainText('Название сохранённого запроса');
 });
+
+
+
+test('rejects oversized backup fields and duplicate record IDs without replacing existing data', async ({ page }) => {
+  const existingEntry = {
+    id: 'existing-history', prompt: 'Existing safe prompt', task: 'Existing safe task',
+    audience: 'General audience', tone: 'Professional', format: 'Step-by-step guide',
+    extra: '', createdAt: 1700000000000
+  };
+  await page.evaluate(entry => {
+    localStorage.setItem('useful-ai-tools-generation-history-v1', JSON.stringify([entry]));
+  }, existingEntry);
+  await page.reload();
+
+  const invalidBackups = [
+    {
+      app: 'Useful AI Tools', schemaVersion: 1,
+      data: { favorites: [], customTemplates: [], history: [{ ...existingEntry, prompt: 'x'.repeat(50001) }], library: [] }
+    },
+    {
+      app: 'Useful AI Tools', schemaVersion: 1,
+      data: { favorites: [], customTemplates: [], history: [existingEntry, { ...existingEntry, task: 'Duplicate ID' }], library: [] }
+    }
+  ];
+
+  for (const [index, backup] of invalidBackups.entries()) {
+    await page.locator('#importDataFile').setInputFiles({
+      name: `invalid-backup-${index}.json`,
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(backup))
+    });
+    await expect(page.locator('#backupStatus')).toContainText('Import failed');
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('useful-ai-tools-generation-history-v1'))[0].id)).toBe('existing-history');
+  }
+  await expect(page.locator('.history-item')).toContainText('Existing safe task');
+});
+
+test('rejects backup arrays beyond the supported storage limits', async ({ page }) => {
+  const entry = {
+    id: 'history-entry', prompt: 'Prompt', task: 'Task', audience: '',
+    tone: 'Professional', format: 'Step-by-step guide', extra: '', createdAt: 1700000000000
+  };
+  const backup = {
+    app: 'Useful AI Tools', schemaVersion: 1,
+    data: { favorites: [], customTemplates: [], history: Array.from({ length: 21 }, (_, index) => ({ ...entry, id: `history-${index}` })), library: [] }
+  };
+  await page.locator('#importDataFile').setInputFiles({
+    name: 'over-limit-backup.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(backup))
+  });
+  await expect(page.locator('#backupStatus')).toContainText('Import failed');
+  expect(await page.evaluate(() => localStorage.getItem('useful-ai-tools-generation-history-v1'))).toBeNull();
+});
