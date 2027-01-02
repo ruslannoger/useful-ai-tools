@@ -200,6 +200,19 @@ let generationHistory=[];
 let savedPrompts=[];
 const HISTORY_LIMIT=20;
 const isValidTimestamp=value=>Number.isFinite(value)&&Number.isFinite(new Date(value).getTime());
+const validTones=new Set(Object.keys(toneValues));
+const validFormats=new Set(Object.keys(formatValues));
+function isValidPromptEntry(item){
+ if(!item||typeof item!=='object'||Array.isArray(item))return false;
+ const optionalString=(key,maxLength)=>item[key]===undefined||item[key]===null||(typeof item[key]==='string'&&item[key].length<=maxLength);
+ return typeof item.id==='string'&&item.id.length>0&&item.id.length<=120&&
+  typeof item.prompt==='string'&&item.prompt.length>0&&
+  typeof item.task==='string'&&typeof item.audience==='string'&&
+  validTones.has(item.tone)&&validFormats.has(item.format)&&
+  typeof item.extra==='string'&&isValidTimestamp(item.createdAt)&&
+  optionalString('templateId',100)&&optionalString('templateName',100)&&
+  optionalString('title',120)&&optionalString('tags',200)&&optionalString('notes',1000);
+}
 
 function readStored(key,fallback){
 try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw);}catch(e){return fallback;}
@@ -237,17 +250,11 @@ favorites=Array.isArray(savedFavorites)?[...new Set(savedFavorites.filter(id=>ty
 }
 function loadGenerationHistory(){
  const saved=readStored(STORAGE_KEYS.history,[]);
- generationHistory=Array.isArray(saved)?saved.filter(item=>
-  item&&typeof item.id==='string'&&typeof item.prompt==='string'&&item.prompt.length>0&&
-  typeof item.task==='string'&&typeof item.audience==='string'&&
-  ['Professional','Friendly','Creative','Academic','Simple and clear'].includes(item.tone)&&
-  ['Step-by-step guide','Detailed explanation','Bullet points','Table','Short summary'].includes(item.format)&&
-  typeof item.extra==='string'&&isValidTimestamp(item.createdAt)
- ).slice(0,HISTORY_LIMIT):[];
+ generationHistory=Array.isArray(saved)?saved.filter(isValidPromptEntry).slice(0,HISTORY_LIMIT):[];
 }
 function loadSavedPrompts(){
  const saved=readStored(STORAGE_KEYS.library,[]);
- savedPrompts=Array.isArray(saved)?saved.filter(item=>item&&typeof item.id==='string'&&typeof item.prompt==='string'&&item.prompt.length>0&&typeof item.task==='string'&&typeof item.audience==='string'&&['Professional','Friendly','Creative','Academic','Simple and clear'].includes(item.tone)&&['Step-by-step guide','Detailed explanation','Bullet points','Table','Short summary'].includes(item.format)&&typeof item.extra==='string'&&isValidTimestamp(item.createdAt)).slice(0,100):[];
+ savedPrompts=Array.isArray(saved)?saved.filter(isValidPromptEntry).slice(0,100):[];
 }
 function addToLibrary(id){
  const entry=generationHistory.find(item=>item.id===id);if(!entry)return;
@@ -687,8 +694,8 @@ setLang('en');
   const presets = ['business','social','learning','coding','resume','email','interview','research','presentation','meeting','marketing','product','customer','translation','data','travel','project','budget','productbrief','roadmap','decision'];
   const tones = ['Professional','Friendly','Creative','Academic','Simple and clear'];
   const formats = ['Step-by-step guide','Detailed explanation','Bullet points','Table','Short summary'];
-  const validEntry = item => item && typeof item.id === 'string' && typeof item.prompt === 'string' && item.prompt.length > 0 && typeof item.task === 'string' && typeof item.audience === 'string' && tones.includes(item.tone) && formats.includes(item.format) && typeof item.extra === 'string' && isValidTimestamp(item.createdAt);
-  const validCustom = item => item && typeof item.id === 'string' && item.id.startsWith('custom-') && typeof item.name === 'string' && item.name.trim().length > 0 && item.name.length <= 50 && item.data && typeof item.data.task === 'string' && item.data.task.trim().length > 0 && typeof item.data.audience === 'string' && tones.includes(item.data.tone) && formats.includes(item.data.format) && typeof item.data.extra === 'string';
+  const validEntry = isValidPromptEntry;
+  const validCustom = item => item && typeof item === 'object' && !Array.isArray(item) && typeof item.id === 'string' && item.id.startsWith('custom-') && item.id.length <= 100 && typeof item.name === 'string' && item.name.trim().length > 0 && item.name.length <= 50 && item.data && typeof item.data === 'object' && !Array.isArray(item.data) && typeof item.data.task === 'string' && item.data.task.trim().length > 0 && typeof item.data.audience === 'string' && tones.includes(item.data.tone) && formats.includes(item.data.format) && typeof item.data.extra === 'string';
   const text = (en, ru) => document.documentElement.lang === 'ru' ? ru : en;
   const status = document.getElementById('backupStatus');
   const exportButton = document.getElementById('exportDataBtn');
@@ -717,15 +724,19 @@ setLang('en');
     if (!backup || backup.app !== 'Useful AI Tools' || backup.schemaVersion !== 1 || !backup.data) return null;
     const d = backup.data;
     if (!Array.isArray(d.favorites) || !Array.isArray(d.customTemplates) || !Array.isArray(d.history) || !Array.isArray(d.library)) return null;
+    if (d.favorites.length > 121 || d.customTemplates.length > 100 || d.history.length > 20 || d.library.length > 100) return null;
     if (!d.customTemplates.every(validCustom) || !d.history.every(validEntry) || !d.library.every(validEntry)) return null;
+    const hasUniqueIds = entries => new Set(entries.map(item => item.id)).size === entries.length;
+    if (!hasUniqueIds(d.customTemplates) || !hasUniqueIds(d.history) || !hasUniqueIds(d.library)) return null;
     if (!d.favorites.every(id => typeof id === 'string')) return null;
-    const custom = d.customTemplates.slice(0, 100);
-    const validIds = new Set([...presets, ...custom.map(item => item.id)]);
+    const validIds = new Set([...presets, ...d.customTemplates.map(item => item.id)]);
+    const hasValidTemplateReference = item => !item.templateId || validIds.has(item.templateId);
+    if (!d.history.every(hasValidTemplateReference) || !d.library.every(hasValidTemplateReference)) return null;
     return {
       favorites: [...new Set(d.favorites.filter(id => validIds.has(id)))],
-      custom,
-      history: d.history.slice(0, 20),
-      library: d.library.slice(0, 100)
+      custom: d.customTemplates,
+      history: d.history,
+      library: d.library
     };
   };
   const writeBatch = entries => {
