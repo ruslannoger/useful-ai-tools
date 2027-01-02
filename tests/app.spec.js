@@ -688,7 +688,9 @@ test('private meeting prompt option and privacy explanation are localized', asyn
 
 test('first-run guide explains the three-step workflow and local-only behavior in English and Russian', async ({ page }) => {
   await expect(page.locator('#gettingStartedHeading')).toHaveText('From task to a ready-to-use prompt');
-  await expect(page.locator('.getting-started-steps li')).toHaveCount(3);
+  await expect(page.locator('.getting-started-steps')).toBeHidden();
+  await expect(page.locator('#templateCards')).toBeVisible();
+  await expect(page.locator('#builderHeading')).toBeVisible();
   await expect(page.locator('#gettingStartedStep1Link')).toHaveAttribute('href', '#templateSearch');
   await expect(page.locator('#gettingStartedStep2Link')).toHaveAttribute('href', '#task');
   await expect(page.locator('#gettingStartedStep3Link')).toHaveAttribute('href', '#generateBtn');
@@ -792,4 +794,20 @@ test('prompt readiness refreshes when restoring and clearing a history entry', a
   await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'missing');
   await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'optional');
   await expect(page.locator('#readinessExtra')).toHaveAttribute('data-state', 'optional');
+});
+
+
+test('main page presents the template catalog and prompt builder before the optional meeting workflow', async ({ page }) => {
+  const order = await page.locator('main > section').evaluateAll(nodes => nodes.map(node => node.className));
+  expect(order.indexOf('template-box')).toBeLessThan(order.indexOf('builder-section'));
+  expect(order.indexOf('builder-section')).toBeLessThan(order.indexOf('workflow-section'));
+  await expect(page.locator('#generateBtn')).toBeVisible();
+  await expect(page.locator('#meetingGenerateBtn')).toBeVisible();
+  await expect(page.locator('.getting-started-steps')).toBeHidden();
+  await page.setViewportSize({ width: 320, height: 740 });
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth
+  }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
 });
