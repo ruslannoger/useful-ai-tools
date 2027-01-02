@@ -1,5 +1,6 @@
 let lang='en';
 let activeTemplateCategory='all';
+let hasAppliedTemplate=false;
 let clearedHistorySnapshot=null;
 
 const translations={
@@ -347,6 +348,10 @@ async function copyWorkspacePrompt(prompt){
 }
 function restorePromptEntry(entry){
  if(!entry)return;
+ const templateId=typeof entry.templateId==='string'&&[...document.getElementById('templateSelect').options].some(option=>option.value===entry.templateId)?entry.templateId:'';
+ hasAppliedTemplate=Boolean(templateId);
+ if(templateId)document.getElementById('templateSelect').value=templateId;
+ renderTemplateCards();refreshTemplateControls();
  document.getElementById('promptOptions')?.setAttribute('open','');
  document.getElementById('task').value=entry.task;
  document.getElementById('audience').value=entry.audience;
@@ -392,13 +397,14 @@ const id=selectedTemplateId();
 const t=translations[lang];
 const favoriteButton=document.getElementById('favoriteBtn');
 if(favoriteButton){
-const favorite=isFavorite(id);
+favoriteButton.disabled=!hasAppliedTemplate;
+const favorite=hasAppliedTemplate&&isFavorite(id);
 favoriteButton.textContent=favorite?t.favoriteRemove:t.favoriteAdd;
 favoriteButton.setAttribute('aria-pressed',String(favorite));
 }
 const custom=customTemplates.some(item=>item.id===id);
 const deleteButton=document.getElementById('deleteTemplateBtn');
-if(deleteButton)deleteButton.disabled=!custom;
+if(deleteButton)deleteButton.disabled=!hasAppliedTemplate||!custom;
 }
 function rebuildTemplateOptions(){
 const select=document.getElementById('templateSelect');
@@ -413,6 +419,7 @@ if([...select.options].some(option=>option.value===current))select.value=current
 filterTemplates();refreshTemplateControls();
 }
 function toggleFavorite(){
+if(!hasAppliedTemplate)return;
 const id=selectedTemplateId();
 const previous=favorites;
 const next=isFavorite(id)?favorites.filter(value=>value!==id):[...favorites,id];
@@ -430,8 +437,8 @@ const data={task:document.getElementById('task').value.trim(),audience:document.
 if(!data.task){document.getElementById('templateStatus').textContent=translations[lang].empty;document.getElementById('task').focus();return;}
 customTemplates.push({id,name,data});
 if(!writeStored(STORAGE_KEYS.custom,customTemplates)){customTemplates.pop();document.getElementById('templateStatus').textContent=t.storageError;return;}
-rebuildTemplateOptions();document.getElementById('templateSelect').value=id;document.getElementById('customName').value='';
-refreshTemplateControls();document.getElementById('templateStatus').textContent=t.savedCustom;
+rebuildTemplateOptions();document.getElementById('templateSelect').value=id;hasAppliedTemplate=true;document.getElementById('customName').value='';
+renderTemplateCards();refreshTemplateControls();document.getElementById('templateStatus').textContent=t.savedCustom;
 }
 function deleteCustomTemplate(){
 const id=selectedTemplateId();
@@ -448,6 +455,7 @@ return;
 }
 customTemplates=nextCustom;
 favorites=nextFavorites;
+hasAppliedTemplate=false;
 document.getElementById('templateSelect').value='business';rebuildTemplateOptions();
 document.getElementById('templateStatus').textContent=translations[lang].deletedCustom;
 }
@@ -482,7 +490,7 @@ function renderTemplateCards(){
 const container=document.getElementById('templateCards');
 if(!container)return;
 const select=document.getElementById('templateSelect');
-const selected=selectedTemplateId();
+const selected=hasAppliedTemplate?selectedTemplateId():'';
 container.replaceChildren();
 [...select.options].filter(option=>!option.hidden).forEach(option=>{
 const id=option.value;
@@ -501,7 +509,7 @@ card.append(title,tag,description);
 if(isFavorite(id)){const star=document.createElement('span');star.className='template-card-favorite';star.textContent='★';star.setAttribute('aria-label',lang==='ru'?'В избранном':'Favorite');card.append(star);}
 container.append(card);
 });
-const selectedOption=[...select.options].find(option=>option.value===selected);
+const selectedOption=hasAppliedTemplate?[...select.options].find(option=>option.value===selected):null;
 const selectedCustom=customTemplates.find(item=>item.id===selected);
 const selectedData=selectedCustom?selectedCustom.data:promptTemplates[selected]?.[lang];
 const preview=document.getElementById('selectedTemplatePreview');
@@ -516,6 +524,7 @@ if(empty)empty.hidden=container.children.length>0;
 }
 
 function applyTemplate(){
+hasAppliedTemplate=true;
 document.getElementById('promptOptions')?.setAttribute('open','');
 const id=selectedTemplateId();
 const custom=customTemplates.find(item=>item.id===id);
@@ -526,6 +535,7 @@ document.getElementById('tone').value=preset.tone;
 document.getElementById('format').value=preset.format;
 document.getElementById('extra').value=preset.extra;
 refreshTemplateControls();
+renderTemplateCards();
 }
 
 function generate(saveToHistory=true){
@@ -557,8 +567,8 @@ ${extra}
 ${t.instruction}`;
 
 document.getElementById('result').value=prompt;
- const selectedId=selectedTemplateId();
- const selectedOption=document.querySelector('#templateSelect option:checked');
+ const selectedId=hasAppliedTemplate?selectedTemplateId():'';
+ const selectedOption=hasAppliedTemplate?document.querySelector('#templateSelect option:checked'):null;
  const entry={id:`history-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,prompt,task,audience,tone,format,extra,templateId:selectedId,templateName:selectedOption?.textContent||'',createdAt:Date.now()};
  if(saveToHistory){
   const saved=saveGenerationHistory(entry);
@@ -590,6 +600,8 @@ document.getElementById('status').textContent=t.copyError;
 }
 
 function clearAll(){
+hasAppliedTemplate=false;
+renderTemplateCards();refreshTemplateControls();
 document.getElementById('task').value='';
 document.getElementById('audience').value='';
 document.getElementById('extra').value='';
