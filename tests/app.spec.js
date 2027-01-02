@@ -652,7 +652,7 @@ test('meeting follow-up workflow is bilingual and validates empty notes', async 
   await expect(page.locator('#meetingNotes')).toBeFocused();
 
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#workflowHeading')).toHaveText('Превратите заметки встречи в план действий');
+  await expect(page.locator('#workflowHeading')).toHaveText('Создайте промпт по заметкам встречи');
   await expect(page.locator('#meetingGenerateBtn')).toHaveText('Создать промпт для итогов встречи');
   await page.locator('#meetingNotes').fill('Обсудили запуск пилота. Анна уточнит сроки до пятницы.');
   await page.locator('#meetingGenerateBtn').click();
@@ -703,13 +703,13 @@ test('first-run guide explains the three-step workflow and local-only behavior i
   await expect(page.locator('.getting-started-steps')).toBeHidden();
   await expect(page.locator('#templateCards')).toBeVisible();
   await expect(page.locator('#builderHeading')).toBeVisible();
-  await expect(page.locator('#gettingStartedStep1Link')).toHaveAttribute('href', '#templateSearch');
+  await expect(page.locator('#gettingStartedStep1Link')).toHaveAttribute('href', '#meetingNotes');
   await expect(page.locator('#gettingStartedStep2Link')).toHaveAttribute('href', '#task');
   await expect(page.locator('#gettingStartedStep3Link')).toHaveAttribute('href', '#generateBtn');
   await expect(page.locator('#gettingStartedNote')).toContainText('does not send them to an AI model');
   await page.locator('#ruBtn').click();
   await expect(page.locator('#gettingStartedHeading')).toHaveText('От задачи к готовому промпту');
-  await expect(page.locator('#gettingStartedStep1Link')).toHaveText('Посмотреть шаблоны');
+  await expect(page.locator('#gettingStartedStep1Link')).toHaveText('Промпт для итогов встречи');
   await expect(page.locator('#gettingStartedStep2Title')).toHaveText('Добавьте контекст');
   await expect(page.locator('#gettingStartedNote')).toContainText('не отправляет их в ИИ-модель');
 });
@@ -824,6 +824,8 @@ test('main page presents the template catalog and prompt builder before the opti
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
 });
 
+
+test('getting started links directly to the meeting follow-up workflow', async ({ page }) => { const link = page.locator('#gettingStartedStep1Link'); await expect(link).toHaveAttribute('href', '#meetingNotes'); await expect(link).toHaveText('Try meeting follow-up'); await page.locator('#ruBtn').click(); await expect(link).toHaveAttribute('href', '#meetingNotes'); await expect(link).toHaveText('Промпт для итогов встречи'); });
 
 test('advanced template controls stay collapsed until requested', async ({ page }) => {
   await expect(page.locator('.category-options')).not.toHaveAttribute('open', '');
