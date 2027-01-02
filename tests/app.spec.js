@@ -5,15 +5,21 @@ test.beforeEach(async ({ page }, testInfo) => {
   await page.evaluate(() => localStorage.clear());
   await page.reload();
 
-  // Most existing regression tests exercise secondary controls; expand them in setup.
+  // Keep the first screen simple; open secondary areas only in tests that exercise them.
   const keepSimple = new Set([
     'primary task entry starts simple and optional details stay collapsed',
-    'optional prompt details can be expanded on demand and are localized'
+    'optional prompt details can be expanded on demand and are localized',
+    'home screen puts the real task form first and explains local-only prompt generation',
+    'task-first screen fits a narrow mobile viewport without redundant onboarding',
+    'template catalog stays collapsed until explicitly opened'
   ]);
+  if (!keepSimple.has(testInfo.title)) {
+    await page.locator('#templateCatalogSummary').click();
+  }
   if (!keepSimple.has(testInfo.title)) {
     await page.locator('#promptOptionsSummary').click();
   }
-  if (testInfo.title !== 'advanced template controls stay collapsed until requested') {
+  if (!keepSimple.has(testInfo.title) && testInfo.title !== 'advanced template controls stay collapsed until requested') {
     await page.locator('#categoryOptionsSummary').click();
     await page.locator('#templateToolsSummary').click();
   }
@@ -162,6 +168,7 @@ test('favorites persist after reload', async ({ page }) => {
   await expect(page.locator('#favoriteBtn')).toContainText('Remove from favorites');
 
   await page.reload();
+  await page.locator('#templateCatalogSummary').click();
   await page.locator('#templateToolsSummary').click();
   await page.locator('#favoritesOnly').check();
   await expect(page.locator('#templateSelect option[value="email"]')).toHaveJSProperty('hidden', false);
@@ -176,6 +183,7 @@ test('custom templates persist and can be deleted', async ({ page }) => {
 
   await expect(page.locator('#templateSelect')).toHaveValue(/^custom-/);
   await page.reload();
+  await page.locator('#templateCatalogSummary').click();
   await page.locator('#templateToolsSummary').click();
   await expect(page.locator('#templateSelect option', { hasText: 'Weekly update' })).toHaveCount(1);
 
@@ -234,8 +242,6 @@ test('skip link and primary controls can be reached and activated with the keybo
 });
 
 test('custom template name input has an explicit accessible label', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#templateToolsSummary').click();
   const nameInput = page.getByLabel('Name your custom template');
   await expect(nameInput).toBeVisible();
   await nameInput.fill('Accessible template');
@@ -267,6 +273,7 @@ test('custom template favorites persist after reload', async ({ page }) => {
   await expect(page.locator('#favoriteBtn')).toContainText('Remove from favorites');
 
   await page.reload();
+  await page.locator('#templateCatalogSummary').click();
   await page.locator('#templateToolsSummary').click();
   await page.locator('#favoritesOnly').check();
   await expect(page.locator(`#templateSelect option[value="${customValue}"]`)).toHaveJSProperty('hidden', false);
@@ -295,9 +302,10 @@ test('skip link is available and targets main content', async ({ page }) => {
   await expect(page.locator('#mainContent')).toBeFocused();
 });
 test('all form controls have accessible names and status regions are announced', async ({ page }) => {
-  for (const label of ['Browse templates (optional)','Search templates...','Name your custom template','What do you want AI to do?','Who is the result for?','Choose the tone','Desired output format','Additional requirements','Your generated prompt']) {
+  for (const label of ['Search templates...','Name your custom template','What do you want AI to do?','Who is the result for?','Choose the tone','Desired output format','Additional requirements','Your generated prompt']) {
     await expect(page.getByLabel(label)).toBeVisible();
   }
+  await expect(page.locator('#templateCatalogSummary')).toHaveAccessibleName('Browse templates (optional)');
   for (const selector of ['#enBtn','#ruBtn','#saveTemplateBtn','#deleteTemplateBtn','#generateBtn','#copyBtn','#clearBtn']) {
     await expect(page.locator(selector)).toBeVisible();
   }
@@ -338,6 +346,7 @@ test('deleting a custom template rolls back both stored records when a write fai
   await expect(page.locator('#templateStatus')).toContainText('Browser storage is unavailable');
   await expect(page.locator('#templateSelect option').filter({ hasText: 'Rollback template' })).toHaveCount(1);
   await page.reload();
+  await page.locator('#templateCatalogSummary').click();
   await page.locator('#templateToolsSummary').click();
   await expect(page.locator('#templateSelect option').filter({ hasText: 'Rollback template' })).toHaveCount(1);
   await page.locator('#templateSelect').selectOption(customValue);
@@ -898,6 +907,39 @@ test('manual task entry does not imply a template was selected', async ({ page }
   const latest = await page.evaluate(() => JSON.parse(localStorage.getItem('useful-ai-tools-generation-history-v1'))[0]);
   expect(latest.templateId).toBe('');
   expect(latest.templateName).toBe('');
+});
+
+test('template catalog stays collapsed until explicitly opened', async ({ page }) => {
+  await expect(page.locator('#templateCatalog')).not.toHaveAttribute('open', '');
+  await expect(page.locator('#templateCards')).toBeHidden();
+  await page.locator('#templateCatalogSummary').click();
+  await expect(page.locator('#templateCatalog')).toHaveAttribute('open', '');
+  await expect(page.locator('#templateCards')).toBeVisible();
+  await expect(page.locator('#templateCount')).toHaveText('21 templates available');
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#templateCatalogSummary')).toHaveText('Шаблоны (необязательно)');
+  await expect(page.locator('#templateCatalogSummary')).toHaveAccessibleName('Шаблоны (необязательно)');
+});
+
+test('chosen interface language is remembered after reload', async ({ page }) => {
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  await expect(page.locator('#ruBtn')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#builderHeading')).toHaveText('Начните с описания задачи');
+  await expect(page.locator('#capabilityNote')).toContainText('не отправляет их в ИИ-модель');
+});
+
+test('first visit follows a Russian browser locale when there is no saved preference', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.removeItem('useful-ai-tools-language-v1');
+    Object.defineProperty(navigator, 'language', { configurable: true, value: 'ru-RU' });
+  });
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  await expect(page.locator('#ruBtn')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#builderHeading')).toHaveText('Начните с описания задачи');
 });
 
 test('primary task entry starts simple and optional details stay collapsed', async ({ page }) => {
