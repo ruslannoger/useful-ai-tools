@@ -34,7 +34,7 @@ test('does not generate an empty prompt', async ({ page }) => {
 
 test('applies a built-in template and generates a prompt', async ({ page }) => {
   await page.locator('#templateSelect').selectOption('resume');
-  await page.locator('#templateBtn').click();
+  await page.locator('#generateBtn').click();
 
   await expect(page.locator('#task')).not.toHaveValue('');
   await expect(page.locator('#result')).toHaveValue(/TASK:/);
@@ -43,13 +43,13 @@ test('applies a built-in template and generates a prompt', async ({ page }) => {
 test('includes professional project and product templates in English and Russian', async ({ page }) => {
   for (const id of ['project', 'budget', 'productbrief', 'roadmap']) {
     await page.locator('#templateSelect').selectOption(id);
-    await page.locator('#templateBtn').click();
+    await page.locator('#generateBtn').click();
     await expect(page.locator('#result')).not.toHaveValue('');
   }
   await page.locator('#ruBtn').click();
   await expect(page.locator('.template-card[data-template-id="project"]')).toContainText('План проекта');
   await page.locator('.template-card[data-template-id="productbrief"]').click();
-  await page.locator('#templateBtn').click();
+  await page.locator('#generateBtn').click();
   await expect(page.locator('#result')).toHaveValue(/проблему пользователя/i);
 });
 
@@ -579,7 +579,7 @@ test('generation history can be searched by task and prompt content in both lang
 test('decision workflow creates an evidence-aware comparison prompt in English and Russian', async ({ page }) => {
   await page.locator('#templateSelect').selectOption('decision');
   await expect(page.locator('#selectedTemplateName')).toHaveText('Compare options & decide');
-  await page.locator('#templateBtn').click();
+  await page.locator('#generateBtn').click();
   await expect(page.locator('#result')).toHaveValue(/comparison matrix/);
   await expect(page.locator('#result')).toHaveValue(/sensitivity check/);
   await expect(page.locator('#result')).toHaveValue(/Do not treat arbitrary numeric scores as objective truth/);
@@ -587,7 +587,7 @@ test('decision workflow creates an evidence-aware comparison prompt in English a
   await page.locator('#ruBtn').click();
   await page.locator('#templateSelect').selectOption('decision');
   await expect(page.locator('#selectedTemplateName')).toHaveText('Сравнить варианты и принять решение');
-  await page.locator('#templateBtn').click();
+  await page.locator('#generateBtn').click();
   await expect(page.locator('#result')).toHaveValue(/сравнительную матрицу/);
   await expect(page.locator('#result')).toHaveValue(/проверь чувствительность результата/);
   await expect(page.locator('#result')).toHaveValue(/Не выдавай условные числовые баллы за объективную истину/);
@@ -768,7 +768,7 @@ test('prompt readiness checklist remains within a 320px viewport', async ({ page
 
 test('prompt readiness refreshes after applying a template', async ({ page }) => {
   await page.locator('#templateSelect').selectOption('business');
-  await page.locator('#templateBtn').click();
+  await page.locator('#generateBtn').click();
   await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'complete');
   await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'complete');
   await expect(page.locator('#readinessExtra')).toHaveAttribute('data-state', 'complete');
