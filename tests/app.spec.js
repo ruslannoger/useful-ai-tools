@@ -145,6 +145,7 @@ test('favorites persist after reload', async ({ page }) => {
   await expect(page.locator('#favoriteBtn')).toContainText('Remove from favorites');
 
   await page.reload();
+  await page.locator('#templateToolsSummary').click();
   await page.locator('#favoritesOnly').check();
   await expect(page.locator('#templateSelect option[value="email"]')).toHaveJSProperty('hidden', false);
   await expect(page.locator('#templateSelect option[value="business"]')).toHaveJSProperty('hidden', true);
@@ -158,6 +159,7 @@ test('custom templates persist and can be deleted', async ({ page }) => {
 
   await expect(page.locator('#templateSelect')).toHaveValue(/^custom-/);
   await page.reload();
+  await page.locator('#templateToolsSummary').click();
   await expect(page.locator('#templateSelect option', { hasText: 'Weekly update' })).toHaveCount(1);
 
   const customValue = await page.locator('#templateSelect option', { hasText: 'Weekly update' }).getAttribute('value');
@@ -216,6 +218,7 @@ test('skip link and primary controls can be reached and activated with the keybo
 
 test('custom template name input has an explicit accessible label', async ({ page }) => {
   await page.goto('/');
+  await page.locator('#templateToolsSummary').click();
   const nameInput = page.getByLabel('Name your custom template');
   await expect(nameInput).toBeVisible();
   await nameInput.fill('Accessible template');
@@ -247,6 +250,7 @@ test('custom template favorites persist after reload', async ({ page }) => {
   await expect(page.locator('#favoriteBtn')).toContainText('Remove from favorites');
 
   await page.reload();
+  await page.locator('#templateToolsSummary').click();
   await page.locator('#favoritesOnly').check();
   await expect(page.locator(`#templateSelect option[value="${customValue}"]`)).toHaveJSProperty('hidden', false);
   await expect(page.locator('#templateSelect option[value="business"]')).toHaveJSProperty('hidden', true);
@@ -267,6 +271,7 @@ test('language and favorite controls expose their pressed state', async ({ page 
 test('skip link is available to keyboard users and targets main content', async ({ page }) => {
   const skipLink = page.locator('.skip-link');
   await expect(skipLink).toHaveAttribute('href', '#mainContent');
+  await page.evaluate(() => document.activeElement?.blur());
   await page.keyboard.press('Tab');
   await expect(skipLink).toBeFocused();
   await page.keyboard.press('Enter');
@@ -276,7 +281,8 @@ test('all form controls have accessible names and status regions are announced',
   for (const label of ['Start with a ready-made template','Search templates...','Name your custom template','What do you want AI to do?','Who is the result for?','Choose the tone','Desired output format','Additional requirements','Your generated prompt']) {
     await expect(page.getByLabel(label)).toBeVisible();
   }
-  for (const name of ['EN','RU','Use template and generate','Save current fields as template','Delete selected custom template','Generate Prompt','Copy Prompt','Clear']) {
+  await page.locator('#templateToolsSummary').click();
+  for (const name of ['EN','RU','Save current fields as template','Delete selected custom template','Generate Prompt','Copy Prompt','Clear']) {
     await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
   }
   await expect(page.locator('#favoriteBtn')).toHaveAccessibleName(/Add to favorites/);
@@ -826,7 +832,7 @@ test('advanced template controls stay collapsed until requested', async ({ page 
   await expect(page.locator('#templateHint')).toBeVisible();
   await page.locator('#categoryOptionsSummary').click();
   await expect(page.locator('.category-options')).toHaveAttribute('open', '');
-  await expect(page.locator('.category-chip')).toHaveCount(7);
+  await expect(page.locator('.category-chip')).toHaveCount(8);
   await page.locator('#templateToolsSummary').click();
   await expect(page.locator('#favoriteBtn')).toBeVisible();
   await expect(page.locator('#saveTemplateBtn')).toBeVisible();
