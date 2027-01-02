@@ -811,3 +811,16 @@ test('main page presents the template catalog and prompt builder before the opti
   }));
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
 });
+
+
+test('advanced template controls stay collapsed until requested', async ({ page }) => {
+  await expect(page.locator('.category-options')).not.toHaveAttribute('open', '');
+  await expect(page.locator('.template-tools-options')).not.toHaveAttribute('open', '');
+  await expect(page.locator('#templateHint')).toBeVisible();
+  await page.locator('#categoryOptionsSummary').click();
+  await expect(page.locator('.category-options')).toHaveAttribute('open', '');
+  await expect(page.locator('.category-chip')).toHaveCount(7);
+  await page.locator('#templateToolsSummary').click();
+  await expect(page.locator('#favoriteBtn')).toBeVisible();
+  await expect(page.locator('#saveTemplateBtn')).toBeVisible();
+});
