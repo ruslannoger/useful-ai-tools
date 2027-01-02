@@ -2,23 +2,23 @@
 
 Free, open-source tools that make everyday work with AI assistants easier.
 
-## AI Prompt Builder
+## AI Request Builder
 
 **Live demo:** https://ruslannoger.github.io/useful-ai-tools/
 
-AI Prompt Builder turns a task description into a structured prompt that you can use with ChatGPT or another AI assistant.
+AI Request Builder turns a task description into a clear, structured request that you can paste into ChatGPT or another AI assistant.
 
 ### Features
 
 - English and Russian interface.
-- Twenty-one ready-made templates, including project plans, project budgets, product briefs, and product roadmaps, alongside templates for business, social media, learning, coding, CVs, email, interviews, research, presentations, meetings, marketing, customer support, translation, data analysis, and travel.
-- Search templates by name and prompt content, with category filters and favorites-only view.
-- Save custom templates based on your current task, audience, tone, format, and requirements.
-- Generate prompts with guidance to state assumptions, distinguish facts from estimates, explain uncertainty, cite sources for research, and check calculations.
-- Keep the 20 most recent generated prompts in browser history; restore or delete entries.
-- Save up to 100 prompts in a separate personal library; search saved prompts, sort them by date or title, edit tags and personal notes, copy, restore, or remove entries.
-- Export and restore favorites, custom templates, generation history, and saved prompts using a validated JSON backup. Imports enforce file-size and collection limits and protect existing data from invalid files.
-- Favorites, custom templates, generation history, saved prompts, tags, and notes are stored locally in the current browser. They are not synchronized between devices.
+- Twenty-one ready-made examples, including project plans, project budgets, product briefs, and product roadmaps, alongside templates for business, social media, learning, coding, CVs, email, interviews, research, presentations, meetings, marketing, customer support, translation, data analysis, and travel.
+- Search examples by name and request content, with category filters and favorites-only view.
+- Save custom examples based on your current task, audience, tone, format, and requirements.
+- Prepare requests with guidance to state assumptions, distinguish facts from estimates, explain uncertainty, cite sources for research, and check calculations.
+- Keep the 20 most recent prepared requests in browser history; restore or delete entries.
+- Save up to 100 requests in a separate personal library; search saved requests, sort them by date or title, edit tags and personal notes, copy, restore, or remove entries.
+- Export and restore favorites, custom templates, request history, and saved requests using a validated JSON backup. Imports enforce file-size and collection limits and protect existing data from invalid files.
+- Favorites, custom templates, request history, saved requests, tags, and notes are stored locally in the current browser. They are not synchronized between devices.
 - Responsive layout, keyboard support, and accessible status feedback.
 
 ### How to use
@@ -26,13 +26,13 @@ AI Prompt Builder turns a task description into a structured prompt that you can
 1. Open the [live demo](https://ruslannoger.github.io/useful-ai-tools/).
 2. Choose English or Russian.
 3. Describe your task in the main field.
-4. Select **Generate Prompt**. Add optional audience, tone, format, or constraints only when they help.
-5. Copy the result into your preferred AI assistant. You can later restore it from history or save it to your personal library.
+4. Select **Prepare request**. Add optional audience, tone, format, or constraints only when they help.
+5. Copy the request into your preferred AI assistant. You can later restore it from history or save it to your personal library.
 6. Browse the optional template catalog when you want a structured starting point.
 
 ### What this project does
 
-The tool creates and formats prompt text in your browser. It does **not** call an AI model or generate the final answer itself. You use the copied prompt with an AI assistant of your choice.
+The tool prepares and formats request text in your browser. It does **not** call an AI model or generate the final answer itself. You paste the prepared request into an AI assistant of your choice.
 
 The current implementation does not send prompt contents to a project backend or third-party API. Browser storage is local to the current browser profile; clearing site data or changing devices may remove or make the saved data unavailable. The copy button uses the browser clipboard where supported.
 
@@ -58,7 +58,7 @@ npm run test:e2e
 
 ### Project status and roadmap
 
-Useful AI Tools is an actively maintained, lightweight browser-based project. The current app prepares prompts for external AI assistants; it does not execute them. The long-term direction is a task-first AI work assistant for personal, educational, and professional tasks. The first workflows will be chosen through user research and real-task testing, not assumed demand. See the [product direction](docs/PRODUCT_DIRECTION.md), [product strategy](docs/PRODUCT_STRATEGY.md), [user research guide](docs/CUSTOMER_DISCOVERY.md), and [roadmap](ROADMAP.md).
+Useful AI Tools is an actively maintained, lightweight browser-based project. The current app prepares requests for external AI assistants; it does not execute them. The long-term direction is a task-first AI work assistant for personal, educational, and professional tasks. The first workflows will be chosen through user research and real-task testing, not assumed demand. See the [product direction](docs/PRODUCT_DIRECTION.md), [product strategy](docs/PRODUCT_STRATEGY.md), [user research guide](docs/CUSTOMER_DISCOVERY.md), and [roadmap](ROADMAP.md).
 
 Planned areas of work:
 
