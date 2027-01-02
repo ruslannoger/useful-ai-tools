@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }, testInfo) => {
   // Most existing regression tests exercise secondary controls; expand them in setup.
   const keepSimple = new Set([
     'primary task entry starts simple and optional details stay collapsed',
-    'optional prompt details can be expanded on demand'
+    'optional prompt details can be expanded on demand and are localized'
   ]);
   if (!keepSimple.has(testInfo.title)) {
     await page.locator('#promptOptionsSummary').click();
@@ -187,10 +187,10 @@ test('custom templates persist and can be deleted', async ({ page }) => {
 
 test('product sections and builder heading adapt to Russian', async ({ page }) => {
   await expect(page.locator('.brand-lockup')).toBeVisible();
-  await expect(page.locator('#builderHeading')).toHaveText('Customize your prompt');
+  await expect(page.locator('#builderHeading')).toHaveText('Start with your task');
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#builderHeading')).toHaveText('Настройте свой запрос');
-  await expect(page.locator('#builderDescription')).toContainText('Добавьте детали');
+  await expect(page.locator('#builderHeading')).toHaveText('Начните с описания задачи');
+  await expect(page.locator('#builderDescription')).toContainText('Напишите своими словами');
 });
 
 test('switches interface language to Russian', async ({ page }) => {
