@@ -613,7 +613,7 @@ test('removes the clipboard fallback element when copying throws', async ({ page
   await page.locator('#generateBtn').click();
   await page.locator('.history-item [data-action="copy-history"]').click();
 
-  await expect(page.locator('#status')).toContainText('Could not copy prompt');
+  await expect(page.locator('#status')).toContainText('Could not copy request');
   await expect(page.locator('.clipboard-fallback-input')).toHaveCount(0);
 });
 
@@ -661,7 +661,7 @@ test('generation history can be searched by task and prompt content in both lang
   await expect(page.locator('#historyNoResults')).toBeVisible();
 
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#historySearch')).toHaveAttribute('placeholder', 'Поиск по истории генераций...');
+  await expect(page.locator('#historySearch')).toHaveAttribute('placeholder', 'Поиск по истории запросов...');
   await expect(page.locator('#historyNoResults')).toHaveText('В истории нет совпадений.');
 
   await page.locator('#historySearch').fill('');
@@ -857,7 +857,7 @@ test('meeting follow-up workflow builds a structured prompt from notes', async (
   await expect(page.locator('#result')).toHaveValue(/Project team and client/);
   await expect(page.locator('#result')).toHaveValue(/action-item table/);
   await expect(page.locator('#result')).toHaveValue(/Do not invent decisions, owners, dates or commitments/);
-  await expect(page.locator('#meetingWorkflowStatus')).toContainText('Follow-up prompt created');
+  await expect(page.locator('#meetingWorkflowStatus')).toContainText('Follow-up request created');
   await expect(page.locator('.history-item')).toHaveCount(1);
 });
 
