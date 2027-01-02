@@ -364,6 +364,7 @@ async function copyWorkspacePrompt(prompt){
    temporary.setAttribute('readonly','');
    temporary.className='clipboard-fallback-input';
    document.body.append(temporary);
+   temporary.focus();
    temporary.select();
    const copied=document.execCommand('copy');
    if(!copied)throw new Error('Clipboard unavailable');
