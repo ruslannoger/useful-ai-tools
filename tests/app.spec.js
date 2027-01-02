@@ -274,6 +274,7 @@ test('custom template favorites persist after reload', async ({ page }) => {
 });
 
 test('language and favorite controls expose their pressed state', async ({ page }) => {
+  await page.locator('#templateSelect').selectOption('email');
   await expect(page.locator('#enBtn')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#ruBtn')).toHaveAttribute('aria-pressed', 'false');
 
@@ -306,6 +307,7 @@ test('all form controls have accessible names and status regions are announced',
 });
 
 test('favorite state rolls back when browser storage rejects a write', async ({ page }) => {
+  await page.locator('#templateSelect').selectOption('email');
   await page.evaluate(() => {
     const originalSetItem = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
@@ -368,7 +370,8 @@ test('template result feedback is localized and reset clears category and favori
 
 
 test('selected template preview follows card selection and language', async ({ page }) => {
-  await expect(page.locator('#selectedTemplateName')).toHaveText('Business plan');
+  await expect(page.locator('#selectedTemplatePreview')).toBeHidden();
+  await expect(page.locator('.template-card.selected')).toHaveCount(0);
   await page.locator('.template-card[data-template-id="coding"]').click();
   await expect(page.locator('#selectedTemplateName')).toHaveText('Debug and explain code');
   await expect(page.locator('#selectedTemplateDescription')).toContainText('Review the code');
@@ -759,6 +762,20 @@ test('first-run guide remains readable on a narrow mobile viewport', async ({ pa
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
 });
 
+
+test('manual task entry does not imply a template was selected', async ({ page }) => {
+  await expect(page.locator('#selectedTemplatePreview')).toBeHidden();
+  await expect(page.locator('#templateCards .template-card.selected')).toHaveCount(0);
+  await expect(page.locator('#favoriteBtn')).toBeDisabled();
+
+  await page.locator('#task').fill('Write a customer update');
+  await page.locator('#generateBtn').click();
+
+  await expect(page.locator('#historyList .history-item h3').first()).toHaveText('Write a customer update');
+  const latest = await page.evaluate(() => JSON.parse(localStorage.getItem('useful-ai-tools-generation-history-v1'))[0]);
+  expect(latest.templateId).toBe('');
+  expect(latest.templateName).toBe('');
+});
 
 test('primary task entry starts simple and optional details stay collapsed', async ({ page }) => {
   await expect(page.locator('#task')).toBeVisible();
