@@ -812,13 +812,13 @@ setLang(lang);
   });
   document.getElementById('enBtn')?.addEventListener('click', () => {
     document.getElementById('backupHeading').textContent = 'Backup and restore';
-    document.getElementById('backupDescription').textContent = 'Export your prompts and settings to a JSON file, or restore them in another browser.';
+    document.getElementById('backupDescription').textContent = 'Export your requests and settings to a JSON file, or restore them in another browser.';
     document.getElementById('importDataLabel').textContent = 'Import backup file';
     exportButton.textContent = 'Export my data';
   });
   document.getElementById('ruBtn')?.addEventListener('click', () => {
     document.getElementById('backupHeading').textContent = 'Резервная копия и восстановление';
-    document.getElementById('backupDescription').textContent = 'Экспортируйте промпты и настройки в JSON-файл или восстановите их в другом браузере.';
+    document.getElementById('backupDescription').textContent = 'Экспортируйте запросы и настройки в JSON-файл или восстановите их в другом браузере.';
     document.getElementById('importDataLabel').textContent = 'Импорт файла резервной копии';
     exportButton.textContent = 'Экспортировать мои данные';
   });
