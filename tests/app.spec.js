@@ -903,7 +903,7 @@ test('meeting follow-up can create a prompt without saving meeting content to hi
 test('private meeting prompt option and privacy explanation are localized', async ({ page }) => {
   await page.locator('#ruBtn').click();
   await expect(page.locator('#meetingPrivateModeLabel')).toHaveText('Не сохранять этот запрос в истории запросов');
-  await expect(page.locator('#workflowPrivacy')).toContainText('По умолчанию');
+  await expect(page.locator('#workflowPrivacy')).toHaveText('Заметки остаются в этом браузере. Подготовленный запрос сохраняется в локальной истории запросов. В ИИ-модель ничего не отправляется.');
   await page.locator('#meetingNotes').fill('Конфиденциальное обсуждение условий договора.');
   await page.locator('#meetingPrivateMode').check();
   await page.locator('#meetingGenerateBtn').click();
