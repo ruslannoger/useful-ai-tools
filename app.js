@@ -339,6 +339,13 @@ async function copyWorkspacePrompt(prompt){
   status.textContent=translations[lang].promptCopied;
  }catch(error){status.textContent=translations[lang].copyFailed;}
 }
+function syncPromptReadiness(){
+ ['task','audience','extra'].forEach(id=>{
+  const field=document.getElementById(id);
+  if(field)field.dispatchEvent(new Event('input',{bubbles:true}));
+ });
+}
+
 function restoreHistoryEntry(id){
  const entry=generationHistory.find(item=>item.id===id);if(!entry)return;
  document.getElementById('task').value=entry.task;
@@ -347,6 +354,7 @@ function restoreHistoryEntry(id){
  document.getElementById('format').value=entry.format;
  document.getElementById('extra').value=entry.extra;
  document.getElementById('result').value=entry.prompt;
+ syncPromptReadiness();
  document.getElementById('status').textContent=translations[lang].ready;
  document.getElementById('builderHeading').scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -544,6 +552,7 @@ ${extra}
 ${t.instruction}`;
 
 document.getElementById('result').value=prompt;
+ syncPromptReadiness();
  const selectedId=selectedTemplateId();
  const selectedOption=document.querySelector('#templateSelect option:checked');
  const entry={id:`history-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,prompt,task,audience,tone,format,extra,templateId:selectedId,templateName:selectedOption?.textContent||'',createdAt:Date.now()};
@@ -580,6 +589,7 @@ function clearAll(){
 document.getElementById('task').value='';
 document.getElementById('audience').value='';
 document.getElementById('extra').value='';
+syncPromptReadiness();
 document.getElementById('result').value='';
 document.getElementById('status').textContent=translations[lang].cleared;
 document.getElementById('tone').selectedIndex=0;

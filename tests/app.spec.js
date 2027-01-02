@@ -755,3 +755,41 @@ test('prompt readiness checklist remains within a 320px viewport', async ({ page
   }));
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
 });
+
+
+test('prompt readiness refreshes after applying a template', async ({ page }) => {
+  await page.locator('#templateSelect').selectOption('business');
+  await page.locator('#templateBtn').click();
+  await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'complete');
+  await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'complete');
+  await expect(page.locator('#readinessExtra')).toHaveAttribute('data-state', 'complete');
+  await expect(page.locator('#readinessSummary')).toContainText('provided');
+});
+
+test('prompt readiness refreshes after building a meeting follow-up in Russian', async ({ page }) => {
+  await page.locator('#ruBtn').click();
+  await page.locator('#meetingNotes').fill('Согласовали запуск пилота. Анна подготовит план до пятницы.');
+  await page.locator('#meetingAudience').fill('Команда проекта');
+  await page.locator('#meetingGenerateBtn').click();
+  await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'complete');
+  await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'complete');
+  await expect(page.locator('#readinessExtra')).toHaveAttribute('data-state', 'complete');
+  await expect(page.locator('#readinessSummary')).toContainText('Задача указана');
+});
+
+test('prompt readiness refreshes when restoring and clearing a history entry', async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem('useful-ai-tools-generation-history-v1', JSON.stringify([{
+    id:'readiness-restore', prompt:'Restored prompt', task:'Prepare a project update',
+    audience:'Project team', tone:'Professional', format:'Table', extra:'Include risks',
+    createdAt:1700000000000
+  }])));
+  await page.reload();
+  await page.locator('.history-item[data-history-id="readiness-restore"] button[data-action="restore"]').click();
+  await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'complete');
+  await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'complete');
+  await expect(page.locator('#readinessExtra')).toHaveAttribute('data-state', 'complete');
+  await page.locator('#clearBtn').click();
+  await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'missing');
+  await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'optional');
+  await expect(page.locator('#readinessExtra')).toHaveAttribute('data-state', 'optional');
+});
