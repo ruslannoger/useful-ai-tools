@@ -168,6 +168,7 @@ test('favorites persist after reload', async ({ page }) => {
   await expect(page.locator('#favoriteBtn')).toContainText('Remove from favorites');
 
   await page.reload();
+  await page.locator('#templateCatalogSummary').click();
   await page.locator('#templateToolsSummary').click();
   await page.locator('#favoritesOnly').check();
   await expect(page.locator('#templateSelect option[value="email"]')).toHaveJSProperty('hidden', false);
@@ -182,6 +183,7 @@ test('custom templates persist and can be deleted', async ({ page }) => {
 
   await expect(page.locator('#templateSelect')).toHaveValue(/^custom-/);
   await page.reload();
+  await page.locator('#templateCatalogSummary').click();
   await page.locator('#templateToolsSummary').click();
   await expect(page.locator('#templateSelect option', { hasText: 'Weekly update' })).toHaveCount(1);
 
@@ -273,6 +275,7 @@ test('custom template favorites persist after reload', async ({ page }) => {
   await expect(page.locator('#favoriteBtn')).toContainText('Remove from favorites');
 
   await page.reload();
+  await page.locator('#templateCatalogSummary').click();
   await page.locator('#templateToolsSummary').click();
   await page.locator('#favoritesOnly').check();
   await expect(page.locator(`#templateSelect option[value="${customValue}"]`)).toHaveJSProperty('hidden', false);
@@ -345,6 +348,7 @@ test('deleting a custom template rolls back both stored records when a write fai
   await expect(page.locator('#templateStatus')).toContainText('Browser storage is unavailable');
   await expect(page.locator('#templateSelect option').filter({ hasText: 'Rollback template' })).toHaveCount(1);
   await page.reload();
+  await page.locator('#templateCatalogSummary').click();
   await page.locator('#templateToolsSummary').click();
   await expect(page.locator('#templateSelect option').filter({ hasText: 'Rollback template' })).toHaveCount(1);
   await page.locator('#templateSelect').selectOption(customValue);
