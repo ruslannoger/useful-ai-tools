@@ -687,8 +687,22 @@ setLang('en');
   const presets = ['business','social','learning','coding','resume','email','interview','research','presentation','meeting','marketing','product','customer','translation','data','travel','project','budget','productbrief','roadmap','decision'];
   const tones = ['Professional','Friendly','Creative','Academic','Simple and clear'];
   const formats = ['Step-by-step guide','Detailed explanation','Bullet points','Table','Short summary'];
-  const validEntry = item => item && typeof item.id === 'string' && typeof item.prompt === 'string' && item.prompt.length > 0 && typeof item.task === 'string' && typeof item.audience === 'string' && tones.includes(item.tone) && formats.includes(item.format) && typeof item.extra === 'string' && isValidTimestamp(item.createdAt);
-  const validCustom = item => item && typeof item.id === 'string' && item.id.startsWith('custom-') && typeof item.name === 'string' && item.name.trim().length > 0 && item.name.length <= 50 && item.data && typeof item.data.task === 'string' && item.data.task.trim().length > 0 && typeof item.data.audience === 'string' && tones.includes(item.data.tone) && formats.includes(item.data.format) && typeof item.data.extra === 'string';
+  const validText = (value, maxLength, allowEmpty = true) => typeof value === 'string' && value.length <= maxLength && (allowEmpty || value.trim().length > 0);
+  const validId = value => validText(value, 128, false);
+  const validEntry = item => item && typeof item === 'object' && !Array.isArray(item) &&
+    validId(item.id) && validText(item.prompt, 50000, false) &&
+    validText(item.task, 10000, false) && validText(item.audience, 2000) &&
+    tones.includes(item.tone) && formats.includes(item.format) &&
+    validText(item.extra, 10000) && Number.isSafeInteger(item.createdAt) && isValidTimestamp(item.createdAt) &&
+    (item.title === undefined || validText(item.title, 120)) &&
+    (item.tags === undefined || validText(item.tags, 300)) &&
+    (item.notes === undefined || validText(item.notes, 2000));
+  const validCustom = item => item && typeof item === 'object' && !Array.isArray(item) &&
+    validId(item.id) && item.id.startsWith('custom-') &&
+    validText(item.name, 50, false) && item.data && typeof item.data === 'object' && !Array.isArray(item.data) &&
+    validText(item.data.task, 10000, false) && validText(item.data.audience, 2000) &&
+    tones.includes(item.data.tone) && formats.includes(item.data.format) &&
+    validText(item.data.extra, 10000);
   const text = (en, ru) => document.documentElement.lang === 'ru' ? ru : en;
   const status = document.getElementById('backupStatus');
   const exportButton = document.getElementById('exportDataBtn');
@@ -717,15 +731,18 @@ setLang('en');
     if (!backup || backup.app !== 'Useful AI Tools' || backup.schemaVersion !== 1 || !backup.data) return null;
     const d = backup.data;
     if (!Array.isArray(d.favorites) || !Array.isArray(d.customTemplates) || !Array.isArray(d.history) || !Array.isArray(d.library)) return null;
+    if (d.favorites.length > 100 || d.customTemplates.length > 100 || d.history.length > 20 || d.library.length > 100) return null;
     if (!d.customTemplates.every(validCustom) || !d.history.every(validEntry) || !d.library.every(validEntry)) return null;
-    if (!d.favorites.every(id => typeof id === 'string')) return null;
-    const custom = d.customTemplates.slice(0, 100);
+    if (!d.favorites.every(id => validId(id))) return null;
+    const hasUniqueIds = entries => new Set(entries.map(item => item.id)).size === entries.length;
+    if (!hasUniqueIds(d.customTemplates) || !hasUniqueIds(d.history) || !hasUniqueIds(d.library)) return null;
+    const custom = d.customTemplates;
     const validIds = new Set([...presets, ...custom.map(item => item.id)]);
     return {
       favorites: [...new Set(d.favorites.filter(id => validIds.has(id)))],
       custom,
-      history: d.history.slice(0, 20),
-      library: d.library.slice(0, 100)
+      history: d.history,
+      library: d.library
     };
   };
   const writeBatch = entries => {
