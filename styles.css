@@ -142,3 +142,15 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid #334155;color:#94a3
 .prompt-readiness-list li{font-size:11px}
 .workflow-section{margin-top:24px}
 @media(max-width:620px){.template-grid{max-height:300px}.prompt-readiness-list{grid-template-columns:1fr}}
+
+
+/* Keep optional controls out of the primary path until requested. */
+.advanced-options{margin:12px 0 0;border-top:1px solid #334155;padding-top:10px}
+.advanced-options>summary{display:inline-flex;align-items:center;gap:8px;color:#aebed2;font-size:13px;font-weight:600;cursor:pointer;list-style:none}
+.advanced-options>summary::-webkit-details-marker{display:none}
+.advanced-options>summary::before{content:'+';display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid #475569;border-radius:6px;color:#93c5fd;font-size:16px}
+.advanced-options[open]>summary::before{content:'−'}
+.advanced-options:focus-within>summary,.advanced-options>summary:focus-visible{outline:2px solid #93c5fd;outline-offset:4px;border-radius:3px}
+.template-tools-options .template-tools{margin-top:8px}
+.template-hint{margin:10px 0 0;color:#9fb3ca;font-size:12px}
+.category-options .category-filter{margin:12px 0 4px}
