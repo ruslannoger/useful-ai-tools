@@ -1,57 +1,52 @@
 # Roadmap
 
-This is an evidence-led roadmap, not a delivery-date promise. The product thesis and research approach are in [Product strategy](docs/PRODUCT_STRATEGY.md) and [User research guide](docs/CUSTOMER_DISCOVERY.md).
+This is an evidence-led roadmap, not a delivery-date promise. The product direction and validation gates are in [Product direction](docs/PRODUCT_DIRECTION.md). The broader principles and research method remain in [Product strategy](docs/PRODUCT_STRATEGY.md) and [User research guide](docs/CUSTOMER_DISCOVERY.md).
 
-## Current direction
+## Current product
 
-Evolve the current prompt builder toward a task-first AI work assistant: people describe a task, provide relevant context, and receive a useful, reviewable deliverable.
+Useful AI Tools is a static, bilingual prompt builder. It prepares prompt text in the browser and does not execute tasks with an AI model. The current task-first form is a simpler interface for that capability; it is not proof that the product has found a repeat-use problem.
 
-The long-term vision is broad across personal, educational, and professional tasks. The first release should not attempt to solve everything. Choose its initial workflow from observed user problems.
+## Working product hypothesis
 
-## Near-term sequence
+Start by testing a simple everyday work helper for freelancers, self-employed specialists, and very small-business operators who handle customer messages and routine coordination themselves.
 
-1. **Discover:** interview a diverse set of people about recent real tasks, friction, frequency, existing workarounds, and trust requirements.
-2. **Prioritize:** compare task candidates by frequency, pain, outcome clarity, AI suitability, repeatability, reachability, feasibility, and risk.
-3. **Prototype:** build one task-to-deliverable workflow with clear inputs, useful output, and a review step.
-4. **Validate quality:** observe real task completion, error and rework rates, time-to-value, and whether the output is actually used.
-5. **Improve reuse:** make successful workflows easy to repeat, adapt, save, and export.
-6. **Expand carefully:** add adjacent workflows only when the first one is reliable and users return.
+First job to test: **turn an incoming customer/client message into a clear, reviewable reply draft, with missing facts and assumptions called out.**
 
-## Potential workflow areas to investigate
+This audience and job are hypotheses, not validated findings. Meeting follow-up remains a secondary candidate, not the default product direction.
 
-- Document understanding, extraction, and comparison.
-- Writing and communication.
-- Research and decision support.
-- Planning and organization.
-- Spreadsheet and data interpretation.
-- Learning and skill development.
-- Everyday administration.
+## Sequence
 
-These are discovery areas, not confirmed demand rankings or shipped features.
+1. **Keep the current app stable.** Fix regressions and data portability issues; avoid adding more templates or UI options.
+2. **Discover the real task.** Conduct 8–12 interviews with people in the proposed audience. Reconstruct recent real messages, current workarounds, frequency, time, and mistakes.
+3. **Compare against existing tools.** Test whether the task-first concept is materially better than asking a general AI assistant directly.
+4. **Prototype one complete task.** Focus on an incoming message to an editable reply draft; explicitly show missing details and assumptions.
+5. **Make AI execution safe.** Choose one provider and server-side hosting only after deciding budget, consent, retention, rate limits, and privacy terms. Never expose a shared provider key in browser code.
+6. **Test real outcomes.** Observe 5–8 target users and measure completion without coaching, time to usable draft, rework, actual use, errors, and repeat use within seven days.
+7. **Expand only on evidence.** Add meeting follow-up, document understanding, personal administration, integrations, or paid features only when the first workflow is reliable and users return.
 
-## Longer-term possibilities (evidence required)
+## Initial validation gate
 
-- AI-provider integrations with clear consent and transparent data handling.
-- Safe file and multi-document workflows with source traceability.
-- Personal context and reusable workflow versions.
-- Accounts and cross-device sync if users need them.
-- Paid advanced workflows and higher-volume use after willingness to pay is demonstrated.
-- Collaboration and team features if team demand justifies the complexity.
+For a small directional usability sample, aim for:
+- At least 5 of 8 participants complete the task without coaching.
+- At least 5 of 8 use or send the draft with only minor edits.
+- At least 3 of 8 voluntarily repeat the workflow within seven days.
+- No unresolved critical errors involving invented prices, dates, terms, promises, or commitments.
+
+These are decision thresholds for prototype testing, not statistically representative market claims. If the gate is missed, revise the audience or task before adding features.
 
 ## Explicit non-goals for now
 
-- Claiming to know the contents or frequency of other users' private AI conversations.
-- Building dozens of shallow tools to increase feature count.
-- Adding accounts, billing, subscriptions, tracking, or a costly backend before validation.
-- Sending private prompts or files to third parties without clear disclosure and user choice.
-- Presenting plans or generated suggestions as verified functionality or fact.
+- More unrelated templates or a catalogue of shallow AI tools.
+- A universal assistant for every personal, educational, and professional task.
+- Accounts, subscriptions, team collaboration, social features, or engagement notifications.
+- Voice, calendar, email, CRM, or task-manager integrations before the core workflow works.
+- Multi-model orchestration or an agent platform.
+- Analytics that collect users' pasted content.
 
 ## Decision principles
 
-- Optimize for useful completed tasks, not prompt count or page views.
-- Use real behavior, observed task tests, and repeat usage as evidence.
-- Set numerical targets after collecting a baseline.
-- Make quality, uncertainty, sources, privacy, and human review visible.
-- Keep the free core useful, accessible, and portable.
-- Preserve the current product's honest description: it prepares prompts but does not execute them with an AI model.
-- Ship focused changes with automated tests and clear documentation.
+- Optimize for verified useful task completions per returning user, not prompt count or page views.
+- Preserve the current product's honest capability statement until real AI execution is shipped.
+- Make the provider, data flow, retention, consent, and human-review boundaries explicit.
+- Keep successful outputs editable and exportable.
+- Prefer one excellent repeatable workflow over many superficial features.
