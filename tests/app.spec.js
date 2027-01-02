@@ -204,8 +204,8 @@ test('product sections and builder heading adapt to Russian', async ({ page }) =
 test('switches interface language to Russian', async ({ page }) => {
   await page.locator('#ruBtn').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-  await expect(page.locator('#generateBtn')).toHaveText('Создать запрос');
-  await expect(page.locator('#taskLabel')).toHaveText('Что должен сделать искусственный интеллект?');
+  await expect(page.locator('#generateBtn')).toHaveText('Подготовить запрос');
+  await expect(page.locator('#taskLabel')).toHaveText('С чем вам нужна помощь?');
 });
 
 test('main controls remain usable at a narrow mobile viewport', async ({ page }) => {
@@ -385,7 +385,7 @@ test('selected template preview follows card selection and language', async ({ p
   await expect(page.locator('#selectedTemplateName')).toHaveText('Debug and explain code');
   await expect(page.locator('#selectedTemplateDescription')).toContainText('Review the code');
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#selectedTemplateLabel')).toHaveText('Выбранный шаблон');
+  await expect(page.locator('#selectedTemplateLabel')).toHaveText('Выбранный пример');
   await expect(page.locator('#selectedTemplateName')).toHaveText('Проверка кода');
 });
 
@@ -851,13 +851,13 @@ test('meeting follow-up workflow is bilingual and validates empty notes', async 
   await expect(page.locator('#meetingNotes')).toBeFocused();
 
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#workflowHeading')).toHaveText('Создайте промпт по заметкам встречи');
-  await expect(page.locator('#meetingGenerateBtn')).toHaveText('Создать промпт для итогов встречи');
+  await expect(page.locator('#workflowHeading')).toHaveText('Подготовьте запрос по заметкам встречи');
+  await expect(page.locator('#meetingGenerateBtn')).toHaveText('Подготовить запрос для итогов встречи');
   await page.locator('#meetingNotes').fill('Обсудили запуск пилота. Анна уточнит сроки до пятницы.');
   await page.locator('#meetingGenerateBtn').click();
   await expect(page.locator('#result')).toHaveValue(/Обсудили запуск пилота/);
   await expect(page.locator('#result')).toHaveValue(/Не выдумывай решения/);
-  await expect(page.locator('#meetingWorkflowStatus')).toContainText('Промпт создан ниже');
+  await expect(page.locator('#meetingWorkflowStatus')).toContainText('Запрос подготовлен ниже');
 });
 
 test('meeting follow-up workflow fits a narrow mobile viewport', async ({ page }) => {
@@ -886,7 +886,7 @@ test('meeting follow-up can create a prompt without saving meeting content to hi
 
 test('private meeting prompt option and privacy explanation are localized', async ({ page }) => {
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#meetingPrivateModeLabel')).toHaveText('Не сохранять этот промпт в истории генераций');
+  await expect(page.locator('#meetingPrivateModeLabel')).toHaveText('Не сохранять этот запрос в истории запросов');
   await expect(page.locator('#workflowPrivacy')).toContainText('По умолчанию');
   await page.locator('#meetingNotes').fill('Конфиденциальное обсуждение условий договора.');
   await page.locator('#meetingPrivateMode').check();
@@ -902,11 +902,11 @@ test('home screen puts the real task form first and explains local-only prompt g
   await expect(page.locator('#builderHeading')).toHaveText('Start with your task');
   await expect(page.locator('#task')).toBeVisible();
   await expect(page.locator('#generateBtn')).toBeVisible();
-  await expect(page.locator('#capabilityNote')).toContainText('does not send them to an AI model');
+  await expect(page.locator('#capabilityNote')).toContainText('does not send it to an AI model');
   await page.locator('#ruBtn').click();
   await expect(page.locator('#builderHeading')).toHaveText('Начните с описания задачи');
-  await expect(page.locator('#taskLabel')).toHaveText('Что должен сделать искусственный интеллект?');
-  await expect(page.locator('#capabilityNote')).toContainText('не отправляет их в ИИ-модель');
+  await expect(page.locator('#taskLabel')).toHaveText('С чем вам нужна помощь?');
+  await expect(page.locator('#capabilityNote')).toContainText('не отправляет его в ИИ-модель');
 });
 
 test('task-first screen fits a narrow mobile viewport without redundant onboarding', async ({ page }) => {
@@ -952,7 +952,7 @@ test('chosen interface language is remembered after reload', async ({ page }) =>
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   await expect(page.locator('#ruBtn')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#builderHeading')).toHaveText('Начните с описания задачи');
-  await expect(page.locator('#capabilityNote')).toContainText('не отправляет их в ИИ-модель');
+  await expect(page.locator('#capabilityNote')).toContainText('не отправляет его в ИИ-модель');
 });
 
 test('first visit follows a Russian browser locale when there is no saved preference', async ({ page }) => {
