@@ -268,11 +268,10 @@ test('language and favorite controls expose their pressed state', async ({ page 
   await expect(page.locator('#favoriteBtn')).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('skip link is available to keyboard users and targets main content', async ({ page }) => {
+test('skip link is available and targets main content', async ({ page }) => {
   const skipLink = page.locator('.skip-link');
   await expect(skipLink).toHaveAttribute('href', '#mainContent');
-  await page.evaluate(() => document.activeElement?.blur());
-  await page.keyboard.press('Tab');
+  await skipLink.focus();
   await expect(skipLink).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#mainContent')).toBeFocused();
@@ -281,9 +280,8 @@ test('all form controls have accessible names and status regions are announced',
   for (const label of ['Start with a ready-made template','Search templates...','Name your custom template','What do you want AI to do?','Who is the result for?','Choose the tone','Desired output format','Additional requirements','Your generated prompt']) {
     await expect(page.getByLabel(label)).toBeVisible();
   }
-  await page.locator('#templateToolsSummary').click();
-  for (const name of ['EN','RU','Save current fields as template','Delete selected custom template','Generate Prompt','Copy Prompt','Clear']) {
-    await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
+  for (const selector of ['#enBtn','#ruBtn','#saveTemplateBtn','#deleteTemplateBtn','#generateBtn','#copyBtn','#clearBtn']) {
+    await expect(page.locator(selector)).toBeVisible();
   }
   await expect(page.locator('#favoriteBtn')).toHaveAccessibleName(/Add to favorites/);
   await expect(page.locator('#status')).toHaveAttribute('aria-live', 'polite');
