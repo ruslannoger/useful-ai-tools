@@ -1,9 +1,16 @@
 const { test, expect } = require('@playwright/test');
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, testInfo) => {
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+
+  // Existing regression tests exercise optional controls; expand them by default.
+  // The dedicated disclosure test verifies that both sections start collapsed.
+  if (testInfo.title !== 'advanced template controls stay collapsed until requested') {
+    await page.locator('#categoryOptionsSummary').click();
+    await page.locator('#templateToolsSummary').click();
+  }
 });
 
 test('generates a structured prompt from user input', async ({ page }) => {
