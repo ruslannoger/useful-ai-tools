@@ -724,20 +724,22 @@ setLang('en');
     if (!backup || backup.app !== 'Useful AI Tools' || backup.schemaVersion !== 1 || !backup.data) return null;
     const d = backup.data;
     if (!Array.isArray(d.favorites) || !Array.isArray(d.customTemplates) || !Array.isArray(d.history) || !Array.isArray(d.library)) return null;
-    if (d.favorites.length > 121 || d.customTemplates.length > 100 || d.history.length > 20 || d.library.length > 100) return null;
     if (!d.customTemplates.every(validCustom) || !d.history.every(validEntry) || !d.library.every(validEntry)) return null;
     const hasUniqueIds = entries => new Set(entries.map(item => item.id)).size === entries.length;
     if (!hasUniqueIds(d.customTemplates) || !hasUniqueIds(d.history) || !hasUniqueIds(d.library)) return null;
     if (!d.favorites.every(id => typeof id === 'string')) return null;
-    const validIds = new Set([...presets, ...d.customTemplates.map(item => item.id)]);
-    const hasValidTemplateReference = item => !item.templateId || validIds.has(item.templateId);
-    if (!d.history.every(hasValidTemplateReference) || !d.library.every(hasValidTemplateReference)) return null;
+    const custom = d.customTemplates.slice(0, 100);
+    const validIds = new Set([...presets, ...custom.map(item => item.id)]);
+    const clearMissingTemplateReference = item => item.templateId && !validIds.has(item.templateId) ? {...item, templateId: ''} : item;
+    const history = d.history.slice(0, 20).map(clearMissingTemplateReference);
+    const library = d.library.slice(0, 100).map(clearMissingTemplateReference);
     return {
       favorites: [...new Set(d.favorites.filter(id => validIds.has(id)))],
-      custom: d.customTemplates,
-      history: d.history,
-      library: d.library
+      custom,
+      history,
+      library
     };
+  };
   };
   const writeBatch = entries => {
     const previous = new Map();
