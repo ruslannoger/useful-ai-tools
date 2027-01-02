@@ -121,6 +121,7 @@ document.getElementById('promptOptionsSummary').textContent=t.promptOptionsSumma
 document.getElementById('templateHint').textContent=t.templateHint;
 document.getElementById('builderDescription').textContent=t.builderDescription;
 document.getElementById('templateCatalogSummary').textContent=t.template;
+document.getElementById('templateCatalogSummary').setAttribute('aria-label',t.template);
 document.getElementById('templateSearch').placeholder=t.searchHint;
 document.getElementById('categoryLabel').textContent=t.categoryLabel;
 [...document.querySelectorAll('.category-chip')].forEach(button=>button.textContent=t.categories[button.dataset.category]);
