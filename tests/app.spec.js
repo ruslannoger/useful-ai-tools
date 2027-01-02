@@ -242,7 +242,7 @@ test('skip link and primary controls can be reached and activated with the keybo
 });
 
 test('custom template name input has an explicit accessible label', async ({ page }) => {
-  await page.goto('/');
+  await page.locator('#templateCatalogSummary').click();
   await page.locator('#templateToolsSummary').click();
   const nameInput = page.getByLabel('Name your custom template');
   await expect(nameInput).toBeVisible();
@@ -920,6 +920,7 @@ test('template catalog stays collapsed until explicitly opened', async ({ page }
   await expect(page.locator('#templateCount')).toHaveText('21 templates available');
   await page.locator('#ruBtn').click();
   await expect(page.locator('#templateCatalogSummary')).toHaveText('Шаблоны (необязательно)');
+  await expect(page.locator('#templateCatalogSummary')).toHaveAccessibleName('Шаблоны (необязательно)');
 });
 
 test('chosen interface language is remembered after reload', async ({ page }) => {
