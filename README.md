@@ -34,7 +34,7 @@ AI Request Builder turns a task description into a clear, structured request tha
 
 The tool prepares and formats request text in your browser. It does **not** call an AI model or generate the final answer itself. You paste the prepared request into an AI assistant of your choice.
 
-The current implementation does not send prompt contents to a project backend or third-party API. Browser storage is local to the current browser profile; clearing site data or changing devices may remove or make the saved data unavailable. The copy button uses the browser clipboard where supported.
+The current implementation does not send request contents to a project backend or third-party API. Browser storage is local to the current browser profile; clearing site data or changing devices may remove or make the saved data unavailable. The copy button uses the browser clipboard where supported.
 
 ### Technology
 
