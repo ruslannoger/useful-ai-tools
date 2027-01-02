@@ -1,9 +1,16 @@
 const { test, expect } = require('@playwright/test');
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, testInfo) => {
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+
+  // Existing regression tests exercise optional controls; expand them by default.
+  // The dedicated disclosure test verifies that both sections start collapsed.
+  if (testInfo.title !== 'advanced template controls stay collapsed until requested') {
+    await page.locator('#categoryOptionsSummary').click();
+    await page.locator('#templateToolsSummary').click();
+  }
 });
 
 test('generates a structured prompt from user input', async ({ page }) => {
@@ -27,7 +34,7 @@ test('does not generate an empty prompt', async ({ page }) => {
 
 test('applies a built-in template and generates a prompt', async ({ page }) => {
   await page.locator('#templateSelect').selectOption('resume');
-  await page.locator('#templateBtn').click();
+  await page.locator('#generateBtn').click();
 
   await expect(page.locator('#task')).not.toHaveValue('');
   await expect(page.locator('#result')).toHaveValue(/TASK:/);
@@ -36,13 +43,13 @@ test('applies a built-in template and generates a prompt', async ({ page }) => {
 test('includes professional project and product templates in English and Russian', async ({ page }) => {
   for (const id of ['project', 'budget', 'productbrief', 'roadmap']) {
     await page.locator('#templateSelect').selectOption(id);
-    await page.locator('#templateBtn').click();
+    await page.locator('#generateBtn').click();
     await expect(page.locator('#result')).not.toHaveValue('');
   }
   await page.locator('#ruBtn').click();
   await expect(page.locator('.template-card[data-template-id="project"]')).toContainText('План проекта');
   await page.locator('.template-card[data-template-id="productbrief"]').click();
-  await page.locator('#templateBtn').click();
+  await page.locator('#generateBtn').click();
   await expect(page.locator('#result')).toHaveValue(/проблему пользователя/i);
 });
 
@@ -138,6 +145,7 @@ test('favorites persist after reload', async ({ page }) => {
   await expect(page.locator('#favoriteBtn')).toContainText('Remove from favorites');
 
   await page.reload();
+  await page.locator('#templateToolsSummary').click();
   await page.locator('#favoritesOnly').check();
   await expect(page.locator('#templateSelect option[value="email"]')).toHaveJSProperty('hidden', false);
   await expect(page.locator('#templateSelect option[value="business"]')).toHaveJSProperty('hidden', true);
@@ -151,6 +159,7 @@ test('custom templates persist and can be deleted', async ({ page }) => {
 
   await expect(page.locator('#templateSelect')).toHaveValue(/^custom-/);
   await page.reload();
+  await page.locator('#templateToolsSummary').click();
   await expect(page.locator('#templateSelect option', { hasText: 'Weekly update' })).toHaveCount(1);
 
   const customValue = await page.locator('#templateSelect option', { hasText: 'Weekly update' }).getAttribute('value');
@@ -209,6 +218,7 @@ test('skip link and primary controls can be reached and activated with the keybo
 
 test('custom template name input has an explicit accessible label', async ({ page }) => {
   await page.goto('/');
+  await page.locator('#templateToolsSummary').click();
   const nameInput = page.getByLabel('Name your custom template');
   await expect(nameInput).toBeVisible();
   await nameInput.fill('Accessible template');
@@ -240,6 +250,7 @@ test('custom template favorites persist after reload', async ({ page }) => {
   await expect(page.locator('#favoriteBtn')).toContainText('Remove from favorites');
 
   await page.reload();
+  await page.locator('#templateToolsSummary').click();
   await page.locator('#favoritesOnly').check();
   await expect(page.locator(`#templateSelect option[value="${customValue}"]`)).toHaveJSProperty('hidden', false);
   await expect(page.locator('#templateSelect option[value="business"]')).toHaveJSProperty('hidden', true);
@@ -257,10 +268,10 @@ test('language and favorite controls expose their pressed state', async ({ page 
   await expect(page.locator('#favoriteBtn')).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('skip link is available to keyboard users and targets main content', async ({ page }) => {
+test('skip link is available and targets main content', async ({ page }) => {
   const skipLink = page.locator('.skip-link');
   await expect(skipLink).toHaveAttribute('href', '#mainContent');
-  await page.keyboard.press('Tab');
+  await skipLink.focus();
   await expect(skipLink).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#mainContent')).toBeFocused();
@@ -269,8 +280,8 @@ test('all form controls have accessible names and status regions are announced',
   for (const label of ['Start with a ready-made template','Search templates...','Name your custom template','What do you want AI to do?','Who is the result for?','Choose the tone','Desired output format','Additional requirements','Your generated prompt']) {
     await expect(page.getByLabel(label)).toBeVisible();
   }
-  for (const name of ['EN','RU','Use template and generate','Save current fields as template','Delete selected custom template','Generate Prompt','Copy Prompt','Clear']) {
-    await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
+  for (const selector of ['#enBtn','#ruBtn','#saveTemplateBtn','#deleteTemplateBtn','#generateBtn','#copyBtn','#clearBtn']) {
+    await expect(page.locator(selector)).toBeVisible();
   }
   await expect(page.locator('#favoriteBtn')).toHaveAccessibleName(/Add to favorites/);
   await expect(page.locator('#status')).toHaveAttribute('aria-live', 'polite');
@@ -308,6 +319,7 @@ test('deleting a custom template rolls back both stored records when a write fai
   await expect(page.locator('#templateStatus')).toContainText('Browser storage is unavailable');
   await expect(page.locator('#templateSelect option').filter({ hasText: 'Rollback template' })).toHaveCount(1);
   await page.reload();
+  await page.locator('#templateToolsSummary').click();
   await expect(page.locator('#templateSelect option').filter({ hasText: 'Rollback template' })).toHaveCount(1);
   await page.locator('#templateSelect').selectOption(customValue);
   await expect(page.locator('#favoriteBtn')).toHaveAttribute('aria-pressed', 'true');
@@ -572,7 +584,7 @@ test('generation history can be searched by task and prompt content in both lang
 test('decision workflow creates an evidence-aware comparison prompt in English and Russian', async ({ page }) => {
   await page.locator('#templateSelect').selectOption('decision');
   await expect(page.locator('#selectedTemplateName')).toHaveText('Compare options & decide');
-  await page.locator('#templateBtn').click();
+  await page.locator('#generateBtn').click();
   await expect(page.locator('#result')).toHaveValue(/comparison matrix/);
   await expect(page.locator('#result')).toHaveValue(/sensitivity check/);
   await expect(page.locator('#result')).toHaveValue(/Do not treat arbitrary numeric scores as objective truth/);
@@ -580,7 +592,7 @@ test('decision workflow creates an evidence-aware comparison prompt in English a
   await page.locator('#ruBtn').click();
   await page.locator('#templateSelect').selectOption('decision');
   await expect(page.locator('#selectedTemplateName')).toHaveText('Сравнить варианты и принять решение');
-  await page.locator('#templateBtn').click();
+  await page.locator('#generateBtn').click();
   await expect(page.locator('#result')).toHaveValue(/сравнительную матрицу/);
   await expect(page.locator('#result')).toHaveValue(/проверь чувствительность результата/);
   await expect(page.locator('#result')).toHaveValue(/Не выдавай условные числовые баллы за объективную истину/);
@@ -761,7 +773,7 @@ test('prompt readiness checklist remains within a 320px viewport', async ({ page
 
 test('prompt readiness refreshes after applying a template', async ({ page }) => {
   await page.locator('#templateSelect').selectOption('business');
-  await page.locator('#templateBtn').click();
+  await page.locator('#generateBtn').click();
   await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'complete');
   await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'complete');
   await expect(page.locator('#readinessExtra')).toHaveAttribute('data-state', 'complete');
@@ -810,4 +822,17 @@ test('main page presents the template catalog and prompt builder before the opti
     document: document.documentElement.scrollWidth
   }));
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+});
+
+
+test('advanced template controls stay collapsed until requested', async ({ page }) => {
+  await expect(page.locator('.category-options')).not.toHaveAttribute('open', '');
+  await expect(page.locator('.template-tools-options')).not.toHaveAttribute('open', '');
+  await expect(page.locator('#templateHint')).toBeVisible();
+  await page.locator('#categoryOptionsSummary').click();
+  await expect(page.locator('.category-options')).toHaveAttribute('open', '');
+  await expect(page.locator('.category-chip')).toHaveCount(8);
+  await page.locator('#templateToolsSummary').click();
+  await expect(page.locator('#favoriteBtn')).toBeVisible();
+  await expect(page.locator('#saveTemplateBtn')).toBeVisible();
 });

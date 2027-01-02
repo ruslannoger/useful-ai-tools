@@ -118,7 +118,7 @@ document.getElementById('customNameLabel').textContent=t.customNameLabel;
 document.getElementById('saveTemplateBtn').textContent=t.saveCustom;
 document.getElementById('deleteTemplateBtn').textContent=t.deleteCustom;
 refreshTemplateControls();
-document.getElementById('templateBtn').textContent=t.templateButton;
+
 const templateNames=lang==='ru'?{business:'Бизнес-план',social:'Контент для соцсетей',learning:'План обучения',coding:'Проверка кода',resume:'Резюме',email:'Деловое письмо',interview:'Подготовка к собеседованию',research:'План исследования',presentation:'План презентации',meeting:'Повестка встречи',marketing:'Маркетинговая стратегия',product:'Описание продукта',customer:'Ответ клиенту',translation:'Перевод и адаптация',data:'Анализ данных',travel:'План путешествия',project:'План проекта',budget:'Бюджет проекта',productbrief:'Продуктовое описание',roadmap:'Дорожная карта продукта',decision:'Сравнить варианты и принять решение'}:{business:'Business plan',social:'Social media content',learning:'Learning plan',coding:'Debug and explain code',resume:'CV and resume',email:'Professional email',interview:'Interview preparation',research:'Research outline',presentation:'Presentation plan',meeting:'Meeting agenda',marketing:'Marketing strategy',product:'Product description',customer:'Customer support reply',translation:'Translation and localization',data:'Data analysis',travel:'Travel itinerary',project:'Project plan',budget:'Project budget',productbrief:'Product brief',roadmap:'Product roadmap',decision:'Compare options & decide'};
 [...document.getElementById('templateSelect').options].forEach(o=>{if(templateNames[o.value])o.textContent=templateNames[o.value];});
 document.getElementById('taskLabel').textContent=t.task;
@@ -520,7 +520,7 @@ document.getElementById('tone').value=preset.tone;
 document.getElementById('format').value=preset.format;
 document.getElementById('extra').value=preset.extra;
 refreshTemplateControls();
-generate();
+syncPromptReadiness();
 }
 
 function generate(saveToHistory=true){
@@ -610,6 +610,7 @@ if(!card)return;
 document.getElementById('templateSelect').value=card.dataset.templateId;
 refreshTemplateControls();
 renderTemplateCards();
+applyTemplate();
 });
 document.getElementById('templateCategories').addEventListener('click',event=>{
 const button=event.target.closest('button[data-category]');
@@ -622,8 +623,8 @@ chip.setAttribute('aria-pressed',String(active));
 });
 filterTemplates();
 });
-document.getElementById('templateSelect').addEventListener('change',()=>{refreshTemplateControls();renderTemplateCards();});
-document.getElementById('templateBtn').addEventListener('click',applyTemplate);
+document.getElementById('templateSelect').addEventListener('change',()=>{refreshTemplateControls();renderTemplateCards();applyTemplate();});
+
 document.getElementById('favoriteBtn').addEventListener('click',toggleFavorite);
 document.getElementById('favoritesOnly').addEventListener('change',filterTemplates);
 document.getElementById('saveTemplateBtn').addEventListener('click',saveCustomTemplate);
