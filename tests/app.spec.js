@@ -709,7 +709,7 @@ test('first-run guide explains the three-step workflow and local-only behavior i
   await expect(page.locator('#gettingStartedNote')).toContainText('does not send them to an AI model');
   await page.locator('#ruBtn').click();
   await expect(page.locator('#gettingStartedHeading')).toHaveText('От задачи к готовому промпту');
-  await expect(page.locator('#gettingStartedStep1Link')).toHaveText('Посмотреть шаблоны');
+  await expect(page.locator('#gettingStartedStep1Link')).toHaveText('Промпт для итогов встречи');
   await expect(page.locator('#gettingStartedStep2Title')).toHaveText('Добавьте контекст');
   await expect(page.locator('#gettingStartedNote')).toContainText('не отправляет их в ИИ-модель');
 });
