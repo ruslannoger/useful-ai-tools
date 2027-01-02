@@ -93,6 +93,7 @@ test('rejects backups larger than 2 MB without changing existing data', async ({
 });
 
 test('applies collection limits and restores imported data after reload', async ({ page }) => {
+  const builtInTemplateIds = await page.locator('#templateSelect option').evaluateAll(options => options.map(option => option.value));
   const entry = index => ({
     id:`entry-${index}`, prompt:`Prompt ${index}`, task:'A task', audience:'Readers',
     tone:'Professional', format:'Short summary', extra:'', createdAt:1700000000000 + index
@@ -100,7 +101,7 @@ test('applies collection limits and restores imported data after reload', async 
   const backup = {
     app:'Useful AI Tools', schemaVersion:1, exportedAt:'2027-01-01T00:00:00.000Z',
     data:{
-      favorites:['business','unknown-template'],
+      favorites:[...builtInTemplateIds,'unknown-template'],
       customTemplates:Array.from({length:101},(_,index)=>({
         id:`custom-${index}`,name:`Custom ${index}`,
         data:{task:'A task',audience:'Readers',tone:'Professional',format:'Short summary',extra:''}
@@ -120,7 +121,7 @@ test('applies collection limits and restores imported data after reload', async 
     history:JSON.parse(localStorage.getItem('useful-ai-tools-generation-history-v1')),
     library:JSON.parse(localStorage.getItem('useful-ai-tools-saved-prompts-v1'))
   }));
-  expect(restored.favorites).toEqual(['business']);
+  expect(restored.favorites).toEqual(builtInTemplateIds);
   expect(restored.custom).toHaveLength(100);
   expect(restored.history).toHaveLength(20);
   expect(restored.library).toHaveLength(100);
