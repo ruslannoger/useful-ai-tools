@@ -92,7 +92,7 @@ test('rejects backups larger than 2 MB without changing existing data', async ({
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('useful-ai-tools-favorites-v1')))).toEqual(['business']);
 });
 
-test('applies collection limits and restores imported data after reload', async ({ page }) => {
+test('rejects collections beyond supported limits instead of silently truncating the backup', async ({ page }) => {
   const builtInTemplateIds = await page.locator('#templateSelect option').evaluateAll(options => options.map(option => option.value));
   const entry = index => ({
     id:`entry-${index}`, prompt:`Prompt ${index}`, task:'A task', audience:'Readers',
@@ -101,7 +101,7 @@ test('applies collection limits and restores imported data after reload', async 
   const backup = {
     app:'Useful AI Tools', schemaVersion:1, exportedAt:'2027-01-01T00:00:00.000Z',
     data:{
-      favorites:[...builtInTemplateIds,'unknown-template'],
+      favorites:builtInTemplateIds,
       customTemplates:Array.from({length:101},(_,index)=>({
         id:`custom-${index}`,name:`Custom ${index}`,
         data:{task:'A task',audience:'Readers',tone:'Professional',format:'Short summary',extra:''}
@@ -110,20 +110,16 @@ test('applies collection limits and restores imported data after reload', async 
       library:Array.from({length:105},(_,index)=>entry(index))
     }
   };
+  await page.evaluate(() => localStorage.setItem('useful-ai-tools-generation-history-v1', JSON.stringify([{
+    id:'keep-existing',prompt:'Existing prompt',task:'Existing task',audience:'',tone:'Professional',
+    format:'Short summary',extra:'',createdAt:1700000000000
+  }])));
   await page.locator('#importDataFile').setInputFiles({
     name:'large-collections.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))
   });
-  await expect(page.locator('#backupStatus')).toContainText('Backup restored');
-  await page.reload();
-  const restored = await page.evaluate(() => ({
-    favorites:JSON.parse(localStorage.getItem('useful-ai-tools-favorites-v1')),
-    custom:JSON.parse(localStorage.getItem('useful-ai-tools-custom-templates-v1')),
-    history:JSON.parse(localStorage.getItem('useful-ai-tools-generation-history-v1')),
-    library:JSON.parse(localStorage.getItem('useful-ai-tools-saved-prompts-v1'))
-  }));
-  expect(restored.favorites).toEqual(builtInTemplateIds);
-  expect(restored.custom).toHaveLength(100);
-  expect(restored.history).toHaveLength(20);
-  expect(restored.library).toHaveLength(100);
-  expect(restored.library[99].prompt).toBe('Prompt 99');
+  await expect(page.locator('#backupStatus')).toContainText('Import failed');
+  const history = await page.evaluate(() => JSON.parse(localStorage.getItem('useful-ai-tools-generation-history-v1')));
+  expect(history).toHaveLength(1);
+  expect(history[0].id).toBe('keep-existing');
+  expect(await page.evaluate(() => localStorage.getItem('useful-ai-tools-custom-templates-v1'))).toBeNull();
 });
