@@ -703,7 +703,7 @@ test('first-run guide explains the three-step workflow and local-only behavior i
   await expect(page.locator('.getting-started-steps')).toBeHidden();
   await expect(page.locator('#templateCards')).toBeVisible();
   await expect(page.locator('#builderHeading')).toBeVisible();
-  await expect(page.locator('#gettingStartedStep1Link')).toHaveAttribute('href', '#templateSearch');
+  await expect(page.locator('#gettingStartedStep1Link')).toHaveAttribute('href', '#meetingNotes');
   await expect(page.locator('#gettingStartedStep2Link')).toHaveAttribute('href', '#task');
   await expect(page.locator('#gettingStartedStep3Link')).toHaveAttribute('href', '#generateBtn');
   await expect(page.locator('#gettingStartedNote')).toContainText('does not send them to an AI model');
