@@ -70,7 +70,7 @@ jobs:
           required_metadata = (
               '<link rel="canonical" href="https://ruslannoger.github.io/useful-ai-tools/">',
               '<meta property="og:type" content="website">',
-              '<meta property="og:title" content="Useful AI Tools — AI Prompt Builder">',
+              '<meta property="og:title" content="Useful AI Tools — AI Request Builder">',
               '<meta property="og:description"',
               '<meta property="og:url" content="https://ruslannoger.github.io/useful-ai-tools/">',
               '<meta name="twitter:card" content="summary">',
