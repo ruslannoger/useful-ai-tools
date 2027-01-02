@@ -672,6 +672,132 @@ test('rejects backup entries with out-of-range timestamps without replacing exis
 
 
 
+test('rejects malformed saved-prompt metadata without replacing the existing library', async ({ page }) => {
+  const existingEntry = {
+    id: 'existing-library-entry',
+    prompt: 'Existing safe prompt',
+    task: 'Existing safe task',
+    audience: 'General audience',
+    tone: 'Professional',
+    format: 'Step-by-step guide',
+    extra: '',
+    title: 'Existing safe item',
+    tags: 'safe',
+    notes: 'Keep this entry',
+    createdAt: 1700000000000
+  };
+  await page.evaluate(entry => {
+    localStorage.setItem('useful-ai-tools-saved-prompts-v1', JSON.stringify([entry]));
+  }, existingEntry);
+  await page.reload();
+  await expect(page.locator('.saved-prompt-item')).toHaveCount(1);
+
+  const invalidEntry = {
+    ...existingEntry,
+    id: 'malformed-library-entry',
+    tags: { category: 'not-a-string' }
+  };
+  const backup = {
+    app: 'Useful AI Tools',
+    schemaVersion: 1,
+    exportedAt: new Date().toISOString(),
+    data: { favorites: [], customTemplates: [], history: [], library: [invalidEntry] }
+  };
+  await page.locator('#importDataFile').setInputFiles({
+    name: 'malformed-library-metadata.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(backup))
+  });
+
+  await expect(page.locator('#backupStatus')).toContainText('Import failed');
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('useful-ai-tools-saved-prompts-v1')));
+  expect(stored).toHaveLength(1);
+  expect(stored[0].id).toBe('existing-library-entry');
+  await page.reload();
+  await expect(page.locator('.saved-prompt-item')).toContainText('Existing safe item');
+});
+
+test('rejects duplicate IDs in a backup collection without overwriting existing data', async ({ page }) => {
+  const existingEntry = {
+    id: 'preserved-library-entry',
+    prompt: 'Preserved prompt',
+    task: 'Preserved task',
+    audience: 'General audience',
+    tone: 'Professional',
+    format: 'Step-by-step guide',
+    extra: '',
+    createdAt: 1700000000000
+  };
+  await page.evaluate(entry => {
+    localStorage.setItem('useful-ai-tools-saved-prompts-v1', JSON.stringify([entry]));
+  }, existingEntry);
+
+  const duplicateA = {
+    id: 'duplicate-entry',
+    prompt: 'First prompt',
+    task: 'First task',
+    audience: 'General audience',
+    tone: 'Professional',
+    format: 'Step-by-step guide',
+    extra: '',
+    createdAt: 1700000000000
+  };
+  const duplicateB = { ...duplicateA, prompt: 'Second prompt', task: 'Second task' };
+  const backup = {
+    app: 'Useful AI Tools',
+    schemaVersion: 1,
+    exportedAt: new Date().toISOString(),
+    data: { favorites: [], customTemplates: [], history: [], library: [duplicateA, duplicateB] }
+  };
+  await page.locator('#importDataFile').setInputFiles({
+    name: 'duplicate-library-ids.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(backup))
+  });
+
+  await expect(page.locator('#backupStatus')).toContainText('Import failed');
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('useful-ai-tools-saved-prompts-v1')));
+  expect(stored).toHaveLength(1);
+  expect(stored[0].id).toBe('preserved-library-entry');
+});
+
+test('preserves saved prompts whose custom template was deleted before backup', async ({ page }) => {
+  const legacyEntry = {
+    id: 'legacy-custom-entry',
+    prompt: 'Prompt from a deleted custom template',
+    task: 'Restore this saved task',
+    audience: 'General audience',
+    tone: 'Professional',
+    format: 'Step-by-step guide',
+    extra: '',
+    templateId: 'custom-no-longer-present',
+    templateName: 'Old custom template',
+    createdAt: 1700000000000
+  };
+  const backup = {
+    app: 'Useful AI Tools',
+    schemaVersion: 1,
+    exportedAt: new Date().toISOString(),
+    data: { favorites: [], customTemplates: [], history: [legacyEntry], library: [legacyEntry] }
+  };
+  await page.locator('#importDataFile').setInputFiles({
+    name: 'deleted-custom-template-reference.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(backup))
+  });
+
+  await expect(page.locator('#backupStatus')).toContainText('Backup restored');
+  const stored = await page.evaluate(() => ({
+    history: JSON.parse(localStorage.getItem('useful-ai-tools-generation-history-v1')),
+    library: JSON.parse(localStorage.getItem('useful-ai-tools-saved-prompts-v1'))
+  }));
+  expect(stored.history[0].templateId).toBe('');
+  expect(stored.library[0].templateId).toBe('');
+  await page.reload();
+  await page.locator('.saved-prompt-item [data-action="restore-saved"]').click();
+  await expect(page.locator('#task')).toHaveValue('Restore this saved task');
+});
+
 test('meeting follow-up workflow builds a structured prompt from notes', async ({ page }) => {
   await page.locator('#meetingNotes').fill('Discussed pilot launch. Alex will confirm the timeline by Friday. Budget approval is still open.');
   await page.locator('#meetingAudience').fill('Project team and client');
