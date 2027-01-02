@@ -134,3 +134,5 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid #334155;color:#94a3
 .template-catalog{margin:0;border:0;padding:0}
 .template-catalog>summary{display:flex;width:100%;margin:0;color:#f8fafc;font-size:14px;font-weight:700}
 .template-catalog[open]>summary{margin-bottom:12px}
+
+.clipboard-fallback-input{position:fixed;left:-10000px;top:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
