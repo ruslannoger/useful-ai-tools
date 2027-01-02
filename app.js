@@ -345,8 +345,8 @@ async function copyWorkspacePrompt(prompt){
   status.textContent=translations[lang].promptCopied;
  }catch(error){status.textContent=translations[lang].copyFailed;}
 }
-function restoreHistoryEntry(id){
- const entry=generationHistory.find(item=>item.id===id);if(!entry)return;
+function restorePromptEntry(entry){
+ if(!entry)return;
  document.getElementById('promptOptions')?.setAttribute('open','');
  document.getElementById('task').value=entry.task;
  document.getElementById('audience').value=entry.audience;
@@ -356,6 +356,12 @@ function restoreHistoryEntry(id){
  document.getElementById('result').value=entry.prompt;
  document.getElementById('status').textContent=translations[lang].ready;
  document.getElementById('builderHeading').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function restoreHistoryEntry(id){
+ restorePromptEntry(generationHistory.find(item=>item.id===id));
+}
+function restoreSavedPrompt(id){
+ restorePromptEntry(savedPrompts.find(item=>item.id===id));
 }
 function deleteHistoryEntry(id){
  const next=generationHistory.filter(item=>item.id!==id);
@@ -638,7 +644,7 @@ document.getElementById('savedPromptTagFilter').addEventListener('change',render
 document.getElementById('savedPromptSort').addEventListener('change',renderSavedPrompts);
 document.getElementById('savedPromptList').addEventListener('click',event=>{
  const button=event.target.closest('button[data-action]');const item=event.target.closest('.saved-prompt-item');if(!button||!item)return;
- if(button.dataset.action==='restore-saved')restoreHistoryEntry(item.dataset.savedPromptId);
+ if(button.dataset.action==='restore-saved')restoreSavedPrompt(item.dataset.savedPromptId);
  if(button.dataset.action==='edit-saved')editSavedPrompt(item.dataset.savedPromptId);
  if(button.dataset.action==='remove-saved')removeSavedPrompt(item.dataset.savedPromptId);
 });
