@@ -662,7 +662,7 @@ test('generation history can be searched by task and prompt content in both lang
 
   await page.locator('#ruBtn').click();
   await expect(page.locator('#historySearch')).toHaveAttribute('placeholder', 'Поиск по истории запросов...');
-  await expect(page.locator('#historyNoResults')).toHaveText('В истории нет совпадений.');
+  await expect(page.locator('#historyNoResults')).toHaveText('В истории запросов нет совпадений.');
 
   await page.locator('#historySearch').fill('');
   await expect(page.locator('.history-item')).toHaveCount(2);
