@@ -98,26 +98,9 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid #334155;color:#94a3
 
 
 /* First-run orientation */
-.getting-started{margin:24px 0 30px;padding:clamp(18px,3vw,26px);border:1px solid #3b506c;border-radius:18px;background:rgba(20,32,49,.72)}
-.getting-started .section-heading{margin-bottom:18px}
-.getting-started-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
-.getting-started-steps li{display:flex;gap:12px;min-width:0;padding:15px;border:1px solid #334b68;border-radius:12px;background:#1e293b}
-.getting-started-number{flex:0 0 auto;color:#7dd3fc;font-size:12px;font-weight:800;letter-spacing:.08em}
-.getting-started-steps h3{margin:0 0 5px;color:#f8fafc;font-size:15px}
-.getting-started-steps p{margin:0 0 10px;color:#b9c9dd;font-size:12px;line-height:1.5}
-.getting-started-steps a{color:#93c5fd;font-size:13px;font-weight:700;text-underline-offset:3px}
-.getting-started-steps a:hover{color:#bfdbfe}
-.getting-started-note{margin:14px 0 0;color:#9fb3ca;font-size:12px}
-@media(max-width:680px){.getting-started-steps{grid-template-columns:1fr}.getting-started-steps li{padding:13px}}
 
 
 /* Simplified primary path: templates, builder, then optional workflows */
-.getting-started{margin:18px 0 16px;padding:0;border:0;border-radius:0;background:transparent}
-.getting-started .section-heading{margin:0;padding:0 0 12px;border-bottom:1px solid #334155}
-.getting-started .section-heading h2{margin:4px 0;font-size:clamp(21px,3vw,26px)}
-.getting-started .section-heading p{font-size:14px}
-.getting-started-steps{display:none}
-.getting-started-note{margin:8px 0 0;font-size:11px}
 .template-box{margin:16px 0;padding:18px}
 .template-grid{max-height:360px;overflow:auto;padding:2px 4px 8px 2px;overscroll-behavior:contain}
 .category-filter{margin:10px 0}
@@ -145,3 +128,5 @@ footer{margin-top:38px;padding-top:18px;border-top:1px solid #334155;color:#94a3
 .template-tools-options .template-tools{margin-top:8px}
 .template-hint{margin:10px 0 0;color:#9fb3ca;font-size:12px}
 .category-options .category-filter{margin:12px 0 4px}
+
+.capability-note{margin:8px 0 18px;color:#9fb3ca;font-size:12px;line-height:1.5}
