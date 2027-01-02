@@ -1,4 +1,12 @@
-let lang='en';
+const LANGUAGE_KEY='useful-ai-tools-language-v1';
+function getInitialLanguage(){
+ try{
+  const saved=localStorage.getItem(LANGUAGE_KEY);
+  if(saved==='en'||saved==='ru')return saved;
+ }catch(error){}
+ return typeof navigator!=='undefined'&&String(navigator.language||'').toLowerCase().startsWith('ru')?'ru':'en';
+}
+let lang=getInitialLanguage();
 let activeTemplateCategory='all';
 let hasAppliedTemplate=false;
 let clearedHistorySnapshot=null;
@@ -88,7 +96,8 @@ const formatValues={
 };
 
 function setLang(value){
-lang=value;
+lang=value==='ru'?'ru':'en';
+try{localStorage.setItem(LANGUAGE_KEY,lang);}catch(error){}
 const t=translations[lang];
 document.documentElement.lang=lang;
 document.getElementById('subtitle').textContent=t.subtitle;
@@ -681,7 +690,7 @@ document.getElementById('historyList').addEventListener('click',event=>{
  if(button.dataset.action==='copy-history'){const entry=generationHistory.find(value=>value.id===item.dataset.historyId);if(entry)copyWorkspacePrompt(entry.prompt);}
  if(button.dataset.action==='delete')deleteHistoryEntry(item.dataset.historyId);
 });
-setLang('en');
+setLang(lang);
 
 
 (() => {
