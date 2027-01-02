@@ -202,10 +202,26 @@ test('product sections and builder heading adapt to Russian', async ({ page }) =
 });
 
 test('switches interface language to Russian', async ({ page }) => {
+  await expect(page.locator('#pageTitle')).toHaveText('AI Request Builder');
   await page.locator('#ruBtn').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  await expect(page.locator('#pageTitle')).toHaveText('Подготовка запросов для ИИ');
   await expect(page.locator('#generateBtn')).toHaveText('Подготовить запрос');
   await expect(page.locator('#taskLabel')).toHaveText('С чем вам нужна помощь?');
+  await expect(page.locator('#resultLabel')).toHaveText('Готовый запрос для ИИ-помощника');
+  await page.reload();
+  await expect(page.locator('#pageTitle')).toHaveText('Подготовка запросов для ИИ');
+});
+
+test('main flow uses everyday request language in both locales', async ({ page }) => {
+  await expect(page.locator('#generateBtn')).toHaveText('Prepare request');
+  await expect(page.locator('#resultLabel')).toHaveText('Ready-to-use request for your AI assistant');
+  await expect(page.locator('#copyBtn')).toHaveText('Copy request');
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#generateBtn')).toHaveText('Подготовить запрос');
+  await expect(page.locator('#resultLabel')).toHaveText('Готовый запрос для ИИ-помощника');
+  await expect(page.locator('#copyBtn')).toHaveText('Скопировать запрос');
+  await expect(page.locator('#capabilityNote')).toContainText('Инструмент готовит запрос');
 });
 
 test('main controls remain usable at a narrow mobile viewport', async ({ page }) => {
