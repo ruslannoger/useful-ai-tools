@@ -740,7 +740,6 @@ setLang('en');
       library
     };
   };
-  };
   const writeBatch = entries => {
     const previous = new Map();
     try {
