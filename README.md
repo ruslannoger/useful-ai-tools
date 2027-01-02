@@ -25,10 +25,10 @@ AI Prompt Builder turns a task description into a structured prompt that you can
 
 1. Open the [live demo](https://ruslannoger.github.io/useful-ai-tools/).
 2. Choose English or Russian.
-3. Search or filter the templates, or describe your own task.
-4. Set the target audience, tone, output format, and additional requirements.
-5. Select **Generate Prompt**.
-6. Copy the result into your preferred AI assistant. You can later restore it from history or save it to your personal library.
+3. Describe your task in the main field.
+4. Select **Generate Prompt**. Add optional audience, tone, format, or constraints only when they help.
+5. Copy the result into your preferred AI assistant. You can later restore it from history or save it to your personal library.
+6. Browse the optional template catalog when you want a structured starting point.
 
 ### What this project does
 

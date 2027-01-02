@@ -4,9 +4,9 @@ let clearedHistorySnapshot=null;
 
 const translations={
 en:{
-subtitle:'Create better prompts for ChatGPT and other AI assistants.',gettingStartedHeading:'From task to a ready-to-use prompt',gettingStartedDescription:'Choose a starting point, add context, then copy the prompt into the AI assistant you use.',gettingStartedStep1Title:'Choose a workflow',gettingStartedStep1Description:'Browse ready-made templates or jump straight to the meeting follow-up prompt.',gettingStartedStep1Link:'Try meeting follow-up',gettingStartedStep2Title:'Add your context',gettingStartedStep2Description:'Describe the task, audience and any constraints. Specific input leads to a more useful prompt.',gettingStartedStep2Link:'Customize a prompt',gettingStartedStep3Title:'Generate and use',gettingStartedStep3Description:'Review the result, copy it, and paste it into ChatGPT or another AI assistant.',gettingStartedStep3Link:'Go to prompt builder',gettingStartedNote:'Your prompts stay in this browser. This tool prepares prompts; it does not send them to an AI model.',libraryHeading:'Saved prompts',libraryDescription:'Keep useful prompts in your personal library on this browser.',libraryEmpty:'Save a prompt from your history to build your library.',librarySearch:'Search saved prompts...',librarySort:'Sort saved prompts',tagFilterAll:'All tags',tagFilterLabel:'Filter saved prompts by tag',sortNewest:'Newest first',sortOldest:'Oldest first',sortAZ:'A–Z',libraryNoResults:'No saved prompts match your search.',editDetails:'Edit details',titleLabel:'Saved prompt title',saveDetails:'Save details',cancelEdit:'Cancel',tagsLabel:'Tags (comma-separated)',notesLabel:'Personal note',saveToLibrary:'Save to library',savedToLibrary:'Prompt saved to your library.',alreadySaved:'This prompt is already in your library.',removeFromLibrary:'Remove',historyHeading:'Generation history',historyDescription:'Your 20 most recent prompts are saved in this browser only.',historyEmpty:'Generated prompts will appear here.',historySearch:'Search generation history...',historyNoResults:'No history entries match your search.',restorePrompt:'Restore',copyPrompt:'Copy prompt',promptCopied:'Prompt copied to clipboard.',copyFailed:'Could not copy prompt. Select and copy it manually.',deletePrompt:'Delete',clearHistory:'Clear history',undoClearHistory:'Undo clear',historyCleared:'Generation history cleared.',historyRestored:'Generation history restored.',historySaved:'Prompt added to your history.',templateCount:count=>`${count} templates available`,selectedTemplateLabel:'Selected template',templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',builderHeading:'Customize your prompt',builderDescription:'Add the details that will make the result useful.',
+subtitle:'Create better prompts for ChatGPT and other AI assistants.',gettingStartedHeading:'From task to a ready-to-use prompt',gettingStartedDescription:'Choose a starting point, add context, then copy the prompt into the AI assistant you use.',gettingStartedStep1Title:'Choose a workflow',gettingStartedStep1Description:'Browse ready-made templates or jump straight to the meeting follow-up prompt.',gettingStartedStep1Link:'Try meeting follow-up',gettingStartedStep2Title:'Add your context',gettingStartedStep2Description:'Describe the task, audience and any constraints. Specific input leads to a more useful prompt.',gettingStartedStep2Link:'Customize a prompt',gettingStartedStep3Title:'Generate and use',gettingStartedStep3Description:'Review the result, copy it, and paste it into ChatGPT or another AI assistant.',gettingStartedStep3Link:'Go to prompt builder',gettingStartedNote:'Your prompts stay in this browser. This tool prepares prompts; it does not send them to an AI model.',libraryHeading:'Saved prompts',libraryDescription:'Keep useful prompts in your personal library on this browser.',libraryEmpty:'Save a prompt from your history to build your library.',librarySearch:'Search saved prompts...',librarySort:'Sort saved prompts',tagFilterAll:'All tags',tagFilterLabel:'Filter saved prompts by tag',sortNewest:'Newest first',sortOldest:'Oldest first',sortAZ:'A–Z',libraryNoResults:'No saved prompts match your search.',editDetails:'Edit details',titleLabel:'Saved prompt title',saveDetails:'Save details',cancelEdit:'Cancel',tagsLabel:'Tags (comma-separated)',notesLabel:'Personal note',saveToLibrary:'Save to library',savedToLibrary:'Prompt saved to your library.',alreadySaved:'This prompt is already in your library.',removeFromLibrary:'Remove',historyHeading:'Generation history',historyDescription:'Your 20 most recent prompts are saved in this browser only.',historyEmpty:'Generated prompts will appear here.',historySearch:'Search generation history...',historyNoResults:'No history entries match your search.',restorePrompt:'Restore',copyPrompt:'Copy prompt',promptCopied:'Prompt copied to clipboard.',copyFailed:'Could not copy prompt. Select and copy it manually.',deletePrompt:'Delete',clearHistory:'Clear history',undoClearHistory:'Undo clear',historyCleared:'Generation history cleared.',historyRestored:'Generation history restored.',historySaved:'Prompt added to your history.',templateCount:count=>`${count} templates available`,selectedTemplateLabel:'Selected template',templateEmpty:'No templates match your filters.',resetFilters:'Clear filters',taskHelp:'Write one sentence or paste rough notes. You can refine the result afterward.',builderKicker:'YOUR TASK',builderHeading:'Start with your task',builderDescription:'Describe what you need in your own words. Add details only when they help.',promptOptionsSummary:'Add optional details (audience, tone and format)',templateHint:'Templates are optional. Choose one to fill in the task form.',
 task:'What do you want AI to do?',
-template:'Start with a ready-made template',
+template:'Browse templates (optional)',
 searchHint:'Search templates...',categoryLabel:'Filter templates by category',categories:{all:'All categories',business:'Business & marketing',writing:'Writing & communication',learning:'Learning & research',technology:'Technology & data',career:'Career & productivity',lifestyle:'Travel & lifestyle',custom:'Custom templates'},
 favoriteAdd:'☆ Add to favorites',favoriteRemove:'★ Remove from favorites',favoritesOnly:'Show favorites only',customName:'Name your custom template',customNameLabel:'Name your custom template',saveCustom:'Save current fields as template',deleteCustom:'Delete selected custom template',savedCustom:'Custom template saved.',deletedCustom:'Custom template deleted.',nameRequired:'Enter a name for your template.',favoriteSaved:'Favorites updated.',storageError:'Browser storage is unavailable; changes may not persist.',notCustom:'Select one of your custom templates first.',
 templateButton:'Use template and generate',
@@ -37,9 +37,9 @@ extraWord:'ADDITIONAL REQUIREMENTS:',
 instruction:'Give a clear, accurate and actionable response. State important assumptions, distinguish verified facts from estimates or opinions, and explain uncertainty. For research, use reliable and current sources and cite them. Check calculations and internal consistency. If essential information is missing, ask focused clarifying questions instead of guessing.'
 },
 ru:{
-subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',gettingStartedHeading:'От задачи к готовому промпту',gettingStartedDescription:'Выберите сценарий, добавьте контекст, затем скопируйте промпт в используемый ИИ-помощник.',gettingStartedStep1Title:'Выберите сценарий',gettingStartedStep1Description:'Выберите готовый шаблон или сразу перейдите к промпту для итогов встречи.',gettingStartedStep1Link:'Промпт для итогов встречи',gettingStartedStep2Title:'Добавьте контекст',gettingStartedStep2Description:'Опишите задачу, аудиторию и ограничения. Чем точнее вводные, тем полезнее промпт.',gettingStartedStep2Link:'Настроить промпт',gettingStartedStep3Title:'Создайте и используйте',gettingStartedStep3Description:'Проверьте результат, скопируйте его и вставьте в ChatGPT или другой ИИ-помощник.',gettingStartedStep3Link:'Перейти к конструктору',gettingStartedNote:'Промпты остаются в этом браузере. Инструмент готовит запросы, но не отправляет их в ИИ-модель.',libraryHeading:'Сохранённые промпты',libraryDescription:'Полезные запросы сохраняются в личной библиотеке этого браузера.',libraryEmpty:'Сохраните запрос из истории, чтобы создать свою библиотеку.',librarySearch:'Поиск по сохранённым промптам...',librarySort:'Сортировка сохранённых промптов',tagFilterAll:'Все теги',tagFilterLabel:'Фильтр сохранённых промптов по тегу',sortNewest:'Сначала новые',sortOldest:'Сначала старые',sortAZ:'А–Я',libraryNoResults:'Поиск не дал результатов.',editDetails:'Изменить детали',titleLabel:'Название сохранённого промпта',saveDetails:'Сохранить',cancelEdit:'Отмена',tagsLabel:'Теги (через запятую)',notesLabel:'Личная заметка',saveToLibrary:'В библиотеку',savedToLibrary:'Запрос сохранён в библиотеке.',alreadySaved:'Этот запрос уже есть в библиотеке.',removeFromLibrary:'Удалить',historyHeading:'История генераций',historyDescription:'Последние 20 запросов сохраняются только в этом браузере.',historyEmpty:'Созданные запросы будут отображаться здесь.',historySearch:'Поиск по истории генераций...',historyNoResults:'В истории нет совпадений.',restorePrompt:'Восстановить',copyPrompt:'Скопировать промпт',promptCopied:'Промпт скопирован.',copyFailed:'Не удалось скопировать. Выделите и скопируйте промпт вручную.',deletePrompt:'Удалить',clearHistory:'Очистить историю',undoClearHistory:'Отменить очистку',historyCleared:'История генераций очищена.',historyRestored:'История генераций восстановлена.',historySaved:'Запрос добавлен в историю.',templateCount:count=>`Доступно шаблонов: ${count}`,selectedTemplateLabel:'Выбранный шаблон',templateEmpty:'По вашим фильтрам ничего не найдено.',resetFilters:'Сбросить фильтры',builderHeading:'Настройте свой запрос',builderDescription:'Добавьте детали, которые сделают результат полезнее.',
+subtitle:'Создавайте качественные запросы для ChatGPT и других ИИ-помощников.',gettingStartedHeading:'От задачи к готовому промпту',gettingStartedDescription:'Выберите сценарий, добавьте контекст, затем скопируйте промпт в используемый ИИ-помощник.',gettingStartedStep1Title:'Выберите сценарий',gettingStartedStep1Description:'Выберите готовый шаблон или сразу перейдите к промпту для итогов встречи.',gettingStartedStep1Link:'Промпт для итогов встречи',gettingStartedStep2Title:'Добавьте контекст',gettingStartedStep2Description:'Опишите задачу, аудиторию и ограничения. Чем точнее вводные, тем полезнее промпт.',gettingStartedStep2Link:'Настроить промпт',gettingStartedStep3Title:'Создайте и используйте',gettingStartedStep3Description:'Проверьте результат, скопируйте его и вставьте в ChatGPT или другой ИИ-помощник.',gettingStartedStep3Link:'Перейти к конструктору',gettingStartedNote:'Промпты остаются в этом браузере. Инструмент готовит запросы, но не отправляет их в ИИ-модель.',libraryHeading:'Сохранённые промпты',libraryDescription:'Полезные запросы сохраняются в личной библиотеке этого браузера.',libraryEmpty:'Сохраните запрос из истории, чтобы создать свою библиотеку.',librarySearch:'Поиск по сохранённым промптам...',librarySort:'Сортировка сохранённых промптов',tagFilterAll:'Все теги',tagFilterLabel:'Фильтр сохранённых промптов по тегу',sortNewest:'Сначала новые',sortOldest:'Сначала старые',sortAZ:'А–Я',libraryNoResults:'Поиск не дал результатов.',editDetails:'Изменить детали',titleLabel:'Название сохранённого промпта',saveDetails:'Сохранить',cancelEdit:'Отмена',tagsLabel:'Теги (через запятую)',notesLabel:'Личная заметка',saveToLibrary:'В библиотеку',savedToLibrary:'Запрос сохранён в библиотеке.',alreadySaved:'Этот запрос уже есть в библиотеке.',removeFromLibrary:'Удалить',historyHeading:'История генераций',historyDescription:'Последние 20 запросов сохраняются только в этом браузере.',historyEmpty:'Созданные запросы будут отображаться здесь.',historySearch:'Поиск по истории генераций...',historyNoResults:'В истории нет совпадений.',restorePrompt:'Восстановить',copyPrompt:'Скопировать промпт',promptCopied:'Промпт скопирован.',copyFailed:'Не удалось скопировать. Выделите и скопируйте промпт вручную.',deletePrompt:'Удалить',clearHistory:'Очистить историю',undoClearHistory:'Отменить очистку',historyCleared:'История генераций очищена.',historyRestored:'История генераций восстановлена.',historySaved:'Запрос добавлен в историю.',templateCount:count=>`Доступно шаблонов: ${count}`,selectedTemplateLabel:'Выбранный шаблон',templateEmpty:'По вашим фильтрам ничего не найдено.',resetFilters:'Сбросить фильтры',taskHelp:'Напишите одно предложение или вставьте черновые заметки. Результат можно доработать позже.',builderKicker:'ВАША ЗАДАЧА',builderHeading:'Начните с описания задачи',builderDescription:'Напишите своими словами, что нужно сделать. Дополнительные детали можно добавить при необходимости.',promptOptionsSummary:'Дополнительные настройки (необязательно)',templateHint:'Шаблоны необязательны. Выберите один, чтобы заполнить форму задачи.',
 task:'Что должен сделать искусственный интеллект?',
-template:'Выберите готовый шаблон',
+template:'Шаблоны (необязательно)',
 searchHint:'Поиск шаблонов...',categoryLabel:'Фильтр шаблонов по категории',categories:{all:'Все категории',business:'Бизнес и маркетинг',writing:'Тексты и коммуникация',learning:'Обучение и исследования',technology:'Технологии и данные',career:'Карьера и продуктивность',lifestyle:'Путешествия и досуг',custom:'Мои шаблоны'},
 favoriteAdd:'☆ В избранное',favoriteRemove:'★ Убрать из избранного',favoritesOnly:'Показывать только избранное',customName:'Название вашего шаблона',customNameLabel:'Название пользовательского шаблона',saveCustom:'Сохранить текущие поля как шаблон',deleteCustom:'Удалить выбранный пользовательский шаблон',savedCustom:'Пользовательский шаблон сохранён.',deletedCustom:'Пользовательский шаблон удалён.',nameRequired:'Введите название шаблона.',favoriteSaved:'Избранное обновлено.',storageError:'Хранилище браузера недоступно; изменения могут не сохраниться.',notCustom:'Сначала выберите пользовательский шаблон.',
 templateButton:'Применить шаблон и создать запрос',
@@ -104,7 +104,10 @@ document.getElementById('clearHistoryBtn').textContent=t.clearHistory;
 document.getElementById('undoClearHistoryBtn').textContent=t.undoClearHistory;
 document.getElementById('undoClearHistoryBtn').hidden=!clearedHistorySnapshot;
 renderHistory();
+document.getElementById('builderKicker').textContent=t.builderKicker;
 document.getElementById('builderHeading').textContent=t.builderHeading;
+document.getElementById('promptOptionsSummary').textContent=t.promptOptionsSummary;
+document.getElementById('templateHint').textContent=t.templateHint;
 document.getElementById('builderDescription').textContent=t.builderDescription;
 document.getElementById('templateLabel').textContent=t.template;
 document.getElementById('templateSearch').placeholder=t.searchHint;
@@ -121,6 +124,7 @@ refreshTemplateControls();
 
 const templateNames=lang==='ru'?{business:'Бизнес-план',social:'Контент для соцсетей',learning:'План обучения',coding:'Проверка кода',resume:'Резюме',email:'Деловое письмо',interview:'Подготовка к собеседованию',research:'План исследования',presentation:'План презентации',meeting:'Повестка встречи',marketing:'Маркетинговая стратегия',product:'Описание продукта',customer:'Ответ клиенту',translation:'Перевод и адаптация',data:'Анализ данных',travel:'План путешествия',project:'План проекта',budget:'Бюджет проекта',productbrief:'Продуктовое описание',roadmap:'Дорожная карта продукта',decision:'Сравнить варианты и принять решение'}:{business:'Business plan',social:'Social media content',learning:'Learning plan',coding:'Debug and explain code',resume:'CV and resume',email:'Professional email',interview:'Interview preparation',research:'Research outline',presentation:'Presentation plan',meeting:'Meeting agenda',marketing:'Marketing strategy',product:'Product description',customer:'Customer support reply',translation:'Translation and localization',data:'Data analysis',travel:'Travel itinerary',project:'Project plan',budget:'Project budget',productbrief:'Product brief',roadmap:'Product roadmap',decision:'Compare options & decide'};
 [...document.getElementById('templateSelect').options].forEach(o=>{if(templateNames[o.value])o.textContent=templateNames[o.value];});
+document.getElementById('taskHelp').textContent=t.taskHelp;
 document.getElementById('taskLabel').textContent=t.task;
 document.getElementById('task').placeholder=t.taskHint;
 document.getElementById('audienceLabel').textContent=t.audience;
@@ -341,22 +345,15 @@ async function copyWorkspacePrompt(prompt){
   status.textContent=translations[lang].promptCopied;
  }catch(error){status.textContent=translations[lang].copyFailed;}
 }
-function syncPromptReadiness(){
- ['task','audience','extra'].forEach(id=>{
-  const field=document.getElementById(id);
-  if(field)field.dispatchEvent(new Event('input',{bubbles:true}));
- });
-}
-
 function restoreHistoryEntry(id){
  const entry=generationHistory.find(item=>item.id===id);if(!entry)return;
+ document.getElementById('promptOptions')?.setAttribute('open','');
  document.getElementById('task').value=entry.task;
  document.getElementById('audience').value=entry.audience;
  document.getElementById('tone').value=entry.tone;
  document.getElementById('format').value=entry.format;
  document.getElementById('extra').value=entry.extra;
  document.getElementById('result').value=entry.prompt;
- syncPromptReadiness();
  document.getElementById('status').textContent=translations[lang].ready;
  document.getElementById('builderHeading').scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -513,6 +510,7 @@ if(empty)empty.hidden=container.children.length>0;
 }
 
 function applyTemplate(){
+document.getElementById('promptOptions')?.setAttribute('open','');
 const id=selectedTemplateId();
 const custom=customTemplates.find(item=>item.id===id);
 const preset=custom?custom.data:promptTemplates[id][lang];
@@ -522,7 +520,6 @@ document.getElementById('tone').value=preset.tone;
 document.getElementById('format').value=preset.format;
 document.getElementById('extra').value=preset.extra;
 refreshTemplateControls();
-syncPromptReadiness();
 }
 
 function generate(saveToHistory=true){
@@ -554,7 +551,6 @@ ${extra}
 ${t.instruction}`;
 
 document.getElementById('result').value=prompt;
- syncPromptReadiness();
  const selectedId=selectedTemplateId();
  const selectedOption=document.querySelector('#templateSelect option:checked');
  const entry={id:`history-${Date.now()}-${Math.random().toString(36).slice(2,7)}`,prompt,task,audience,tone,format,extra,templateId:selectedId,templateName:selectedOption?.textContent||'',createdAt:Date.now()};
@@ -591,7 +587,6 @@ function clearAll(){
 document.getElementById('task').value='';
 document.getElementById('audience').value='';
 document.getElementById('extra').value='';
-syncPromptReadiness();
 document.getElementById('result').value='';
 document.getElementById('status').textContent=translations[lang].cleared;
 document.getElementById('tone').selectedIndex=0;
@@ -613,6 +608,7 @@ document.getElementById('templateSelect').value=card.dataset.templateId;
 refreshTemplateControls();
 renderTemplateCards();
 applyTemplate();
+document.getElementById('builderHeading').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 });
 document.getElementById('templateCategories').addEventListener('click',event=>{
 const button=event.target.closest('button[data-category]');
@@ -869,60 +865,3 @@ setLang('en');
 })();
 
 
-// Live prompt-readiness guidance. This checks only whether useful context is present;
-// it does not score content quality or transmit any field values.
-(() => {
-  const task = document.getElementById('task');
-  const audience = document.getElementById('audience');
-  const extra = document.getElementById('extra');
-  const summary = document.getElementById('readinessSummary');
-  if (!task || !audience || !extra || !summary) return;
-
-  const messages = {
-    en: {
-      start: 'Add a task to begin checking your prompt.',
-      ready: 'A task is provided. You can generate your prompt.',
-      richer: 'A task is provided. Add an audience or constraints if they matter.',
-      task: 'Task description is required',
-      taskDone: 'Task description added',
-      audience: 'Audience helps tailor the result (optional)',
-      audienceDone: 'Audience specified',
-      extra: 'Constraints and context improve precision (optional)',
-      extraDone: 'Additional context provided'
-    },
-    ru: {
-      start: 'Добавьте задачу, чтобы проверить полноту вводных.',
-      ready: 'Задача указана. Можно создавать промпт.',
-      richer: 'Задача указана. При необходимости добавьте аудиторию или ограничения.',
-      task: 'Описание задачи обязательно',
-      taskDone: 'Описание задачи добавлено',
-      audience: 'Аудитория помогает точнее настроить результат (необязательно)',
-      audienceDone: 'Аудитория указана',
-      extra: 'Контекст и ограничения повышают точность (необязательно)',
-      extraDone: 'Дополнительный контекст указан'
-    }
-  };
-
-  const update = () => {
-    const t = messages[lang === 'ru' ? 'ru' : 'en'];
-    document.getElementById('readinessHeading').textContent = lang === 'ru' ? 'Готовность промпта' : 'Prompt readiness';
-    const hasTask = Boolean(task.value.trim());
-    const hasAudience = Boolean(audience.value.trim());
-    const hasExtra = Boolean(extra.value.trim());
-    const setItem = (id, done, required, doneText, emptyText) => {
-      const item = document.getElementById(id);
-      item.dataset.state = done ? 'complete' : (required ? 'missing' : 'optional');
-      item.querySelector('span:last-child').textContent = done ? doneText : emptyText;
-    };
-    setItem('readinessTask', hasTask, true, t.taskDone, t.task);
-    setItem('readinessAudience', hasAudience, false, t.audienceDone, t.audience);
-    setItem('readinessExtra', hasExtra, false, t.extraDone, t.extra);
-    summary.textContent = !hasTask ? t.start : (hasAudience && hasExtra ? t.ready : t.richer);
-    summary.dataset.ready = String(hasTask);
-  };
-
-  [task, audience, extra].forEach(field => field.addEventListener('input', update));
-  document.getElementById('enBtn')?.addEventListener('click', update);
-  document.getElementById('ruBtn')?.addEventListener('click', update);
-  update();
-})();

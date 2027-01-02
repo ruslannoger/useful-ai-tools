@@ -5,8 +5,14 @@ test.beforeEach(async ({ page }, testInfo) => {
   await page.evaluate(() => localStorage.clear());
   await page.reload();
 
-  // Existing regression tests exercise optional controls; expand them by default.
-  // The dedicated disclosure test verifies that both sections start collapsed.
+  // Most existing regression tests exercise secondary controls; expand them in setup.
+  const keepSimple = new Set([
+    'primary task entry starts simple and optional details stay collapsed',
+    'optional prompt details can be expanded on demand and are localized'
+  ]);
+  if (!keepSimple.has(testInfo.title)) {
+    await page.locator('#promptOptionsSummary').click();
+  }
   if (testInfo.title !== 'advanced template controls stay collapsed until requested') {
     await page.locator('#categoryOptionsSummary').click();
     await page.locator('#templateToolsSummary').click();
@@ -51,6 +57,17 @@ test('includes professional project and product templates in English and Russian
   await page.locator('.template-card[data-template-id="productbrief"]').click();
   await page.locator('#generateBtn').click();
   await expect(page.locator('#result')).toHaveValue(/проблему пользователя/i);
+});
+
+test('choosing a template opens its optional context and returns focus to the task form', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 700 });
+  await page.locator('.template-card[data-template-id="email"]').click();
+  await expect(page.locator('#promptOptions')).toHaveAttribute('open', '');
+  await expect(page.locator('#task')).toHaveValue(/professional email/i);
+  await expect(page.locator('#audience')).toBeVisible();
+  await expect(page.locator('#builderHeading')).toBeInViewport();
+  await page.locator('#ruBtn').click();
+  await expect(page.locator('#promptOptionsSummary')).toHaveText('Дополнительные настройки (необязательно)');
 });
 
 test('renders selectable template cards with title, category and description', async ({ page }) => {
@@ -170,10 +187,10 @@ test('custom templates persist and can be deleted', async ({ page }) => {
 
 test('product sections and builder heading adapt to Russian', async ({ page }) => {
   await expect(page.locator('.brand-lockup')).toBeVisible();
-  await expect(page.locator('#builderHeading')).toHaveText('Customize your prompt');
+  await expect(page.locator('#builderHeading')).toHaveText('Start with your task');
   await page.locator('#ruBtn').click();
-  await expect(page.locator('#builderHeading')).toHaveText('Настройте свой запрос');
-  await expect(page.locator('#builderDescription')).toContainText('Добавьте детали');
+  await expect(page.locator('#builderHeading')).toHaveText('Начните с описания задачи');
+  await expect(page.locator('#builderDescription')).toContainText('Напишите своими словами');
 });
 
 test('switches interface language to Russian', async ({ page }) => {
@@ -277,7 +294,7 @@ test('skip link is available and targets main content', async ({ page }) => {
   await expect(page.locator('#mainContent')).toBeFocused();
 });
 test('all form controls have accessible names and status regions are announced', async ({ page }) => {
-  for (const label of ['Start with a ready-made template','Search templates...','Name your custom template','What do you want AI to do?','Who is the result for?','Choose the tone','Desired output format','Additional requirements','Your generated prompt']) {
+  for (const label of ['Browse templates (optional)','Search templates...','Name your custom template','What do you want AI to do?','Who is the result for?','Choose the tone','Desired output format','Additional requirements','Your generated prompt']) {
     await expect(page.getByLabel(label)).toBeVisible();
   }
   for (const selector of ['#enBtn','#ruBtn','#saveTemplateBtn','#deleteTemplateBtn','#generateBtn','#copyBtn','#clearBtn']) {
@@ -723,98 +740,37 @@ test('first-run guide remains readable on a narrow mobile viewport', async ({ pa
 });
 
 
-test('prompt readiness reflects required task and optional context as fields change', async ({ page }) => {
-  const summary = page.locator('#readinessSummary');
-  await expect(summary).toHaveAttribute('data-ready', 'false');
-  await expect(summary).toHaveText('Add a task to begin checking your prompt.');
-  await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'missing');
-  await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'optional');
-
-  await page.locator('#task').fill('Prepare a launch plan');
-  await expect(summary).toHaveAttribute('data-ready', 'true');
-  await expect(summary).toHaveText('A task is provided. Add an audience or constraints if they matter.');
-  await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'complete');
-
-  await page.locator('#audience').fill('Small business owners');
-  await page.locator('#extra').fill('Keep the budget under 500 EUR');
-  await expect(summary).toHaveText('A task is provided. You can generate your prompt.');
-  await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'complete');
-  await expect(page.locator('#readinessExtra')).toHaveAttribute('data-state', 'complete');
-
-  await page.locator('#task').fill('   ');
-  await expect(summary).toHaveAttribute('data-ready', 'false');
-  await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'missing');
-});
-
-test('prompt readiness guidance is localized in Russian and does not block generation', async ({ page }) => {
-  await page.locator('#ruBtn').click();
-  await expect(page.locator('#readinessHeading')).toHaveText('Готовность промпта');
-  await expect(page.locator('#readinessSummary')).toHaveText('Добавьте задачу, чтобы проверить полноту вводных.');
-  await expect(page.locator('#readinessTaskText')).toHaveText('Описание задачи обязательно');
-
-  await page.locator('#task').fill('Составить план запуска');
-  await expect(page.locator('#readinessSummary')).toContainText('Задача указана');
+test('primary task entry starts simple and optional details stay collapsed', async ({ page }) => {
+  await expect(page.locator('#task')).toBeVisible();
+  await expect(page.locator('#generateBtn')).toBeVisible();
+  await expect(page.locator('#promptOptions')).not.toHaveAttribute('open', '');
+  await expect(page.locator('#audience')).toBeHidden();
+  await page.locator('#task').fill('Write a polite reply to a customer asking for a refund.');
   await page.locator('#generateBtn').click();
-  await expect(page.locator('#result')).toHaveValue(/Составить план запуска/);
-  await expect(page.locator('#status')).toContainText('Запрос создан');
+  await expect(page.locator('#result')).toHaveValue(/polite reply to a customer/);
+  await expect(page.locator('#status')).toContainText('Prompt generated');
 });
 
-test('prompt readiness checklist remains within a 320px viewport', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 740 });
-  await page.reload();
-  await expect(page.locator('#prompt-readiness')).toBeVisible();
-  const dimensions = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    document: document.documentElement.scrollWidth
-  }));
-  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
-});
-
-
-test('prompt readiness refreshes after applying a template', async ({ page }) => {
-  await page.locator('#templateSelect').selectOption('business');
-  await page.locator('#generateBtn').click();
-  await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'complete');
-  await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'complete');
-  await expect(page.locator('#readinessExtra')).toHaveAttribute('data-state', 'complete');
-  await expect(page.locator('#readinessSummary')).toContainText('provided');
-});
-
-test('prompt readiness refreshes after building a meeting follow-up in Russian', async ({ page }) => {
+test('optional prompt details can be expanded on demand and are localized', async ({ page }) => {
+  await expect(page.locator('#promptOptions')).not.toHaveAttribute('open', '');
+  await page.locator('#promptOptionsSummary').click();
+  await expect(page.locator('#audience')).toBeVisible();
+  await expect(page.locator('#tone')).toBeVisible();
+  await expect(page.locator('#format')).toBeVisible();
+  await expect(page.locator('#extra')).toBeVisible();
   await page.locator('#ruBtn').click();
-  await page.locator('#meetingNotes').fill('Согласовали запуск пилота. Анна подготовит план до пятницы.');
-  await page.locator('#meetingAudience').fill('Команда проекта');
-  await page.locator('#meetingGenerateBtn').click();
-  await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'complete');
-  await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'complete');
-  await expect(page.locator('#readinessExtra')).toHaveAttribute('data-state', 'complete');
-  await expect(page.locator('#readinessSummary')).toContainText('Задача указана');
+  await expect(page.locator('#promptOptionsSummary')).toHaveText('Дополнительные настройки (необязательно)');
+  await expect(page.locator('#builderHeading')).toHaveText('Начните с описания задачи');
 });
 
-test('prompt readiness refreshes when restoring and clearing a history entry', async ({ page }) => {
-  await page.evaluate(() => localStorage.setItem('useful-ai-tools-generation-history-v1', JSON.stringify([{
-    id:'readiness-restore', prompt:'Restored prompt', task:'Prepare a project update',
-    audience:'Project team', tone:'Professional', format:'Table', extra:'Include risks',
-    createdAt:1700000000000
-  }])));
-  await page.reload();
-  await page.locator('.history-item[data-history-id="readiness-restore"] button[data-action="restore"]').click();
-  await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'complete');
-  await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'complete');
-  await expect(page.locator('#readinessExtra')).toHaveAttribute('data-state', 'complete');
-  await page.locator('#clearBtn').click();
-  await expect(page.locator('#readinessTask')).toHaveAttribute('data-state', 'missing');
-  await expect(page.locator('#readinessAudience')).toHaveAttribute('data-state', 'optional');
-  await expect(page.locator('#readinessExtra')).toHaveAttribute('data-state', 'optional');
-});
-
-
-test('main page presents the template catalog and prompt builder before the optional meeting workflow', async ({ page }) => {
+test('main page presents the task-first builder before templates and optional meeting workflow', async ({ page }) => {
   const order = await page.locator('main > section').evaluateAll(nodes => nodes.map(node => node.className));
-  expect(order.indexOf('template-box')).toBeLessThan(order.indexOf('builder-section'));
+  expect(order.indexOf('builder-section')).toBeLessThan(order.indexOf('template-box'));
   expect(order.indexOf('builder-section')).toBeLessThan(order.indexOf('workflow-section'));
   await expect(page.locator('#generateBtn')).toBeVisible();
   await expect(page.locator('#meetingGenerateBtn')).toBeVisible();
+  await expect(page.locator('#task')).toBeVisible();
+  await expect(page.locator('#promptOptionsSummary')).toContainText('Add optional details');
   await expect(page.locator('.getting-started-steps')).toBeHidden();
   await page.setViewportSize({ width: 320, height: 740 });
   const dimensions = await page.evaluate(() => ({
