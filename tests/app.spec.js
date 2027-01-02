@@ -242,8 +242,6 @@ test('skip link and primary controls can be reached and activated with the keybo
 });
 
 test('custom template name input has an explicit accessible label', async ({ page }) => {
-  await page.locator('#templateCatalogSummary').click();
-  await page.locator('#templateToolsSummary').click();
   const nameInput = page.getByLabel('Name your custom template');
   await expect(nameInput).toBeVisible();
   await nameInput.fill('Accessible template');
